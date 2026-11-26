@@ -8,7 +8,7 @@ import { CodeBlock } from "@/components/docs/code-block";
 
 const quickStartCode = `npm install nepali-date-picker`;
 
-const usageCode = `import { BSDatePicker } from 'nepali-date-picker';
+const usageCode = `import { BSDatePicker } from 'nepali-date-picker/components';
 
 function App() {
   return <BSDatePicker />;

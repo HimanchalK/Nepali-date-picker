@@ -3,9 +3,9 @@
 A highly reusable, accessible, and customizable Nepali (Bikram Sambat) Date Picker for React and Next.js applications.
 
 ## Features
-- 📅 **Full BS Calendar Support**: Accurate days calculation from 1970-2100+ BS.
-- ⌨️ **Input Masking**: Smart input field with auto-formatting (YYYY/MM/DD).
-- ♿ **Accessible**: Keyboard navigation support (Arrow keys, Tab).
+- 📅 **BS Calendar Support**: BS 1975–2100 (AD 1918-04-13 – 2044-04-12). BS 2096 data is pending verification.
+- ⌨️ **Input Masking**: Smart input field with auto-formatting (YYYY/MM/DD); accepts ASCII or Devanagari digits.
+- ♿ **Accessible**: Arrow keys (across months), Home/End, PageUp/PageDown, Escape, labelled grid cells.
 - 🌍 **Locale Support**: Toggle between English (EN) and Nepali (NP) UI.
 - 💅 **Ready for Styling**: Tailwind CSS friendly and fully customizable.
 - 🛡️ **Validation**: Min/Max date limits and basic validation.
@@ -16,7 +16,7 @@ Ensure you have the required dependencies (icons, etc.):
 ```bash
 npm install lucide-react
 ```
-*(Tailwind CSS is assumed for styling)*
+Tailwind CSS with shadcn/ui-style theme tokens (`primary`, `background`, `border`, `muted`, …) is required for styling.
 
 ## Usage
 
@@ -44,7 +44,8 @@ import BSDatePicker from "@/components/BSDatePicker";
 import { BSDate } from "@/lib/bs-calendar/types"; // Import type if needed
 
 export default function ControlledExample() {
-  const [date, setDate] = useState<BSDate>({ year: 2081, month: 0, day: 1 });
+  // Use `null` for "no date selected".
+  const [date, setDate] = useState<BSDate | null>({ year: 2081, month: 0, day: 1 });
 
   return (
     <BSDatePicker 
@@ -72,13 +73,13 @@ Restrict the selectable range.
 ```
 
 ### 5. Popover vs Inline Mode
-By default, the picker acts as a **popover** (dropdown). You can force it to be **inline** (always visible).
+By default, the picker is **inline** (always visible). Use **popover** for a dropdown that opens on click or ↓ and closes on selection, Escape, Enter or an outside click.
 ```tsx
-{/* Dropdown (Default) */}
-<BSDatePicker mode="popover" />
-
-{/* Always Visible */}
+{/* Always Visible (Default) */}
 <BSDatePicker mode="inline" />
+
+{/* Dropdown */}
+<BSDatePicker mode="popover" />
 ```
 
 ### 6. Custom Styling
@@ -91,13 +92,15 @@ Pass standard `className` to style the wrapper. The component uses Tailwind clas
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `BSDate` | `undefined` | The currently selected date (Controlled mode). |
-| `defaultValue` | `BSDate` | `Today` | The initial date if `value` is not provided (Uncontrolled mode). |
-| `onChange` | `(date: BSDate) => void` | `undefined` | Callback fired when a date is selected. |
-| `locale` | `'en' \| 'np'` | `'en'` | Language of the calendar text (Months, numerals). |
-| `mode` | `'popover' \| 'inline'` | `'inline'`* | Display mode. *Note: Logic might default based on implementation.* |
-| `minDate` | `BSDate` | `undefined` | The earliest selectable date. |
-| `maxDate` | `BSDate` | `undefined` | The latest selectable date. |
+| `value` | `BSDate \| null` | `undefined` | The currently selected date (Controlled mode); `null` = no date. |
+| `defaultValue` | `BSDate \| null` | Today | The initial date if `value` is not provided (Uncontrolled mode). Empty if today is outside min/max. |
+| `onChange` | `(date: BSDate) => void` | `undefined` | Callback fired when a date (or time) is chosen. |
+| `locale` | `'en' \| 'np'` | `'en'` | Language of the calendar text and digits (input included). |
+| `mode` | `'popover' \| 'inline'` | `'inline'` | Display mode. |
+| `minDate` | `BSDate` | `undefined` | The earliest selectable date (inclusive; applies to typing too). |
+| `maxDate` | `BSDate` | `undefined` | The latest selectable date (inclusive; applies to typing too). |
+| `withTime` | `boolean` | `false` | Show the time picker; emitted dates then include hour/minute/second. |
+| `timeZone` | `string` | device zone | IANA zone that decides "today", e.g. `"Asia/Kathmandu"`. |
 | `className` | `string` | `""` | Additional CSS classes for the container. |
 
 ## Data Structure
@@ -107,5 +110,10 @@ interface BSDate {
   year: number;  // e.g. 2081
   month: number; // 0-11 (0 = Baishakh)
   day: number;   // 1-32
+  hour?: number;   // 0-23, only with withTime
+  minute?: number; // 0-59
+  second?: number; // 0-59
 }
 ```
+
+Conversion and validation helpers live in `@/lib/bs-calendar` and return `null` (never a made-up date) for invalid or out-of-range input. See the root README for the full list.

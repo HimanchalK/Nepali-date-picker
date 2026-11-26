@@ -89,6 +89,13 @@ describe('BSDatePicker', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
 
+    it('starts empty, not on an out-of-bounds today, when no defaultValue is given', () => {
+      render(<BSDatePicker minDate={{ year: 2081, month: 0, day: 1 }} maxDate={{ year: 2081, month: 0, day: 31 }} />);
+      // Today (from the real clock) is after Baishakh 2081.
+      expect(input()).toHaveValue('');
+      expect(screen.getByRole('grid', { name: 'Baishakh 2081' })).toBeInTheDocument();
+    });
+
     it('opens on the minDate month when the default is before it', () => {
       render(<BSDatePicker value={null} minDate={{ year: 2085, month: 4, day: 1 }} />);
       expect(screen.getByRole('grid', { name: 'Bhadra 2085' })).toBeInTheDocument();
@@ -131,6 +138,30 @@ describe('BSDatePicker', () => {
       render(<BSDatePicker defaultValue={{ year: 2081, month: 0, day: 1 }} onChange={onChange} />);
       typeInto(input(), '२०८१०३१५');
       expect(onChange).toHaveBeenCalledWith({ year: 2081, month: 2, day: 15 });
+    });
+
+    it('shows Devanagari digits in the np locale and still parses typing', () => {
+      const onChange = jest.fn();
+      render(<BSDatePicker locale="np" defaultValue={{ year: 2081, month: 0, day: 1 }} onChange={onChange} />);
+      expect(input()).toHaveValue('२०८१/०१/०१');
+      typeInto(input(), '२०८१/०३/१५');
+      expect(input()).toHaveValue('२०८१/०३/१५');
+      expect(onChange).toHaveBeenCalledWith({ year: 2081, month: 2, day: 15 });
+    });
+
+    it('switches input digits when the header language toggle is used', () => {
+      render(<BSDatePicker defaultValue={{ year: 2081, month: 0, day: 1 }} />);
+      fireEvent.click(screen.getByLabelText('Toggle Language'));
+      expect(input()).toHaveValue('२०८१/०१/०१');
+    });
+
+    it('Backspace after a slash works with Devanagari display', () => {
+      render(<BSDatePicker locale="np" defaultValue={{ year: 2081, month: 0, day: 1 }} />);
+      const el = input();
+      el.focus();
+      el.setSelectionRange(8, 8);
+      fireEvent.keyDown(el, { key: 'Backspace' });
+      expect(el).toHaveValue('२०८१/००/१');
     });
 
     it('does not commit a date that does not exist', () => {

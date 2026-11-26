@@ -10,7 +10,7 @@ const npmCode = `npm install nepali-date-picker`;
 const yarnCode = `yarn add nepali-date-picker`;
 const pnpmCode = `pnpm add nepali-date-picker`;
 
-const basicSetup = `import { BSDatePicker } from 'nepali-date-picker';
+const basicSetup = `import { BSDatePicker } from 'nepali-date-picker/components';
 
 function MyComponent() {
   return (
@@ -21,7 +21,7 @@ function MyComponent() {
   );
 }`;
 
-const typescriptCode = `import { BSDatePicker, BSDate } from 'nepali-date-picker';
+const typescriptCode = `import { BSDatePicker, type BSDate } from 'nepali-date-picker/components';
 
 const handleChange = (date: BSDate) => {
   console.log(date.year, date.month, date.day);

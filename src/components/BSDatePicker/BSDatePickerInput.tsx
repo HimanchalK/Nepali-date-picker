@@ -2,7 +2,12 @@
 // src/components/BSDatePicker/BSDatePickerInput.tsx
 import React, { useState, useEffect, useLayoutEffect, useRef, forwardRef, useImperativeHandle } from "react";
 import { BSDate } from "@/lib/bs-calendar/types";
-import { formatBSDate, parseBSDateString, fromDevanagariDigits } from "@/lib/bs-calendar/dateUtils";
+import {
+  formatBSDate,
+  parseBSDateString,
+  fromDevanagariDigits,
+  toDevanagariDigits,
+} from "@/lib/bs-calendar/dateUtils";
 import { isValidBSDate, isDateWithinBounds } from "@/lib/bs-calendar/validators";
 import { Calendar } from "lucide-react";
 
@@ -14,6 +19,8 @@ interface InputProps {
   isPickerOpen: boolean;
   /** True when the calendar is a popover controlled by this input. */
   hasPopup?: boolean;
+  /** Digits shown in the field; typing accepts either script regardless. */
+  locale?: "en" | "np";
   minDate?: BSDate;
   maxDate?: BSDate;
   className?: string;
@@ -40,9 +47,11 @@ const caretAfterDigits = (formatted: string, n: number): number => {
 const countDigits = (s: string) => s.replace(/\D/g, "").length;
 
 const BSDatePickerInput = forwardRef<HTMLInputElement, InputProps>(function BSDatePickerInput(
-  { value, onChange, onOpenPicker, onClosePicker, isPickerOpen, hasPopup = false, minDate, maxDate, className = "" },
+  { value, onChange, onOpenPicker, onClosePicker, isPickerOpen, hasPopup = false, locale = "en", minDate, maxDate, className = "" },
   ref
 ) {
+  // inputValue is always kept in ASCII digits; Devanagari is display-only
+  // (one char per digit, so caret positions are identical in both scripts).
   const formattedValue = formatBSDate(value);
   const [inputValue, setInputValue] = useState(formattedValue);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -144,8 +153,8 @@ const BSDatePickerInput = forwardRef<HTMLInputElement, InputProps>(function BSDa
         ref={inputRef}
         type="text"
         inputMode="numeric"
-        placeholder="YYYY/MM/DD"
-        value={inputValue}
+        placeholder={locale === "np" ? "वर्ष/महिना/गते" : "YYYY/MM/DD"}
+        value={locale === "np" ? toDevanagariDigits(inputValue) : inputValue}
         onChange={handleChange}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-const codeExample = `import { BSDatePicker } from 'nepali-date-picker';
+const codeExample = `import { BSDatePicker } from 'nepali-date-picker/components';
 
 function MyComponent() {
   const [date, setDate] = useState({ year: 2081, month: 0, day: 1 });

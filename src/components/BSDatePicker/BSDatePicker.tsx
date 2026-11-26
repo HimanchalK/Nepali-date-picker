@@ -14,7 +14,10 @@ import { useOnChange } from "./hooks";
 export interface BSDatePickerProps {
   /** Controlled value. Pass `null` for "no date selected". */
   value?: BSDate | null;
-  /** Initial value when uncontrolled. Defaults to today; pass `null` to start empty. */
+  /**
+   * Initial value when uncontrolled. Defaults to today (or empty if today is
+   * outside minDate/maxDate); pass `null` to start empty.
+   */
   defaultValue?: BSDate | null;
   onChange?: (date: BSDate) => void;
   className?: string;
@@ -43,9 +46,11 @@ const BSDatePicker: React.FC<BSDatePickerProps> = ({
 }) => {
   const today = getTodayBSDate({ timeZone });
 
-  const [internalDate, setInternalDate] = useState<BSDate | null>(() =>
-    defaultValue !== undefined ? defaultValue : getTodayBSDate({ timeZone })
-  );
+  const [internalDate, setInternalDate] = useState<BSDate | null>(() => {
+    if (defaultValue !== undefined) return defaultValue;
+    const initialToday = getTodayBSDate({ timeZone });
+    return initialToday && isDateWithinBounds(initialToday, minDate, maxDate) ? initialToday : null;
+  });
 
   const isControlled = value !== undefined;
   const selectedDate: BSDate | null = isControlled ? value : internalDate;
@@ -157,6 +162,7 @@ const BSDatePicker: React.FC<BSDatePickerProps> = ({
         onClosePicker={closePicker}
         isPickerOpen={isOpen}
         hasPopup={mode === "popover"}
+        locale={locale}
         minDate={minDate}
         maxDate={maxDate}
         className="mb-2 w-full"

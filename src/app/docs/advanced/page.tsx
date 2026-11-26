@@ -6,7 +6,7 @@ import { CollapsibleCode } from "@/components/docs/collapsible-code";
 import BSDatePicker, { BSDateRangePicker } from "@/components/BSDatePicker";
 import { useState } from "react";
 
-const rangeCode = `import { BSDateRangePicker } from 'nepali-date-picker';
+const rangeCode = `import { BSDateRangePicker } from 'nepali-date-picker/components';
 
 <BSDateRangePicker 
   onChange={({ start, end }) => {
