@@ -21,7 +21,10 @@ export function CodeBlock({ code, language = "tsx", filename, className }: CodeB
   };
 
   return (
-    <div className={cn("relative group rounded-lg overflow-hidden border border-border", className)}>
+    <div
+      className={cn("relative group rounded-lg overflow-hidden border border-border", className)}
+      data-language={language}
+    >
       {/* Header */}
       {filename && (
         <div className="flex items-center justify-between px-4 py-2 bg-muted/50 border-b border-border">

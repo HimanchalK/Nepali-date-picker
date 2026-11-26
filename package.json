@@ -17,11 +17,11 @@
   "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/nepali-date-picker"
+    "url": "git+https://github.com/HimanchalK/Nepali-date-picker.git"
   },
   "homepage": "https://nepali-date-picker.vercel.app",
   "bugs": {
-    "url": "https://github.com/yourusername/nepali-date-picker/issues"
+    "url": "https://github.com/HimanchalK/Nepali-date-picker/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

@@ -47,6 +47,8 @@ Picker (`src/components/BSDatePicker`):
 - `"use client"` in component files + tsup banner on the components bundle only.
 
 Build/docs:
+- Whole repo lint-clean (`pnpm exec eslint .`); theme toggle uses `resolvedTheme` (first click from "system" now flips) and `useSyncExternalStore` for the mounted check.
+- Repository/bugs URLs and site GitHub links point to `github.com/HimanchalK/Nepali-date-picker`.
 - Switched to pnpm; docs-only deps moved to devDependencies (see Decisions).
 - tsup DTS build fixed (TS5074, `incremental: false`); `"types"` export condition first; split tsup config (lib vs components).
 - READMEs rewritten for current API; docs-site snippets fixed to import components from `nepali-date-picker/components`.
@@ -70,9 +72,7 @@ Phase 2 (UI revamp), when guidelines arrive:
 - [ ] Make `BSDatePickerCell`'s `React.memo` effective (stable callbacks) or drop it.
 
 Minor / pre-existing:
-- [ ] Lint errors in untouched files: `src/components/theme-toggle.tsx`, `src/components/docs/code-block.tsx`, `src/app/docs/installation/page.tsx`.
 - [ ] Docs site metadata warning: `metadataBase` not set.
-- [ ] `package.json` repository/bugs URLs are placeholders (`yourusername`).
 
 ## How to verify
 

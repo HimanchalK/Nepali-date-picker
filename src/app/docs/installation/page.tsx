@@ -105,7 +105,7 @@ export default function InstallationPage() {
 
       {/* What's Included */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">What's Included</h2>
+        <h2 className="text-2xl font-bold">What&apos;s Included</h2>
         <div className="space-y-3">
           {included.map((item, i) => (
             <motion.div 

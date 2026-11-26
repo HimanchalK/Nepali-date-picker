@@ -33,8 +33,10 @@ export function Footer() {
             <h4 className="font-semibold mb-4">Connect</h4>
             <div className="flex gap-4">
               <Link 
-                href="https://github.com" 
+                href="https://github.com/HimanchalK/Nepali-date-picker"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub repository"
                 className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center hover:bg-muted transition-colors"
               >
                 <Github className="w-5 h-5" />

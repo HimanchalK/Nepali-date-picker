@@ -34,8 +34,9 @@ export function Navbar() {
             API
           </Link>
           <Link 
-            href="https://github.com/yourusername/nepali-date-picker" 
+            href="https://github.com/HimanchalK/Nepali-date-picker"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <Github className="w-4 h-4" />
@@ -90,7 +91,9 @@ export function Navbar() {
                 API
               </Link>
               <Link 
-                href="https://github.com" 
+                href="https://github.com/HimanchalK/Nepali-date-picker"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-4 py-2 rounded-lg hover:bg-muted transition-colors flex items-center gap-2"
                 onClick={() => setMobileOpen(false)}
               >
