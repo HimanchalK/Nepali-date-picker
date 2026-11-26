@@ -1,6 +1,10 @@
 # Revamp Progress
 
-Context file for humans and AI agents picking up this work. Branch: `fix/core-logic-and-tests` (commits `8f4cb55`, `f025cb6`). Last updated: 2026-11-26.
+Context file for humans and AI agents picking up this work. Last updated: 2026-11-26.
+
+**Branch / workflow:** all work happens on `fix/core-logic-and-tests` (local only, **not pushed**). Commit as work lands; push only when the owner says so, at the end. Commits so far: `8f4cb55` logic + tests, `f025cb6` input digits + docs, `5ee0135` this file, `ee58602` pnpm + deps, `c0d0dad` lint + repo URLs (plus the commit adding this note).
+
+**Start of next session:** read this file, run the "How to verify" commands (all should pass), then ask the owner for the UI guidelines / pending inputs below.
 
 ## What was asked
 
@@ -64,6 +68,7 @@ Tests (124 passing):
 Blocked on owner:
 - [ ] **BS 2096 data**: verify against an authoritative patro and correct; then remove it from `KNOWN_SUSPECT_YEARS`. Consider re-verifying all years > ~2090 (projections).
 - [ ] **UI guidelines** for Phase 2.
+- [ ] **Production domain**: owner will provide it at the end. **Do not change** `homepage` in package.json (currently `https://nepali-date-picker.vercel.app`, unverified) or set `metadataBase` until then. When provided: update `homepage`, set `metadataBase` in `src/app/layout.tsx` (clears the build warning), check README/docs for links.
 
 Phase 2 (UI revamp), when guidelines arrive:
 - [ ] Restyle components per guidelines; keep behavior covered by existing tests (update label/role queries only if markup changes intentionally).
@@ -72,7 +77,8 @@ Phase 2 (UI revamp), when guidelines arrive:
 - [ ] Make `BSDatePickerCell`'s `React.memo` effective (stable callbacks) or drop it.
 
 Minor / pre-existing:
-- [ ] Docs site metadata warning: `metadataBase` not set.
+- [ ] Docs site build warning `metadataBase` not set — blocked on the domain (see above).
+- [ ] Theme-toggle `resolvedTheme` fix is lint/build-verified but not clicked through in a browser.
 
 ## How to verify
 
