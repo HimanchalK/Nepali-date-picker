@@ -17,13 +17,13 @@ A Bikram Sambat (BS) date picker and calendar toolkit for React and Next.js.
 ## Installation
 
 ```bash
-npm install nepali-date-picker lucide-react
+npm install nepali-date-picker   # or: pnpm add / yarn add
 ```
 
-Peer requirements:
+Requirements:
 
-- `react` and `react-dom` 18 or 19
-- `lucide-react` (calendar icon in the input)
+- Peer dependencies: `react` and `react-dom` 18 or 19
+- `lucide-react` (calendar icon) is a regular dependency and installs automatically
 - **Tailwind CSS** with shadcn/ui-style theme tokens (`primary`, `background`, `foreground`, `border`, `muted`, â€¦). The components are styled with Tailwind classes and ship no CSS of their own.
 
 ## Entry points
@@ -195,11 +195,14 @@ Month lengths come from `src/lib/bs-calendar/data/bs-month-days.json` (BS 1975â€
 
 ## Development
 
+This repo uses **pnpm** (`packageManager` in package.json; run `corepack enable` if needed).
+
 ```bash
-npm test          # Jest
-npm run test:tz   # calendar tests under 6 time zones
-npm run build:lib # library build (tsup)
-npm run dev       # docs site
+pnpm install
+pnpm test           # Jest
+pnpm run test:tz    # calendar tests under 6 time zones
+pnpm run build:lib  # library build (tsup)
+pnpm dev            # docs site
 ```
 
 ## License

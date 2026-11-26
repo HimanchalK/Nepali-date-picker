@@ -27,7 +27,8 @@ Context file for humans and AI agents picking up this work. Branch: `fix/core-lo
 - **Styling untouched** in Phase 1 (existing classNames kept) because the UI will be redone.
 - **BS 2096 data row not edited** (sums to 364 days) — no authoritative source yet. Flagged in `__tests__/lib/data.test.ts` (`KNOWN_SUSPECT_YEARS`).
 - **Props-to-state sync uses `useOnChange`** (`src/components/BSDatePicker/hooks.ts`, "adjust state during render") instead of `useEffect` + `setState` (React Compiler lint rule).
-- **Not done on purpose**: moving docs-only deps out of `dependencies` (needs lockfile decision, see below).
+- **Package manager: pnpm** (owner's choice). `package-lock.json` removed; `pnpm-lock.yaml` + `pnpm-workspace.yaml` tracked; `packageManager: pnpm@12.23.0`; `allowBuilds` esbuild/sharp = true.
+- **Dependencies**: library runtime needs only `react` (peer) and `lucide-react` (kept in `dependencies` so it auto-installs; tsup externalizes it). Everything docs-site-only moved to `devDependencies` with unchanged ranges; `react`/`react-dom` are peers + dev copies (`^19.3.1`).
 
 ## Done (Phase 1)
 
@@ -46,6 +47,7 @@ Picker (`src/components/BSDatePicker`):
 - `"use client"` in component files + tsup banner on the components bundle only.
 
 Build/docs:
+- Switched to pnpm; docs-only deps moved to devDependencies (see Decisions).
 - tsup DTS build fixed (TS5074, `incremental: false`); `"types"` export condition first; split tsup config (lib vs components).
 - READMEs rewritten for current API; docs-site snippets fixed to import components from `nepali-date-picker/components`.
 - `next build` passes; pages checked via headless Chromium screenshots.
@@ -59,8 +61,6 @@ Tests (124 passing):
 
 Blocked on owner:
 - [ ] **BS 2096 data**: verify against an authoritative patro and correct; then remove it from `KNOWN_SUSPECT_YEARS`. Consider re-verifying all years > ~2090 (projections).
-- [ ] **Package manager**: choose npm or pnpm. Repo has tracked `package-lock.json` and untracked `pnpm-lock.yaml` + `pnpm-workspace.yaml` (contains unfilled `set this to true or false` placeholders).
-- [ ] **Dependencies** (after the above): move `next`, `next-themes`, `framer-motion`, `@radix-ui/*`, `class-variance-authority`, `clsx`, `tailwind-merge` to devDependencies; remove `react`/`react-dom` from `dependencies` (keep as peers); add `lucide-react` as a peer; regenerate lockfile.
 - [ ] **UI guidelines** for Phase 2.
 
 Phase 2 (UI revamp), when guidelines arrive:
@@ -77,10 +77,10 @@ Minor / pre-existing:
 ## How to verify
 
 ```bash
-npm test            # 124 tests
-npm run test:tz     # calendar tests in 6 time zones
-npx tsc --noEmit -p .
-npx eslint src __tests__ scripts
-npm run build:lib   # tsup; components bundle must start with "use client"
-npx next build
+pnpm test               # 124 tests
+pnpm run test:tz        # calendar tests in 6 time zones
+pnpm exec tsc --noEmit -p .
+pnpm exec eslint src __tests__ scripts
+pnpm run build:lib      # tsup; components bundle must start with "use client"
+pnpm exec next build
 ```

@@ -1,0 +1,4 @@
+# Packages allowed to run install scripts.
+allowBuilds:
+  esbuild: true # tsup / bundling
+  sharp: true # next/image optimisation
