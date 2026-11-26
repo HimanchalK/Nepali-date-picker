@@ -1,7 +1,9 @@
+"use client";
 // src/components/BSDatePicker/BSDatePickerHeader.tsx
 import React from "react";
 import { BS_MONTHS_EN, BS_MONTHS_NP } from "@/lib/bs-calendar/constants";
-import { doesBSYearExist, getAvailableBSYears } from "@/lib/bs-calendar/getters";
+import { getAvailableBSYears } from "@/lib/bs-calendar/getters";
+import { toDevanagariDigits } from "@/lib/bs-calendar/dateUtils";
 import { BSDate } from "@/lib/bs-calendar/types";
 
 interface HeaderProps {
@@ -32,6 +34,9 @@ const BSDatePickerHeader: React.FC<HeaderProps> = ({
     if (maxDate && y > maxDate.year) return false;
     return true;
   });
+  // Never leave the <select> without an option for the year being shown.
+  if (!filteredYears.includes(year)) filteredYears.push(year);
+  filteredYears.sort((a, b) => a - b);
 
   // Determine min/max month for current year
   let minMonth = 0;
@@ -146,12 +151,7 @@ const BSDatePickerHeader: React.FC<HeaderProps> = ({
         >
           {filteredYears.map((y) => (
             <option key={y} value={y} className="dark:bg-slate-800">
-              {locale === "en"
-                ? y
-                : String(y)
-                    .split("")
-                    .map((d) => "०१२३४५६७८९"[parseInt(d)])
-                    .join("")}
+              {locale === "en" ? y : toDevanagariDigits(y)}
             </option>
           ))}
         </select>

@@ -20,26 +20,32 @@ const dateRangeType = `interface DateRange {
 }`;
 
 const utilsCode = `import {
-  convertADToBS,     // (adDate: Date) => BSDate
-  convertBSToAD,     // (bsDate: BSDate) => Date | null
+  convertADToBS,     // (adDate: Date) => BSDate | null  (null outside 1975–2100 BS)
+  convertBSToAD,     // (bsDate: BSDate) => Date | null  (null if invalid)
+  addBSDays,         // (date: BSDate, days: number) => BSDate | null
   isValidBSDate,     // (date: BSDate) => boolean
-  getTodayBSDate,    // () => BSDate
-  formatBSDate,      // (date: BSDate) => string
+  isDateWithinBounds,// (date: BSDate, min?: BSDate, max?: BSDate) => boolean
+  getTodayBSDate,    // (options?: { timeZone?: string }) => BSDate | null
+  formatBSDate,      // (date: BSDate | null, options?: { locale }) => string
+  parseBSDateString, // (str: string) => BSDate | null  (accepts Devanagari digits)
 } from 'nepali-date-picker';`;
 
 const pickerProps = [
-  { prop: "value", type: "BSDate", default: "-", desc: "Controlled value" },
-  { prop: "defaultValue", type: "BSDate", default: "today", desc: "Initial value (uncontrolled)" },
+  { prop: "value", type: "BSDate | null", default: "-", desc: "Controlled value (null = no date)" },
+  { prop: "defaultValue", type: "BSDate | null", default: "today", desc: "Initial value (uncontrolled)" },
   { prop: "onChange", type: "(date: BSDate) => void", default: "-", desc: "Called when date changes" },
   { prop: "locale", type: '"en" | "np"', default: '"en"', desc: "Display language" },
   { prop: "mode", type: '"inline" | "popover"', default: '"inline"', desc: "Display mode" },
   { prop: "minDate", type: "BSDate", default: "-", desc: "Minimum selectable date" },
   { prop: "maxDate", type: "BSDate", default: "-", desc: "Maximum selectable date" },
-  { prop: "withTime", type: "boolean", default: "false", desc: "Show time picker" },
+  { prop: "withTime", type: "boolean", default: "false", desc: "Show time picker; adds hour/minute/second to emitted dates" },
+  { prop: "timeZone", type: "string", default: "local", desc: 'IANA zone that decides "today", e.g. "Asia/Kathmandu"' },
   { prop: "className", type: "string", default: "-", desc: "Additional CSS classes" },
 ];
 
 const rangeProps = [
+  { prop: "value", type: "DateRange", default: "-", desc: "Controlled range" },
+  { prop: "defaultValue", type: "DateRange", default: "empty", desc: "Initial range (uncontrolled)" },
   { prop: "onChange", type: "(range: DateRange) => void", default: "-", desc: "Called when range changes" },
   { prop: "locale", type: '"en" | "np"', default: '"en"', desc: "Display language" },
   { prop: "minDate", type: "BSDate", default: "-", desc: "Minimum selectable date" },

@@ -1,52 +1,49 @@
 import { BSDate } from "./types";
 
+const DEVANAGARI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+
 /**
  * Formats a BSDate object into a "YYYY/MM/DD" string.
- * @param date The BSDate object to format.
- * @returns A string in "YYYY/MM/DD" format, or an empty string if date is invalid/null.
+ * @returns "YYYY/MM/DD", or an empty string if date is null/undefined.
  */
-export const formatBSDate = (date: BSDate | null | undefined): string => {
+export const formatBSDate = (
+  date: BSDate | null | undefined,
+  options: { locale?: "en" | "np" } = {}
+): string => {
   if (!date) return "";
-  const y = date.year;
-  const m = String(date.month + 1).padStart(2, '0');
-  const d = String(date.day).padStart(2, '0');
-  return `${y}/${m}/${d}`; 
+  const y = String(date.year).padStart(4, "0");
+  const m = String(date.month + 1).padStart(2, "0");
+  const d = String(date.day).padStart(2, "0");
+  const formatted = `${y}/${m}/${d}`;
+  return options.locale === "np" ? toDevanagariDigits(formatted) : formatted;
 };
 
 /**
- * Parses a date string in "YYYY-MM-DD" or "YYYY/MM/DD" format into a BSDate object.
- * @param dateStr The date string to parse.
- * @returns A BSDate object, or null if parsing fails.
+ * Parses "YYYY-MM-DD" or "YYYY/MM/DD" (ASCII or Devanagari digits; month and
+ * day may be 1 or 2 digits) into a BSDate with a 0-indexed month.
+ *
+ * Only the *shape* is checked here: pair with isValidBSDate to confirm the
+ * date exists in the calendar.
+ * @returns A BSDate, or null if the string is not in the expected format.
  */
 export const parseBSDateString = (dateStr: string): BSDate | null => {
-  if (!dateStr) return null;
-  // Replace slashes with dashes to normalize or just split by regex
-  const parts = dateStr.replace(/\//g, "-").split("-");
-  
-  if (parts.length !== 3) return null;
+  if (typeof dateStr !== "string") return null;
+  const match = /^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})\s*$/.exec(
+    fromDevanagariDigits(dateStr)
+  );
+  if (!match) return null;
 
-  const year = parseInt(parts[0], 10);
-  const month = parseInt(parts[1], 10);
-  const day = parseInt(parts[2], 10);
-
-  if (isNaN(year) || isNaN(month) || isNaN(day)) {
-    return null;
-  }
-
-  // Adjust month to 0-indexed
   return {
-    year,
-    month: month - 1,
-    day,
+    year: Number(match[1]),
+    month: Number(match[2]) - 1,
+    day: Number(match[3]),
   };
 };
 
-/**
- * Converts English numbers to Nepali numerals (Devanagari).
- * @param num The number or string containing English digits.
- * @returns String with Devanagari digits.
- */
-export const toDevanagariDigits = (num: number | string): string => {
-    const devanagariMap = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
-    return String(num).replace(/\d/g, (d) => devanagariMap[Number(d)]);
-};
+/** Converts ASCII digits to Devanagari digits; other characters are kept. */
+export const toDevanagariDigits = (num: number | string): string =>
+  String(num).replace(/[0-9]/g, (d) => DEVANAGARI_DIGITS[Number(d)]);
+
+/** Converts Devanagari digits to ASCII digits; other characters are kept. */
+export const fromDevanagariDigits = (str: string): string =>
+  str.replace(/[०-९]/g, (d) => String(DEVANAGARI_DIGITS.indexOf(d)));

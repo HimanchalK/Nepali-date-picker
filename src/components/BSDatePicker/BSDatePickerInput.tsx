@@ -1,145 +1,166 @@
+"use client";
 // src/components/BSDatePicker/BSDatePickerInput.tsx
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef, forwardRef, useImperativeHandle } from "react";
 import { BSDate } from "@/lib/bs-calendar/types";
-import { formatBSDate, parseBSDateString } from "@/lib/bs-calendar/dateUtils";
-import { isValidBSDate } from "@/lib/bs-calendar/validators";
+import { formatBSDate, parseBSDateString, fromDevanagariDigits } from "@/lib/bs-calendar/dateUtils";
+import { isValidBSDate, isDateWithinBounds } from "@/lib/bs-calendar/validators";
 import { Calendar } from "lucide-react";
 
 interface InputProps {
-  value: BSDate;
+  value: BSDate | null;
   onChange: (date: BSDate) => void;
-  onTogglePicker: () => void;
+  onOpenPicker: () => void;
+  onClosePicker: () => void;
   isPickerOpen: boolean;
-  locale: "en" | "np";
+  /** True when the calendar is a popover controlled by this input. */
+  hasPopup?: boolean;
+  minDate?: BSDate;
+  maxDate?: BSDate;
   className?: string;
 }
 
-const BSDatePickerInput: React.FC<InputProps> = ({
-  value,
-  onChange,
-  onTogglePicker,
-  isPickerOpen,
-  locale,
-  className = "",
-}) => {
-  const [inputValue, setInputValue] = useState("");
+/** Formats up to 8 digits as YYYY/MM/DD. */
+export const formatDigits = (digits: string): string => {
+  const d = digits.slice(0, 8);
+  if (d.length <= 4) return d;
+  if (d.length <= 6) return d.slice(0, 4) + "/" + d.slice(4);
+  return d.slice(0, 4) + "/" + d.slice(4, 6) + "/" + d.slice(6);
+};
+
+/** Caret position in a formatDigits() string just after the n-th digit. */
+const caretAfterDigits = (formatted: string, n: number): number => {
+  if (n <= 0) return 0;
+  let seen = 0;
+  for (let i = 0; i < formatted.length; i++) {
+    if (/\d/.test(formatted[i]) && ++seen === n) return i + 1;
+  }
+  return formatted.length;
+};
+
+const countDigits = (s: string) => s.replace(/\D/g, "").length;
+
+const BSDatePickerInput = forwardRef<HTMLInputElement, InputProps>(function BSDatePickerInput(
+  { value, onChange, onOpenPicker, onClosePicker, isPickerOpen, hasPopup = false, minDate, maxDate, className = "" },
+  ref
+) {
+  const formattedValue = formatBSDate(value);
+  const [inputValue, setInputValue] = useState(formattedValue);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pendingCaret = useRef<number | null>(null);
 
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+
+  // Reflect external value changes (only when the committed value actually changes).
   useEffect(() => {
-    if (value) {
-      const formatted = formatBSDate(value);
-      if (formatted !== inputValue) {
-        setInputValue(formatted);
-      }
-    }
-  }, [value]);
+    setInputValue(formattedValue);
+  }, [formattedValue]);
 
-  // Format string as YYYY/MM/DD based on digits only
-  const formatDigits = (digits: string): string => {
-    const d = digits.slice(0, 8);
-    if (d.length <= 4) return d;
-    if (d.length <= 6) return d.slice(0, 4) + "/" + d.slice(4);
-    return d.slice(0, 4) + "/" + d.slice(4, 6) + "/" + d.slice(6);
+  // Restore the caret after re-formatting so editing mid-string doesn't jump to the end.
+  useLayoutEffect(() => {
+    if (pendingCaret.current !== null && inputRef.current === document.activeElement) {
+      inputRef.current?.setSelectionRange(pendingCaret.current, pendingCaret.current);
+    }
+    pendingCaret.current = null;
+  });
+
+  const parseAcceptable = (text: string): BSDate | null => {
+    const parsed = parseBSDateString(text);
+    return parsed && isValidBSDate(parsed) && isDateWithinBounds(parsed, minDate, maxDate)
+      ? parsed
+      : null;
+  };
+
+  const applyDigits = (digits: string, digitsBeforeCaret: number) => {
+    const formatted = formatDigits(digits);
+    pendingCaret.current = caretAfterDigits(formatted, digitsBeforeCaret);
+    setInputValue(formatted);
+
+    if (formatted.length === 10) {
+      const parsed = parseAcceptable(formatted);
+      if (parsed) onChange(parsed);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    const digits = raw.replace(/\D/g, "");
-    const formatted = formatDigits(digits);
-
-    setInputValue(formatted);
-
-    // Try to parse and auto-select if valid and complete
-    if (formatted.length === 10) {
-      const parsed = parseBSDateString(formatted);
-      if (parsed && isValidBSDate(parsed)) {
-        onChange(parsed);
-      }
-    }
+    const raw = fromDevanagariDigits(e.target.value);
+    const caret = e.target.selectionStart ?? raw.length;
+    applyDigits(raw.replace(/\D/g, ""), countDigits(raw.slice(0, caret)));
   };
 
-  // Sticky Slash: Prevent backspace from removing slashes
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const input = inputRef.current;
     if (!input) return;
+    const start = input.selectionStart ?? 0;
+    const hasSelection = start !== (input.selectionEnd ?? start);
 
-    const cursorPos = input.selectionStart || 0;
-
-    if (e.key === "Backspace") {
-      // If cursor is right after a slash (positions 5 or 8 for YYYY/MM/DD)
-      // Move cursor left instead of deleting
-      if (cursorPos === 5 || cursorPos === 8) {
-        e.preventDefault();
-        input.setSelectionRange(cursorPos - 1, cursorPos - 1);
-        return;
-      }
-      // If selection is on a slash, skip it
-      const charBeforeCursor = inputValue.charAt(cursorPos - 1);
-      if (charBeforeCursor === "/") {
-        e.preventDefault();
-        input.setSelectionRange(cursorPos - 1, cursorPos - 1);
-        return;
-      }
+    // Backspace right after a slash deletes the digit before the slash.
+    if (e.key === "Backspace" && !hasSelection && inputValue.charAt(start - 1) === "/") {
+      e.preventDefault();
+      const before = countDigits(inputValue.slice(0, start)); // digits before caret
+      const digits = inputValue.replace(/\D/g, "");
+      applyDigits(digits.slice(0, before - 1) + digits.slice(before), before - 1);
+      return;
     }
 
-    if (e.key === "Delete") {
-      // If cursor is right before a slash
-      const charAtCursor = inputValue.charAt(cursorPos);
-      if (charAtCursor === "/") {
-        e.preventDefault();
-        input.setSelectionRange(cursorPos + 1, cursorPos + 1);
-        return;
-      }
+    // Delete right before a slash deletes the digit after the slash.
+    if (e.key === "Delete" && !hasSelection && inputValue.charAt(start) === "/") {
+      e.preventDefault();
+      const before = countDigits(inputValue.slice(0, start));
+      const digits = inputValue.replace(/\D/g, "");
+      applyDigits(digits.slice(0, before) + digits.slice(before + 1), before);
+      return;
     }
 
     if (e.key === "Enter") {
-      const parsed = parseBSDateString(inputValue);
-      if (parsed && isValidBSDate(parsed)) {
+      const parsed = parseAcceptable(inputValue);
+      if (parsed) {
         onChange(parsed);
-        onTogglePicker();
+        setInputValue(formatBSDate(parsed));
+        onClosePicker();
       } else {
-        if (value) setInputValue(formatBSDate(value));
+        setInputValue(formattedValue);
       }
+      return;
     }
 
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" && !isPickerOpen) {
       e.preventDefault();
-      if (!isPickerOpen) onTogglePicker();
+      onOpenPicker();
     }
   };
 
   const handleBlur = () => {
-    if (value) {
-      const parsed = parseBSDateString(inputValue);
-      if (!parsed || !isValidBSDate(parsed)) {
-        setInputValue(formatBSDate(value));
-      } else {
-        const formatted = formatBSDate(parsed);
-        if (formatted !== inputValue) {
-          setInputValue(formatted);
-        }
-      }
-    }
+    const parsed = parseAcceptable(inputValue);
+    // Invalid or incomplete text reverts to the committed value.
+    setInputValue(parsed ? formatBSDate(parsed) : formattedValue);
   };
+
+  const isComplete = inputValue.length === 10;
+  const isInvalid = isComplete && !parseAcceptable(inputValue);
 
   return (
     <div className={`relative flex items-center ${className}`}>
       <input
         ref={inputRef}
         type="text"
+        inputMode="numeric"
         placeholder="YYYY/MM/DD"
         value={inputValue}
         onChange={handleChange}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        onClick={onTogglePicker}
+        onClick={onOpenPicker}
         maxLength={10}
         className="w-full border border-border rounded-lg px-3 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow text-foreground bg-background placeholder-muted-foreground font-mono"
         aria-label="Date Input (BS)"
+        aria-invalid={isInvalid || undefined}
+        role={hasPopup ? "combobox" : undefined}
+        aria-expanded={hasPopup ? isPickerOpen : undefined}
+        aria-haspopup={hasPopup ? "dialog" : undefined}
       />
       <Calendar className="absolute left-3 text-gray-400 dark:text-gray-500 w-5 h-5 pointer-events-none" />
     </div>
   );
-};
+});
 
 export default BSDatePickerInput;

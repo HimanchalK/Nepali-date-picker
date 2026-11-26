@@ -27,14 +27,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./components": {
+      "types": "./dist/components.d.ts",
       "import": "./dist/components.mjs",
-      "require": "./dist/components.js",
-      "types": "./dist/components.d.ts"
+      "require": "./dist/components.js"
     }
   },
   "files": [
@@ -50,6 +50,7 @@
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
+    "test:tz": "node scripts/test-timezones.mjs",
     "prepublishOnly": "npm run build:lib"
   },
   "peerDependencies": {

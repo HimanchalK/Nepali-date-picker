@@ -1,7 +1,10 @@
+"use client";
 // src/components/BSDatePicker/BSDatePickerCell.tsx
 import React from "react";
 import { BSDate } from "@/lib/bs-calendar/types";
 import { isValidBSDate } from "@/lib/bs-calendar/validators";
+import { BS_MONTHS_EN, BS_MONTHS_NP } from "@/lib/bs-calendar/constants";
+import { toDevanagariDigits } from "@/lib/bs-calendar/dateUtils";
 
 interface CellProps {
   day: number;
@@ -79,21 +82,20 @@ const BSDatePickerCell: React.FC<CellProps> = React.memo(({
       id={id}
       role="gridcell"
       tabIndex={isValid ? tabIndex : -1} 
-      aria-selected={isSelected || isRangeStart || isRangeEnd}
-      aria-disabled={!isValid}
-      aria-label={`${locale === "en" ? "Selected" : "छानिएको"} ${day}, ${year}`} 
+      aria-selected={!!(isSelected || isRangeStart || isRangeEnd)}
+      aria-current={isToday ? "date" : undefined}
+      aria-label={
+        locale === "en"
+          ? `${day} ${BS_MONTHS_EN[month]} ${year}`
+          : `${toDevanagariDigits(day)} ${BS_MONTHS_NP[month]} ${toDevanagariDigits(year)}`
+      }
       disabled={!isValid}
       onClick={() => isValid && onSelectDate(dateObj)}
       onKeyDown={(e) => isValid && onKeyDown?.(e, day)}
       onMouseEnter={() => isValid && onMouseEnter?.(dateObj)}
       className={`${baseClass} ${stateClass} ${focusClass}`}
     >
-      {locale === "en"
-        ? day
-        : String(day)
-            .split("")
-            .map((d) => "०१२३४५६७८९"[parseInt(d)])
-            .join("")} 
+      {locale === "en" ? day : toDevanagariDigits(day)}
     </button>
   );
 });

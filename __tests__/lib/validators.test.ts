@@ -1,6 +1,8 @@
 import {
   isValidBSDate,
   isDateInRange,
+  isDateWithinBounds,
+  isSameBSDate,
   compareBSDates,
 } from '@/lib/bs-calendar/validators';
 import { BSDate } from '@/lib/bs-calendar/types';
@@ -30,6 +32,13 @@ describe('validators', () => {
 
     it('should return false for non-existent year', () => {
       expect(isValidBSDate({ year: 1800, month: 0, day: 1 })).toBe(false);
+    });
+
+    it('should return false for non-integer parts', () => {
+      expect(isValidBSDate({ year: 2081.5, month: 0, day: 1 })).toBe(false);
+      expect(isValidBSDate({ year: 2081, month: 0.5, day: 1 })).toBe(false);
+      expect(isValidBSDate({ year: 2081, month: 0, day: 1.5 })).toBe(false);
+      expect(isValidBSDate({ year: NaN, month: 0, day: 1 })).toBe(false);
     });
 
     it('should return false for null or undefined', () => {
@@ -95,6 +104,32 @@ describe('validators', () => {
       const a: BSDate = { year: 2081, month: 5, day: 10 };
       const b: BSDate = { year: 2081, month: 5, day: 15 };
       expect(compareBSDates(a, b)).toBeLessThan(0);
+    });
+  });
+
+  describe('isDateWithinBounds', () => {
+    const date: BSDate = { year: 2081, month: 5, day: 15 };
+
+    it('treats missing bounds as open', () => {
+      expect(isDateWithinBounds(date)).toBe(true);
+      expect(isDateWithinBounds(date, null, null)).toBe(true);
+    });
+
+    it('is inclusive on both ends', () => {
+      expect(isDateWithinBounds(date, date, date)).toBe(true);
+    });
+
+    it('rejects dates outside either bound', () => {
+      expect(isDateWithinBounds(date, { year: 2081, month: 5, day: 16 })).toBe(false);
+      expect(isDateWithinBounds(date, undefined, { year: 2081, month: 5, day: 14 })).toBe(false);
+    });
+  });
+
+  describe('isSameBSDate', () => {
+    it('compares the calendar day and ignores time', () => {
+      expect(isSameBSDate({ year: 2081, month: 0, day: 1, hour: 3 }, { year: 2081, month: 0, day: 1 })).toBe(true);
+      expect(isSameBSDate({ year: 2081, month: 0, day: 1 }, { year: 2081, month: 0, day: 2 })).toBe(false);
+      expect(isSameBSDate(null, { year: 2081, month: 0, day: 1 })).toBe(false);
     });
   });
 });

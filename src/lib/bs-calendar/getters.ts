@@ -5,196 +5,209 @@ import { BSMonthIndex, BSYear, BSDate } from "./types";
 
 const bsMonthDays = bsMonthDaysRaw as Record<string, number[]>;
 
-// Updated reference to start of dataset
-const REF_YEAR = 1975;
-const REF_DAY_OF_WEEK = 6; // Saturday (Calculated from known 2000-Wed anchor)
+const MS_PER_DAY = 86_400_000;
 
-// 1st Baishakh 2081 BS = 2024-04-13 AD
-const ANCHOR_BS_YEAR = 2081;
-const ANCHOR_AD_DATE = new Date("2024-04-13T00:00:00"); 
+/** Sorted list of BS years present in the dataset. */
+const YEARS: BSYear[] = Object.keys(bsMonthDays)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+const FIRST_YEAR = YEARS[0];
 
 /**
- * Returns today's date in BS
+ * YEAR_OFFSETS[i] = number of days from 1 Baishakh FIRST_YEAR to
+ * 1 Baishakh (FIRST_YEAR + i). Has one extra trailing entry holding the
+ * total number of days covered by the dataset.
  */
-export function getTodayBSDate(): BSDate {
-  return convertADToBS(new Date());
+const YEAR_OFFSETS: number[] = (() => {
+  const offsets = [0];
+  for (let i = 0; i < YEARS.length; i++) {
+    if (YEARS[i] !== FIRST_YEAR + i) {
+      throw new Error(`bs-month-days.json has a gap before BS year ${YEARS[i]}`);
+    }
+    const months = bsMonthDays[String(YEARS[i])];
+    if (!Array.isArray(months) || months.length !== 12) {
+      throw new Error(`bs-month-days.json: BS year ${YEARS[i]} must have 12 months`);
+    }
+    offsets.push(offsets[i] + months.reduce((a, b) => a + b, 0));
+  }
+  return offsets;
+})();
+
+const TOTAL_DAYS = YEAR_OFFSETS[YEAR_OFFSETS.length - 1];
+
+// Known anchor: 1 Baishakh 2081 BS = 13 April 2024 AD (a Saturday).
+const ANCHOR_BS_YEAR = 2081;
+const ANCHOR_AD_UTC_DAY = Date.UTC(2024, 3, 13) / MS_PER_DAY;
+const ANCHOR_DAY_OF_WEEK = 6;
+
+/** UTC day number (days since 1970-01-01) of 1 Baishakh FIRST_YEAR. */
+const EPOCH_UTC_DAY = ANCHOR_AD_UTC_DAY - YEAR_OFFSETS[ANCHOR_BS_YEAR - FIRST_YEAR];
+
+// ---------------------------------------------------------------------------
+// Internal helpers
+// ---------------------------------------------------------------------------
+
+function monthsOf(year: number): number[] | undefined {
+  return Number.isInteger(year) ? bsMonthDays[String(year)] : undefined;
 }
 
-/**
- * Converts AD Date to BS Date
- * This is a simplified converter using our dataset.
- */
-export function convertADToBS(adDateRaw: Date): BSDate {
-  const adDate = new Date(adDateRaw);
-  adDate.setHours(0, 0, 0, 0);
-  
-  const anchor = new Date(ANCHOR_AD_DATE);
-  anchor.setHours(0, 0, 0, 0);
+/** True when the date exists in the dataset (integers, month 0-11, day in range). */
+function isConvertible(date: BSDate | null | undefined): date is BSDate {
+  if (!date || typeof date !== "object") return false;
+  const months = monthsOf(date.year);
+  if (!months) return false;
+  if (!Number.isInteger(date.month) || date.month < 0 || date.month > 11) return false;
+  return Number.isInteger(date.day) && date.day >= 1 && date.day <= months[date.month];
+}
 
-  const diffTime = adDate.getTime() - anchor.getTime();
-  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+/** Days from 1 Baishakh FIRST_YEAR to the given (valid) BS date. */
+function toOrdinal(date: BSDate): number {
+  const months = bsMonthDays[String(date.year)];
+  let days = YEAR_OFFSETS[date.year - FIRST_YEAR];
+  for (let m = 0; m < date.month; m++) days += months[m];
+  return days + date.day - 1;
+}
 
-  let year = ANCHOR_BS_YEAR;
-  let month = 0; // Baishakh
-  let day = 1;
+/** Inverse of toOrdinal. Returns null outside the dataset. */
+function fromOrdinal(ordinal: number): BSDate | null {
+  if (!Number.isInteger(ordinal) || ordinal < 0 || ordinal >= TOTAL_DAYS) return null;
 
-  if (diffDays === 0) return { year, month, day };
-
-  if (diffDays > 0) {
-    let daysToAdd = diffDays;
-    while (daysToAdd > 0) {
-      const daysInCurrentMonth = bsMonthDays[year.toString()]?.[month];
-      if (!daysInCurrentMonth) break; 
-
-      const remainingDaysInMonth = daysInCurrentMonth - day + 1;
-
-      if (daysToAdd < remainingDaysInMonth) {
-        day += daysToAdd;
-        daysToAdd = 0;
-      } else {
-        daysToAdd -= remainingDaysInMonth;
-        day = 1;
-        month++;
-        if (month > 11) {
-          month = 0;
-          year++;
-        }
-      }
-    }
-  } else {
-    let daysToSub = Math.abs(diffDays);
-    while (daysToSub > 0) {
-      const daysCanSub = day - 1;
-      
-      if (daysToSub <= daysCanSub) {
-        day -= daysToSub;
-        daysToSub = 0;
-      } else {
-        daysToSub -= daysCanSub; 
-        month--;
-        if (month < 0) {
-          month = 11;
-          year--;
-        }
-        const daysInPrevMonth = bsMonthDays[year.toString()]?.[month];
-        if (!daysInPrevMonth) break; 
-        day = daysInPrevMonth;
-        daysToSub--; 
-      }
-    }
+  // Binary search for the year whose range contains the ordinal.
+  let lo = 0;
+  let hi = YEARS.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (YEAR_OFFSETS[mid] <= ordinal) lo = mid;
+    else hi = mid - 1;
   }
 
-  return { year, month, day };
+  const year = FIRST_YEAR + lo;
+  const months = bsMonthDays[String(year)];
+  let rest = ordinal - YEAR_OFFSETS[lo];
+  let month = 0;
+  while (rest >= months[month]) {
+    rest -= months[month];
+    month++;
+  }
+  return { year, month, day: rest + 1 };
+}
+
+/** Calendar-day number of the Date's local Y/M/D (immune to DST and offsets). */
+function localUtcDay(date: Date): number {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY;
+}
+
+/** Calendar-day number of the Date's Y/M/D as seen in an IANA time zone. */
+function zonedUtcDay(date: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(date);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return Date.UTC(get("year"), get("month") - 1, get("day")) / MS_PER_DAY;
+}
+
+// ---------------------------------------------------------------------------
+// Public API
+// ---------------------------------------------------------------------------
+
+export interface TodayOptions {
+  /**
+   * IANA time zone used to decide what "today" is, e.g. "Asia/Kathmandu".
+   * Defaults to the runtime's local time zone.
+   */
+  timeZone?: string;
 }
 
 /**
- * Converts BS Date to AD Date
- * Calculates number of days from anchor and adds to anchor AD date.
+ * Returns today's date in BS, or null if today is outside the supported range.
+ */
+export function getTodayBSDate(options: TodayOptions = {}): BSDate | null {
+  const now = new Date();
+  const utcDay = options.timeZone ? zonedUtcDay(now, options.timeZone) : localUtcDay(now);
+  return fromOrdinal(utcDay - EPOCH_UTC_DAY);
+}
+
+/**
+ * Converts an AD date to BS.
+ *
+ * Uses the Date's *local* calendar day (getFullYear/getMonth/getDate); the
+ * time of day is ignored. Returns null for invalid Dates or dates outside the
+ * supported range (see getSupportedADRange).
+ */
+export function convertADToBS(adDate: Date): BSDate | null {
+  if (!(adDate instanceof Date) || Number.isNaN(adDate.getTime())) return null;
+  return fromOrdinal(localUtcDay(adDate) - EPOCH_UTC_DAY);
+}
+
+/**
+ * Converts a BS date to an AD Date at local midnight.
+ * Returns null if the BS date is invalid or outside the supported range.
+ *
+ * Note: if that AD day never existed in the runtime's time zone (e.g.
+ * Pacific/Kiritimati skipped 31 Dec 1994), the JS Date rolls over to the next day.
  */
 export function convertBSToAD(bsDate: BSDate): Date | null {
-  if (!doesBSYearExist(bsDate.year)) return null;
-  
-  // Calculate days diff from ANCHOR_BS_YEAR (2081-01-01)
-  // Logic: 
-  // 1. Calculate days from ANCHOR_BS_YEAR to bsDate.year (year diff)
-  // 2. Add accumulated days for each full year
-  // 3. Add days for months in target year
-  // 4. Add days in target month
-  
-  // Note: Dealing with positive/negative diffs (years before/after 2081)
-  
-  // Simpler approach: Calculate total days from REF_YEAR (1975) to bsDate
-  // and total days from REF_YEAR to ANCHOR_BS_YEAR. The difference is the offset.
-  
-  const daysFromRefToTarget = getDaysFromRefYear(bsDate);
-  const daysFromRefToAnchor = getDaysFromRefYear({ year: ANCHOR_BS_YEAR, month: 0, day: 1 });
-  
-  if (daysFromRefToTarget === null || daysFromRefToAnchor === null) return null;
-  
-  const diffDays = daysFromRefToTarget - daysFromRefToAnchor;
-  
-  const anchorAD = new Date(ANCHOR_AD_DATE);
-  anchorAD.setDate(anchorAD.getDate() + diffDays);
-  return anchorAD;
+  if (!isConvertible(bsDate)) return null;
+  const utc = new Date((EPOCH_UTC_DAY + toOrdinal(bsDate)) * MS_PER_DAY);
+  return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
 }
 
 /**
- * Helper to calculate total days from REF_YEAR-01-01 to given BS date.
+ * Adds (or subtracts, for negative n) whole days to a BS date.
+ * Returns null if the input is invalid or the result leaves the supported range.
  */
-function getDaysFromRefYear(date: BSDate): number | null {
-  if (date.year < REF_YEAR) return null; // Or handle backward if needed, but we start at 1975
-  
-  let totalDays = 0;
-  
-  // Full years
-  for (let y = REF_YEAR; y < date.year; y++) {
-      const yearData = bsMonthDays[y.toString()];
-      if (!yearData) return null;
-      totalDays += yearData.slice(0, 12).reduce((a, b) => a + b, 0);
-  }
-  
-  // Months in current year
-  const currentYearData = bsMonthDays[date.year.toString()];
-  if (!currentYearData) return null;
-  
-  for (let m = 0; m < date.month; m++) {
-      totalDays += currentYearData[m];
-  }
-  
-  // Days in current month
-  totalDays += (date.day - 1);
-  
-  return totalDays;
+export function addBSDays(date: BSDate, days: number): BSDate | null {
+  if (!isConvertible(date) || !Number.isInteger(days)) return null;
+  return fromOrdinal(toOrdinal(date) + days);
 }
 
+/** Supported BS range: first and last day in the dataset. */
+export function getSupportedBSRange(): { min: BSDate; max: BSDate } {
+  return {
+    min: { year: FIRST_YEAR, month: 0, day: 1 },
+    max: fromOrdinal(TOTAL_DAYS - 1) as BSDate,
+  };
+}
+
+/** Supported AD range (local-midnight Dates) matching getSupportedBSRange. */
+export function getSupportedADRange(): { min: Date; max: Date } {
+  const { min, max } = getSupportedBSRange();
+  return { min: convertBSToAD(min) as Date, max: convertBSToAD(max) as Date };
+}
 
 export function doesBSYearExist(year: BSYear): boolean {
-  return !!bsMonthDays[year.toString()];
+  return monthsOf(year) !== undefined;
 }
 
-export function getDaysInBSMonth(
-  year: BSYear,
-  month: BSMonthIndex
-): number | null {
-  const days = bsMonthDays[year.toString()];
-  if (!days) return null;
-  if (month < 0 || month > 11) return null;
-  return days[month];
+/** Number of days in a BS month, or null for an unknown year / invalid month. */
+export function getDaysInBSMonth(year: BSYear, month: BSMonthIndex): number | null {
+  const months = monthsOf(year);
+  if (!months || !Number.isInteger(month) || month < 0 || month > 11) return null;
+  return months[month];
 }
 
+/** All supported BS years, ascending. */
 export function getAvailableBSYears(): BSYear[] {
-  return Object.keys(bsMonthDays).map(Number).sort();
+  return [...YEARS];
 }
 
-// Memoize the first day of week calculation to avoid performance hit on frequent re-renders
-const firstDayCache: Record<string, number> = {};
+/**
+ * Day of week (0 = Sunday … 6 = Saturday) of the 1st of the given BS month,
+ * or null for an unknown year / invalid month.
+ */
+export function getFirstDayOfWeek(year: BSYear, month: BSMonthIndex): number | null {
+  if (getDaysInBSMonth(year, month) === null) return null;
+  const diff = toOrdinal({ year, month, day: 1 }) - YEAR_OFFSETS[ANCHOR_BS_YEAR - FIRST_YEAR];
+  return (((ANCHOR_DAY_OF_WEEK + diff) % 7) + 7) % 7;
+}
 
-export function getFirstDayOfWeek(year: BSYear, month: BSMonthIndex): number {
-  const cacheKey = `${year}-${month}`;
-  if (firstDayCache[cacheKey] !== undefined) {
-      return firstDayCache[cacheKey];
-  }
-
-  if (!doesBSYearExist(year)) {
-    return 0; 
-  }
-
-  let totalDays = 0;
-
-  for (let y = REF_YEAR; y < year; y++) {
-    const yearData = bsMonthDays[y.toString()];
-    if (yearData) {
-      const daysInYear = yearData.slice(0, 12).reduce((a, b) => a + b, 0);
-      totalDays += daysInYear;
-    }
-  }
-
-  const currentYearData = bsMonthDays[year.toString()];
-  for (let m = 0; m < month; m++) {
-    totalDays += currentYearData[m];
-  }
-
-  const result = (REF_DAY_OF_WEEK + totalDays) % 7;
-  firstDayCache[cacheKey] = result;
-  return result;
+/** Day of week (0 = Sunday … 6 = Saturday) of a BS date, or null if invalid. */
+export function getBSDayOfWeek(date: BSDate): number | null {
+  const first = getFirstDayOfWeek(date.year, date.month);
+  if (first === null || !isConvertible(date)) return null;
+  return (first + date.day - 1) % 7;
 }

@@ -7,16 +7,14 @@ import { doesBSYearExist, getDaysInBSMonth } from "./getters";
  * Validates BS year
  */
 export function isValidBSYear(year: BSYear): boolean {
-  if (typeof year !== "number") return false;
-  return doesBSYearExist(year);
+  return Number.isInteger(year) && doesBSYearExist(year);
 }
 
 /**
  * Validates BS month index (0–11)
  */
 export function isValidBSMonth(month: BSMonthIndex): boolean {
-  if (typeof month !== "number") return false;
-  return month >= 0 && month <= 11;
+  return Number.isInteger(month) && month >= 0 && month <= 11;
 }
 
 /**
@@ -27,7 +25,7 @@ export function isValidBSDay(
   month: BSMonthIndex,
   day: BSDay
 ): boolean {
-  if (typeof day !== "number") return false;
+  if (!Number.isInteger(day)) return false;
   const daysInMonth = getDaysInBSMonth(year, month);
   if (!daysInMonth) return false;
   return day >= 1 && day <= daysInMonth;
@@ -67,3 +65,24 @@ export function isDateInRange(date: BSDate, min: BSDate, max: BSDate): boolean {
   return cmpMin >= 0 && cmpMax <= 0;
 }
 
+
+/**
+ * True when the date is not before `min` and not after `max` (each optional, inclusive).
+ */
+export function isDateWithinBounds(
+  date: BSDate,
+  min?: BSDate | null,
+  max?: BSDate | null
+): boolean {
+  if (min && compareBSDates(date, min) < 0) return false;
+  if (max && compareBSDates(date, max) > 0) return false;
+  return true;
+}
+
+/** True when two BS dates fall on the same calendar day (time is ignored). */
+export function isSameBSDate(
+  a: BSDate | null | undefined,
+  b: BSDate | null | undefined
+): boolean {
+  return !!a && !!b && compareBSDates(a, b) === 0;
+}

@@ -1,35 +1,42 @@
+"use client";
 // src/components/BSDatePicker/BSTimePicker.tsx
-import React, { useEffect, useState, useRef } from "react";
+import React, { useState, useRef } from "react";
+import { useOnChange } from "./hooks";
 
 interface TimePickerProps {
   value: { hour: number; minute: number };
   onChange: (time: { hour: number; minute: number }) => void;
 }
 
+/** 24h hour/minute -> 12h display strings. */
+export function to12h(hour24: number, minute: number): { hour: string; minute: string; ampm: "AM" | "PM" } {
+  const ampm = hour24 >= 12 ? "PM" : "AM";
+  const h = hour24 % 12 === 0 ? 12 : hour24 % 12;
+  return { hour: String(h), minute: String(minute).padStart(2, "0"), ampm };
+}
+
+/** 12h display values -> 24h hour. */
+export function to24h(hour12: number, ampm: "AM" | "PM"): number {
+  const h = hour12 % 12;
+  return ampm === "PM" ? h + 12 : h;
+}
+
 const BSTimePicker: React.FC<TimePickerProps> = ({ value, onChange }) => {
-  const [hour, setHour] = useState("12");
-  const [minute, setMinute] = useState("00");
-  const [ampm, setAmpm] = useState<"AM" | "PM">("AM");
+  const initial = to12h(value.hour, value.minute);
+  const [hour, setHour] = useState(initial.hour);
+  const [minute, setMinute] = useState(initial.minute);
+  const [ampm, setAmpm] = useState<"AM" | "PM">(initial.ampm);
 
   const hourInputRef = useRef<HTMLInputElement>(null);
   const minuteInputRef = useRef<HTMLInputElement>(null);
 
   // Sync from props
-  useEffect(() => {
-    let h = value.hour;
-    const m = value.minute;
-    let p: "AM" | "PM" = "AM";
-
-    if (h >= 12) {
-      p = "PM";
-      if (h > 12) h -= 12;
-    }
-    if (h === 0) h = 12;
-
-    setHour(h.toString());
-    setMinute(m.toString().padStart(2, "0"));
-    setAmpm(p);
-  }, [value.hour, value.minute]);
+  useOnChange(`${value.hour}:${value.minute}`, () => {
+    const next = to12h(value.hour, value.minute);
+    setHour(next.hour);
+    setMinute(next.minute);
+    setAmpm(next.ampm);
+  });
 
   const emitChange = (newHour: string, newMinute: string, newAmpm: "AM" | "PM") => {
     let h = parseInt(newHour) || 12;
@@ -41,12 +48,7 @@ const BSTimePicker: React.FC<TimePickerProps> = ({ value, onChange }) => {
     if (m < 0) m = 0;
     if (m > 59) m = 59;
 
-    // Convert to 24h
-    let h24 = h;
-    if (newAmpm === "PM" && h < 12) h24 += 12;
-    if (newAmpm === "AM" && h === 12) h24 = 0;
-
-    onChange({ hour: h24, minute: m });
+    onChange({ hour: to24h(h, newAmpm), minute: m });
   };
 
   const handleHourChange = (e: React.ChangeEvent<HTMLInputElement>) => {

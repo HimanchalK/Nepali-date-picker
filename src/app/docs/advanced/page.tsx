@@ -22,8 +22,8 @@ const validationCode = `<BSDatePicker
 
 const conversionCode = `import { convertADToBS, convertBSToAD } from 'nepali-date-picker';
 
-// AD to BS
-const bsDate = convertADToBS(new Date('2024-04-13'));
+// AD to BS (uses the Date's local calendar day; null if out of range)
+const bsDate = convertADToBS(new Date(2024, 3, 13));
 // Result: { year: 2081, month: 0, day: 1 }
 
 // BS to AD
