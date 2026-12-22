@@ -5,6 +5,7 @@
 
 @theme inline {
   --font-sans: var(--font-anek);
+  --font-hand: var(--font-kalam);
   --font-mono: var(--font-geist-mono);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -28,6 +29,11 @@
   --color-wall: var(--wall);
   --color-masthead: var(--masthead);
   --color-rail: var(--rail);
+  --color-dado: var(--dado);
+  --color-ticket: var(--ticket);
+  --color-carbon: var(--carbon);
+  --color-copybook: var(--copybook);
+  --color-rule: var(--rule);
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -59,6 +65,13 @@
   --wall: #b4dcd1;
   --masthead: #cb1030;
   --rail: #6f8f8a;
+  --dado: #7fbcae;
+  --ticket: #ffeeb8;
+  --carbon: #ffdfe4;
+  --copybook: #fffef8;
+  --rule: #bfd6f2;
+  --sky: #cb1030;
+  --sun: #ffc145;
 }
 
 .dark {
@@ -84,6 +97,13 @@
   --wall: #092622;
   --masthead: #a50e28;
   --rail: #3f655e;
+  --dado: #061b18;
+  --ticket: #4b4322;
+  --carbon: #52303a;
+  --copybook: #17332f;
+  --rule: #2b524b;
+  --sky: #6d0c22;
+  --sun: #f6ecc9;
 }
 
 @layer base {
@@ -114,4 +134,34 @@
   font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+/* A page of a school copy: blue rules, one per line of text, and a red margin. */
+@utility copybook {
+  background-color: var(--copybook);
+  background-image:
+    linear-gradient(var(--saturday), var(--saturday)),
+    repeating-linear-gradient(
+      transparent 0 calc(1.75rem - 1px),
+      var(--rule) calc(1.75rem - 1px) 1.75rem
+    );
+  background-position:
+    2.25rem 0,
+    0 0.75rem;
+  background-repeat: no-repeat, repeat;
+  background-size:
+    1.5px 100%,
+    auto;
+}
+
+/* A key you can feel: it sits on a darker edge and goes down when pressed. */
+@utility press {
+  box-shadow: 0 3px 0 color-mix(in oklab, currentColor 0%, black 35%);
+  transition:
+    translate 80ms,
+    box-shadow 80ms;
+  &:active {
+    translate: 0 3px;
+    box-shadow: 0 0 0 black;
+  }
 }

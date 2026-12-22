@@ -1,7 +1,6 @@
 import { DocsNav } from "@/components/docs/docs-nav"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
-import { Sheet } from "@/components/site/sheet"
 
 export default function DocsLayout({
   children,
@@ -11,12 +10,12 @@ export default function DocsLayout({
   return (
     <>
       <Header />
-      <Sheet className="grid gap-8 px-5 py-8 sm:px-10 sm:py-12 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-14">
-        <div className="lg:sticky lg:top-8 lg:self-start">
-          <DocsNav />
-        </div>
-        <main className="min-w-0">{children}</main>
-      </Sheet>
+      <div className="mx-auto w-full max-w-5xl px-3 pt-8 sm:px-8">
+        <DocsNav />
+        <main className="rounded-md bg-card px-5 py-9 text-card-foreground shadow-sheet sm:px-12 sm:py-14">
+          {children}
+        </main>
+      </div>
       <Footer />
     </>
   )

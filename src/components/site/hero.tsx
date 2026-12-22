@@ -4,9 +4,9 @@ import * as React from "react"
 import dynamic from "next/dynamic"
 import { format } from "date-fns"
 
-import { CopyButton } from "@/components/site/copy-button"
+import { InstallSlip } from "@/components/site/install-slip"
+import { Flags, Scenery } from "@/components/site/scenery"
 import { Sheet } from "@/components/site/sheet"
-import { addCommand } from "@/lib/site"
 import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 
 // Prerendering would print the month of the build, so render in the browser.
@@ -34,38 +34,22 @@ const POSTER = {
 
 export function Hero() {
   const [date, setDate] = React.useState<Date>()
-  const command = addCommand("nepali-date-picker")
 
   return (
     <Sheet>
-      <div className="grid gap-6 bg-masthead px-5 py-8 text-white sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-14">
-        <h1 className="font-poster text-[clamp(2.25rem,5.2vw,3.75rem)] leading-[1.02]">
-          A date picker for Nepal’s calendar
-        </h1>
-        <div className="space-y-4">
-          <p className="max-w-prose text-lg leading-snug">
-            Bikram Sambat dates for shadcn/ui. People pick from the patro they
-            know, and your code gets an ordinary Date.
+      <div className="relative isolate flex min-h-[34.5rem] flex-col justify-between gap-10 overflow-hidden bg-(--sky) px-4 pt-20 pb-6 text-white sm:min-h-[30rem] sm:px-10 sm:pt-12 sm:pb-8">
+        <Scenery className="absolute inset-x-0 bottom-0 -z-10 h-3/5 w-full sm:h-full" />
+        <Flags className="absolute top-0 right-0 -z-10 w-60 sm:w-1/2" />
+        <div className="max-w-[34rem]">
+          <h1 className="font-poster text-[clamp(2.4rem,5.6vw,4rem)] leading-[1.02]">
+            A date picker for Nepal’s calendar
+          </h1>
+          <p className="mt-4 max-w-[27rem] text-lg leading-snug font-medium sm:text-xl">
+            Your users pick from the patro they grew up with. Your code gets an
+            ordinary Date.
           </p>
-          <div className="flex items-center gap-2 rounded-md bg-white py-1.5 pr-1.5 pl-3 text-[#17215a]">
-            <code className="min-w-0 flex-1 font-mono text-xs leading-snug sm:text-[0.8125rem]">
-              {command.split("/").map((part, i) => (
-                <React.Fragment key={part}>
-                  {i > 0 && (
-                    <>
-                      /<wbr />
-                    </>
-                  )}
-                  {part}
-                </React.Fragment>
-              ))}
-            </code>
-            <CopyButton
-              text={command}
-              className="bg-[#1d3aa8] text-white focus-visible:ring-offset-2"
-            />
-          </div>
         </div>
+        <InstallSlip item="nepali-date-picker" />
       </div>
 
       <div className="min-h-[27.5rem] px-3 pt-8 pb-2 sm:min-h-[44rem] sm:px-10 sm:pt-12">
@@ -84,21 +68,11 @@ export function Hero() {
 
       <p
         aria-live="polite"
-        className="px-5 pt-2 pb-6 text-base sm:px-10 sm:pb-8 sm:text-lg"
+        className="px-5 pt-3 pb-7 font-hand text-xl leading-snug text-primary sm:px-10 sm:pb-9 sm:text-2xl"
       >
-        {date ? (
-          <>
-            You marked{" "}
-            <strong className="font-bold">{formatBSDate(date, "PPP")}</strong>.
-            Your code receives{" "}
-            <strong className="font-bold">
-              {format(date, "EEEE, d MMMM yyyy")}
-            </strong>
-            .
-          </>
-        ) : (
-          "Mark a day, the way you would on paper."
-        )}
+        {date
+          ? `${formatBSDate(date, "PPP")} is ${format(date, "EEEE, d MMMM yyyy")}.`
+          : "Go on, circle a day."}
       </p>
     </Sheet>
   )

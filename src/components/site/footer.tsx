@@ -1,19 +1,22 @@
-import { GITHUB_REPO } from "@/lib/site"
+import { GITHUB_URL } from "@/lib/site"
 
+/** The darker band painted along the bottom of the wall. */
 export function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-6xl px-4 pt-16 pb-10 sm:px-8">
-      <p className="max-w-prose">
-        Made by Himanchal Khatiwada and free to use under the MIT license. Found
-        a wrong date?{" "}
+    <footer className="mt-20 border-t-6 border-saturday bg-dado">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-10 gap-y-5 px-4 py-10 sm:px-8">
+        <p className="text-lg leading-snug">
+          Made in Nepal by Himanchal Khatiwada.
+          <br />
+          Free to use under the MIT license.
+        </p>
         <a
-          href={`https://github.com/${GITHUB_REPO}/issues`}
-          className="font-semibold underline underline-offset-4"
+          href={`${GITHUB_URL}/issues`}
+          className="press inline-flex h-12 items-center rounded-lg bg-[#17215a] px-5 pt-1 text-lg font-bold text-white outline-none hover:bg-[#223080] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          Report it on GitHub
+          Report a wrong date
         </a>
-        .
-      </p>
+      </div>
     </footer>
   )
 }

@@ -32,8 +32,11 @@ export function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className="space-y-4">
-      <h2 className="text-2xl font-bold">{title}</h2>
+    <section
+      id={title.toLowerCase().replace(/[^a-z]+/g, "-")}
+      className="scroll-mt-6 space-y-4"
+    >
+      <h2 className="font-poster text-2xl sm:text-3xl">{title}</h2>
       {children}
     </section>
   )
@@ -56,9 +59,12 @@ export function Example({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-md border">
+    <div className="rounded-lg border">
       <div className="flex min-h-32 items-center p-5 sm:p-8">{children}</div>
-      <CodeBlock code={code} className="rounded-t-none" />
+      <CodeBlock
+        code={code}
+        className="rounded-t-none rounded-b-lg border-x-0 border-b-0"
+      />
     </div>
   )
 }

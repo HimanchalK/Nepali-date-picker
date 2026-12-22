@@ -22,7 +22,7 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Each registry item lists all its files instead of depending on sibling items, so it installs from GitHub, a URL or a local file.
 - Popover triggers use `buttonVariants` rather than `asChild`, so the same source works on Radix and Base UI.
 - The picker no longer copies shadcn's look (owner's choice, 2026-12-22, replacing the earlier "exactly like shadcn"). It still takes its colours from the user's theme, plus `--saturday`, which the registry adds.
-- Site design: a patro hanging on a mint wall. Crimson masthead and Saturdays, blue ink, Anek Devanagari for everything but code. The pen ring is the one flourish; keep the rest quiet.
+- Site design: a patro hanging on a mint wall. The owner loves the calendar itself, so leave it alone. Everything around it is a familiar object doing its usual job: taped install slip with a "Copied" stamp, bus ticket, school form, leave letter, shop bill and wedding card with working pickers, code in a ruled school copy, a light switch for dark mode, folder tabs for the docs. Avoid plain web UI. Kalam is for anything filled in by pen, Anek Devanagari for the rest, Geist Mono for code.
 - Docs are three pages: `/docs`, `/docs/examples`, `/docs/reference`. Old URLs redirect in `next.config.ts`.
 
 ## Data corrections (2026-12-22)

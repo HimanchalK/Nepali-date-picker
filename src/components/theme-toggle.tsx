@@ -1,35 +1,35 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import * as React from "react"
+import { useTheme } from "next-themes"
 
-// false during SSR and hydration, true afterwards — without a setState-in-effect pass.
-const subscribe = () => () => {};
-const useIsClient = () =>
-  React.useSyncExternalStore(subscribe, () => true, () => false);
+const subscribe = () => () => {}
 
+/** A light switch on the wall. Up is on, down is dark. */
 export function ThemeToggle() {
-  // resolvedTheme is "light"/"dark" even when the theme is "system", so the
-  // first click always flips what the user sees.
-  const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useIsClient();
-
-  if (!mounted) {
-    return <Button variant="ghost" size="icon" className="size-9" />;
-  }
+  const { resolvedTheme, setTheme } = useTheme()
+  // The theme is unknown while prerendering; the drawing follows CSS instead.
+  const mounted = React.useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
+  const dark = mounted && resolvedTheme === "dark"
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="size-9"
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark mode"
+      title={dark ? "Lights on" : "Lights off"}
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      className="flex h-12 w-9 cursor-pointer items-center justify-center rounded-[5px] bg-[#fbf8ee] shadow-[0_1px_0_#fff_inset,0_2px_5px_rgb(9_38_34/0.45)] outline-none focus-visible:ring-3 focus-visible:ring-ring dark:bg-[#d9d5c6]"
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
-  );
+      <span className="flex h-8 w-4.5 flex-col items-center justify-between rounded-[3px] border border-black/25 bg-linear-to-b from-[#c9c4b2] to-white py-1 dark:from-white dark:to-[#aaa593]">
+        <span className="h-1.5 w-0.5 bg-black/45" />
+        <span className="size-1.5 rounded-full border border-black/45" />
+      </span>
+    </button>
+  )
 }

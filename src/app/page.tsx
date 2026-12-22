@@ -1,102 +1,60 @@
 import Link from "next/link"
+import { BookOpenIcon } from "lucide-react"
 
-import {
-  DateOfBirthDemo,
-  DatePickerDemo,
-  InputDemo,
-  NepaliDemo,
-  RangeDemo,
-} from "@/components/docs/demos"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { Hero } from "@/components/site/hero"
-import { Sheet } from "@/components/site/sheet"
+import { Papers } from "@/components/site/papers"
 
-const demos = [
-  {
-    title: "Pick a day",
-    text: "The AD date sits in small print beside every BS date.",
-    demo: <DatePickerDemo />,
-  },
-  {
-    title: "Pick a range",
-    text: "For leave requests, bookings and reports. Two months side by side.",
-    demo: <RangeDemo />,
-  },
-  {
-    title: "Type it",
-    text: "Accepts 2081-01-15 or २०८१-०१-१५.",
-    demo: <InputDemo />,
-  },
-  {
-    title: "Jump to a year",
-    text: "Month and year menus, so a birthday is not 400 clicks away.",
-    demo: <DateOfBirthDemo />,
-  },
-  {
-    title: "Show it in Nepali",
-    text: "Month names, weekdays, digits and screen reader labels.",
-    demo: <NepaliDemo />,
-  },
-]
-
-const code = `import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
+const code = `import { NepaliDatePicker } from
+  "@/components/ui/nepali-date-picker"
 
 const [date, setDate] = React.useState<Date>()
 
-<NepaliDatePicker value={date} onValueChange={setDate} />`
+<NepaliDatePicker
+  value={date}
+  onValueChange={setDate}
+/>`
 
 export default function HomePage() {
   return (
     <>
       <Header />
-      <main className="space-y-14 sm:space-y-20">
+      <main>
         <Hero />
 
-        <Sheet className="px-5 py-9 sm:px-10 sm:py-12">
-          <h2 className="font-poster text-3xl sm:text-4xl">Try each picker</h2>
-          <ul className="mt-6 divide-y">
-            {demos.map(({ title, text, demo }) => (
-              <li
-                key={title}
-                className="grid items-center gap-4 py-7 md:grid-cols-2 md:gap-10"
-              >
-                <div>
-                  <h3 className="text-xl font-bold">{title}</h3>
-                  <p className="mt-1 max-w-prose text-muted-foreground">
-                    {text}
-                  </p>
-                </div>
-                {demo}
-              </li>
-            ))}
-          </ul>
-        </Sheet>
+        <section className="mx-auto mt-24 w-full max-w-6xl px-4 sm:px-8">
+          <h2 className="font-poster text-4xl sm:text-5xl">
+            Wherever a date goes
+          </h2>
+          <p className="mt-2 mb-12 text-xl">
+            Every date here is a working picker. Fill them in.
+          </p>
+          <Papers />
+        </section>
 
-        <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
-          <div className="space-y-4 text-lg leading-snug">
-            <h2 className="font-poster text-3xl sm:text-4xl">
-              The code is yours
+        <section className="mx-auto mt-24 grid w-full max-w-6xl items-center gap-8 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <div>
+            <h2 className="font-poster text-4xl sm:text-5xl">
+              Copy it, then it’s yours
             </h2>
-            <p>
-              The shadcn CLI copies the source into your project. Change
-              anything, and there is no package to keep up to date.
+            <p className="mt-4 text-xl leading-snug">
+              The shadcn CLI puts the source in your project. It wears your
+              theme’s colours, and you can change any line.
             </p>
-            <p>
-              It uses your theme colours. This site is an example: the same
-              files, with a blue and crimson theme.
-            </p>
-            <p>
-              <Link
-                href="/docs"
-                className="font-bold underline underline-offset-4"
-              >
-                Read the docs
-              </Link>
-            </p>
+            <Link
+              href="/docs"
+              className="press mt-7 inline-flex h-12 items-center gap-2.5 rounded-lg bg-[#1d3aa8] px-6 text-lg font-bold text-white outline-none hover:bg-[#17308c] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <BookOpenIcon className="size-5" />
+              <span className="pt-1">Read the docs</span>
+            </Link>
           </div>
-          <CodeBlock code={code} />
+          <CodeBlock
+            code={code}
+            className="shadow-[0_14px_22px_-10px_rgb(9_38_34/0.45)] lg:rotate-1"
+          />
         </section>
       </main>
       <Footer />

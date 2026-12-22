@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anek_Devanagari, Geist_Mono } from "next/font/google";
+import { Anek_Devanagari, Geist_Mono, Kalam } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import "./globals.css";
 
@@ -8,6 +8,13 @@ const anek = Anek_Devanagari({
   variable: "--font-anek",
   subsets: ["latin", "devanagari"],
   axes: ["wdth"],
+});
+
+// Handwriting in both scripts, for anything a person would fill in by pen.
+const kalam = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -52,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anek.variable} ${geistMono.variable}`}
+      className={`${anek.variable} ${geistMono.variable} ${kalam.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
