@@ -1,3 +1,6 @@
+/** Production address. Also in package.json and public/robots.txt. */
+export const SITE_URL = "https://hk-nepali-date-picker.vercel.app"
+
 export const GITHUB_REPO = "HimanchalK/Nepali-date-picker"
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`
 

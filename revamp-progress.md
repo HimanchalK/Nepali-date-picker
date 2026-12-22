@@ -46,5 +46,5 @@ Compared with four published npm datasets, then with calendar sites:
 
 ## Left to do
 
-- [ ] Production domain from the owner: then set `homepage` in package.json, and `metadataBase` and `openGraph.url` in `src/app/layout.tsx`. The preview image (`public/og-image.png`) needs `metadataBase` for its absolute URL.
+- [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and `public/robots.txt`.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.

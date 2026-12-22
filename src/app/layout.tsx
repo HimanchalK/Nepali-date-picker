@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anek_Devanagari, Geist_Mono, Kalam } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // One family for Latin and Devanagari; the width axis gives the poster numerals.
@@ -23,6 +24,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // "./" is the address of the current page.
+  alternates: { canonical: "./" },
   title: {
     default: "Nepali Date Picker for shadcn/ui",
     template: "%s | Nepali Date Picker",
@@ -33,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://nepali-date-picker.vercel.app",
+    url: "./",
     siteName: "Nepali Date Picker",
     title: "Nepali Date Picker for shadcn/ui",
     description: "A Bikram Sambat (BS) calendar and date picker for shadcn/ui, styled after the Nepali wall patro.",
