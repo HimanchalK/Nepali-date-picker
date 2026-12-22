@@ -64,14 +64,20 @@ export default function UsagePage() {
       </Section>
 
       <Section title="Date of birth">
-        <Text>Use dropdowns to jump to a month and year.</Text>
+        <Text>
+          Use dropdowns to jump to a month and year. Pass <code>disabled</code>{" "}
+          a function when it needs today&apos;s date:{" "}
+          <code>{"{ after: new Date() }"}</code> reads the clock while the page
+          is prerendered, which stops <code>next build</code> when{" "}
+          <code>cacheComponents</code> is on, as in new Next.js projects.
+        </Text>
         <Example
           code={`<Field>
   <FieldLabel htmlFor="date-of-birth">Date of birth</FieldLabel>
   <NepaliDatePicker
     id="date-of-birth"
     captionLayout="dropdown"
-    disabled={{ after: new Date() }}
+    disabled={(date) => date > new Date()}
   />
 </Field>`}
         >

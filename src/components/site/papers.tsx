@@ -154,7 +154,7 @@ function SchoolForm() {
             captionLayout="dropdown"
             value={birthday}
             onValueChange={setBirthday}
-            disabled={{ after: new Date() }}
+            disabled={(date) => date > new Date()}
             className={LINE}
           />
         </div>

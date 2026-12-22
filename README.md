@@ -30,8 +30,10 @@ const [date, setDate] = React.useState<Date>()
 
 <NepaliDatePicker value={date} onValueChange={setDate} />
 <NepaliDatePicker locale="ne" captionLayout="dropdown" />
-<NepaliDatePicker disabled={{ after: new Date() }} />
+<NepaliDatePicker disabled={(date) => date > new Date()} />
 ```
+
+These go in a client component (`"use client"`). For limits based on today, pass a function as above: `disabled={{ after: new Date() }}` reads the clock while the page is prerendered, which stops `next build` in projects with `cacheComponents` on, the default for new Next.js apps.
 
 Other props are passed to the calendar, which takes the props of [React DayPicker](https://daypicker.dev). Set `showGregorian={false}` to hide the AD dates.
 
@@ -49,7 +51,8 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 - Months count from 0, like `Date.getMonth()`.
 - 1975 to 2100 BS is supported. Conversions return `null` outside it. Future years are projections until the official calendar is published.
 - A picked date is local midnight. Send `format(date, "yyyy-MM-dd")` to a server, not `toISOString()`, which gives the previous day in Nepal.
-- On a prerendered page, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`.
+- `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.
+- On a prerendered page without `cacheComponents`, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`. With `cacheComponents`, it appears once the page has loaded.
 
 ## Develop
 

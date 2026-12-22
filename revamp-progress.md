@@ -44,6 +44,14 @@ Compared with four published npm datasets, then with calendar sites:
 - All four items install from GitHub `main` into a new Vite project, which builds and works in a browser.
 - `nepali-date-input` (which includes the pickers) installs into a new Next.js project, keeps `"use client"` and builds.
 
+## Next.js `cacheComponents` (2026-12-22)
+
+New Next.js apps turn it on, and `next build` then fails on `new Date()` in a prerendered client component.
+
+- `NepaliCalendar` wraps itself in `Suspense`, because DayPicker reads the current date.
+- Docs use `disabled={(date) => date > new Date()}`, which only runs when the calendar renders. Don't go back to `{ after: new Date() }`.
+- Checked in a new Next.js app: builds, and all pickers work in a browser.
+
 ## Left to do
 
 - [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and `public/robots.txt`.

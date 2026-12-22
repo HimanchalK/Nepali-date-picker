@@ -65,7 +65,7 @@ export function DateOfBirthDemo() {
         captionLayout="dropdown"
         placeholder="Select date"
         className="w-full"
-        disabled={{ after: new Date() }}
+        disabled={(date) => date > new Date()}
       />
     </Field>
   )

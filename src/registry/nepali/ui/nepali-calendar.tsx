@@ -196,7 +196,17 @@ const COMPONENTS = { DayButton, MonthCaption, Chevron }
  * A Bikram Sambat calendar styled after the Nepali wall patro. Takes React
  * DayPicker's props and ordinary Date objects; only what is displayed is in BS.
  */
-export function NepaliCalendar({
+export function NepaliCalendar(props: NepaliCalendarProps) {
+  // DayPicker reads the current date. Next.js with cacheComponents only allows
+  // that inside a Suspense boundary, and leaves it out of the prerendered page.
+  return (
+    <React.Suspense fallback={null}>
+      <Calendar {...props} />
+    </React.Suspense>
+  )
+}
+
+function Calendar({
   locale = "en",
   showGregorian = true,
   className,

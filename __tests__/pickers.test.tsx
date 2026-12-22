@@ -160,13 +160,45 @@ describe("NepaliDateInput", () => {
     expect(onValueChange.mock.lastCall[0]).toBeUndefined()
   })
 
-  it("ignores unfinished, impossible and disabled dates", () => {
+  it("marks unfinished, impossible and disabled dates invalid on blur", () => {
     const onValueChange = jest.fn()
     render(<NepaliDateInput defaultValue={bs(2081, 1, 10)} disabled={{ before: bs(2081, 1, 1) }} onValueChange={onValueChange} />)
     for (const text of ["2081-0", "2081-01-32", "2080-12-30"]) type(text)
     expect(onValueChange).not.toHaveBeenCalled()
-    fireEvent.blur(screen.getByRole("textbox"))
-    expect(screen.getByRole("textbox")).toHaveValue("2081-01-10")
+    const input = screen.getByRole("textbox")
+    expect(input).toBeValid()
+    fireEvent.blur(input)
+    expect(input).toHaveValue("2080-12-30")
+    expect(input).toHaveAttribute("aria-invalid", "true")
+    expect(input).toBeInvalid()
+    expect(onValueChange.mock.calls).toEqual([[undefined]])
+
+    type("2081-01-12")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("2081-01-12")
+    expect(input).toBeValid()
+  })
+
+  it("drops invalid text when a date is picked or set from outside", () => {
+    const { rerender } = render(<NepaliDateInput value={undefined} />)
+    const input = screen.getByRole("textbox")
+    type("2081-13-45")
+    fireEvent.blur(input)
+    expect(input).toBeInvalid()
+    rerender(<NepaliDateInput value={bs(2081, 1, 10)} />)
+    expect(input).toHaveValue("2081-01-10")
+    expect(input).toBeValid()
+  })
+
+  it("replaces invalid text with the date picked in the calendar", () => {
+    render(<NepaliDateInput defaultMonth={bs(2081, 1, 1)} />)
+    const input = screen.getByRole("textbox")
+    type("2081-13-45")
+    fireEvent.blur(input)
+    fireEvent.keyDown(input, { key: "ArrowDown" })
+    fireEvent.click(day(/Baishakh 20th, 2081/))
+    expect(input).toHaveValue("2081-01-20")
+    expect(input).toBeValid()
   })
 
   it("opens with ArrowDown and fills the field from the calendar", () => {

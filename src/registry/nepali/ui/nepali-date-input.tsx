@@ -28,7 +28,8 @@ export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat"> & {
 
 /**
  * Date picker with a text field that accepts typed BS dates ("2081-01-15",
- * ASCII or Devanagari digits).
+ * ASCII or Devanagari digits). Text that is not a valid, enabled date clears the
+ * value and marks the field invalid when it loses focus.
  */
 export function NepaliDateInput(props: NepaliDateInputProps) {
   const {
@@ -46,36 +47,68 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   const { disabled } = calendarProps
   const [open, setOpen] = React.useState(false)
   const [internal, setInternal] = React.useState(defaultValue)
-  // What is being typed. Null when not typing: the field then shows the date.
+  // Typed text, kept after blur only if it is not a date. Null shows the date.
   const [draft, setDraft] = React.useState<string | null>(null)
+  const [typing, setTyping] = React.useState(false)
   const date = "value" in props ? value : internal
+  const invalid = draft !== null && !typing && !date
+
+  // Stops a plain form from submitting the text, as with a native date input.
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  React.useEffect(() => {
+    inputRef.current?.setCustomValidity(
+      !invalid
+        ? ""
+        : locale === "ne"
+          ? "मान्य मिति लेख्नुहोस्"
+          : "Enter a valid date."
+    )
+  }, [invalid, locale])
 
   function setDate(next: Date | undefined) {
     setInternal(next)
     onValueChange?.(next)
   }
 
-  function handleType(text: string) {
-    setDraft(text)
-    if (!text.trim()) return setDate(undefined)
+  /** The date in the text, if it is one that can be picked. */
+  function read(text: string) {
     const typed = parseBSDate(text)
     if (typed && !(disabled && dateMatchModifiers(typed, disabled))) {
-      setDate(typed)
+      return typed
     }
+  }
+
+  function handleType(text: string) {
+    setDraft(text)
+    setTyping(true)
+    const typed = read(text)
+    if (typed || !text.trim()) setDate(typed)
+  }
+
+  function handleBlur() {
+    if (!typing || draft === null) return
+    setTyping(false)
+    if (!draft.trim() || read(draft)) return setDraft(null)
+    if (date) setDate(undefined)
   }
 
   return (
     <InputGroup className={className}>
       <InputGroupInput
+        ref={inputRef}
         id={id}
         name={name}
         autoComplete="off"
         placeholder={placeholder}
-        aria-invalid={ariaInvalid}
+        aria-invalid={invalid || ariaInvalid}
         disabled={disabled === true}
-        value={draft ?? formatBSDate(date, "yyyy-MM-dd", locale)}
+        value={
+          draft !== null && (typing || !date)
+            ? draft
+            : formatBSDate(date, "yyyy-MM-dd", locale)
+        }
         onChange={(e) => handleType(e.target.value)}
-        onBlur={() => setDraft(null)}
+        onBlur={handleBlur}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault()
@@ -108,6 +141,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
               mode="single"
               selected={date}
               onSelect={(next) => {
+                setDraft(null)
                 setDate(next)
                 setOpen(false)
               }}

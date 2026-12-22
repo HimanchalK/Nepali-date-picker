@@ -72,7 +72,8 @@ export default function ApiPage() {
         <Text>
           Same props as <code>NepaliDatePicker</code> without{" "}
           <code>dateFormat</code>, plus <code>name</code>. Text that is not a
-          valid, enabled date is ignored and reverts when the field loses focus.
+          valid, enabled date stays in the field when it loses focus, marked{" "}
+          <code>aria-invalid</code>, and the value becomes undefined.
         </Text>
       </Section>
 
