@@ -2,7 +2,7 @@
 
 Handoff notes. Last updated: 2026-12-22.
 
-**Workflow:** all work is on `fix/core-logic-and-tests` (local, not pushed). Commit as work lands; push only when the owner says so.
+**Workflow:** work happens on `main`; the revamp branch is merged and deleted. Push only when the owner says so. No AI attribution in commits or PRs.
 
 ## Current state
 
@@ -36,8 +36,12 @@ Compared with four published npm datasets, then with calendar sites:
 
 2096 (364 days) and 2099 match Hamro Patro and were left alone.
 
+## Verified after the merge (2026-12-22)
+
+- All four items install from GitHub `main` into a new Vite project, which builds and works in a browser.
+- `nepali-date-input` (which includes the pickers) installs into a new Next.js project, keeps `"use client"` and builds.
+
 ## Left to do
 
-- [ ] Merge to `main` and push. The install command only works once `registry.json` is on GitHub's default branch.
-- [ ] Production domain from the owner: then set `homepage` in package.json and `metadataBase` in `src/app/layout.tsx`.
-- [ ] `/og-image.png` is referenced in the metadata but does not exist.
+- [ ] Production domain from the owner: then set `homepage` in package.json, and `metadataBase` and `openGraph.url` in `src/app/layout.tsx`. The preview image (`public/og-image.png`) needs `metadataBase` for its absolute URL.
+- [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
