@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CalendarIcon, ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -11,7 +11,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import {
+  formatBSDate,
+  type NepaliLocale,
+} from "@/registry/nepali/lib/nepali-date"
 import {
   NepaliCalendar,
   type NepaliCalendarProps,
@@ -38,6 +41,27 @@ type PickerProps<T> = Omit<
 
 export type NepaliDatePickerProps = PickerProps<Date>
 export type NepaliDateRangePickerProps = PickerProps<DateRange>
+
+/** A leaf of a tear-off calendar showing the chosen day. */
+export function DateLeaf({
+  date,
+  locale = "en",
+}: {
+  date?: Date
+  locale?: NepaliLocale
+}) {
+  return (
+    <span
+      aria-hidden
+      className="flex size-5.5 shrink-0 flex-col overflow-hidden rounded-[3px] border border-current/40 text-[0.6875rem] leading-none font-semibold text-foreground"
+    >
+      <span className="h-1 bg-saturday" />
+      <span className="flex flex-1 items-center justify-center">
+        {formatBSDate(date, "d", locale)}
+      </span>
+    </span>
+  )
+}
 
 /**
  * Controlled when the `value` prop is present at all: with `useState<Date>()`
@@ -87,12 +111,15 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
         data-empty={!date}
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground",
+          "w-56 justify-start gap-2.5 px-2.5 text-left font-normal has-[>svg]:px-2.5 data-[empty=true]:text-muted-foreground",
           className
         )}
       >
-        {date ? formatBSDate(date, dateFormat, locale) : placeholder}
-        <ChevronDownIcon />
+        <DateLeaf date={date} locale={locale} />
+        <span className="truncate">
+          {date ? formatBSDate(date, dateFormat, locale) : placeholder}
+        </span>
+        <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <NepaliCalendar
@@ -140,17 +167,20 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
         data-empty={!range?.from}
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "w-60 justify-start px-2.5 text-left font-normal data-[empty=true]:text-muted-foreground",
+          "w-72 justify-start gap-2.5 px-2.5 text-left font-normal data-[empty=true]:text-muted-foreground",
           className
         )}
       >
-        <CalendarIcon />
-        {range?.from
-          ? [range.from, range.to]
-              .filter((date) => date !== undefined)
-              .map((date) => formatBSDate(date, dateFormat, locale))
-              .join(" - ")
-          : placeholder}
+        <DateLeaf date={range?.from} locale={locale} />
+        <span className="truncate">
+          {range?.from
+            ? [range.from, range.to]
+                .filter((date) => date !== undefined)
+                .map((date) => formatBSDate(date, dateFormat, locale))
+                .join(" - ")
+            : placeholder}
+        </span>
+        <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <NepaliCalendar

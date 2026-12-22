@@ -1,0 +1,89 @@
+import type { Metadata } from "next"
+
+import { CodeBlock } from "@/components/docs/code-block"
+import { DatePickerDemo } from "@/components/docs/demos"
+import {
+  DocsPage,
+  Example,
+  PropsTable,
+  Section,
+  Text,
+} from "@/components/docs/page"
+import { addCommand } from "@/lib/site"
+
+export const metadata: Metadata = { title: "Get started" }
+
+const usage = `"use client"
+
+import * as React from "react"
+import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
+
+export function Example() {
+  const [date, setDate] = React.useState<Date>()
+  return <NepaliDatePicker value={date} onValueChange={setDate} />
+}`
+
+export default function GetStartedPage() {
+  return (
+    <DocsPage
+      title="Get started"
+      description="Add the picker to a React project that uses shadcn/ui."
+    >
+      <Section title="Install">
+        <Text>
+          No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first.
+        </Text>
+        <CodeBlock code={addCommand("nepali-date-picker")} />
+        <Text>
+          This copies the source into your project, adds the shadcn components
+          it needs, and adds one colour, <code>--saturday</code>, to your CSS.
+          If the CLI offers to overwrite a component you have changed, answer
+          no.
+        </Text>
+      </Section>
+
+      <Section title="Use">
+        <Example code={usage}>
+          <DatePickerDemo />
+        </Example>
+        <Text>
+          The value is an ordinary <code>Date</code> at midnight, local time.
+          Forms, validation and your API don&apos;t need to know about BS. Dates
+          from 1975 to 2100 BS (April 1918 to April 2044) are supported.
+        </Text>
+      </Section>
+
+      <Section title="Theme">
+        <Text>
+          The picker uses your shadcn colours: <code>--primary</code> for the
+          pen ring and ranges, <code>--muted</code> for today, and{" "}
+          <code>--saturday</code> for the weekly holiday.
+        </Text>
+      </Section>
+
+      <Section title="What you can install">
+        <PropsTable
+          headings={["Item", "Type", "Contents"]}
+          rows={[
+            [
+              "nepali-date-picker",
+              "ui",
+              "Single and range pickers, and the calendar.",
+            ],
+            [
+              "nepali-date-input",
+              "ui",
+              "Text field for typed dates, and everything above.",
+            ],
+            ["nepali-calendar", "ui", "Only the calendar."],
+            [
+              "nepali-date",
+              "lib",
+              "Only conversion, formatting and parsing. No React.",
+            ],
+          ]}
+        />
+      </Section>
+    </DocsPage>
+  )
+}

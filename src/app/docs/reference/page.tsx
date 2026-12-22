@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, PropsTable, Section, Text } from "@/components/docs/page"
 
-export const metadata: Metadata = { title: "API reference" }
+export const metadata: Metadata = { title: "Reference" }
 
 const functions = `import {
   convertADToBS,
@@ -25,9 +25,8 @@ parseBSDate("2081-01-32") // null, Baishakh 2081 has 31 days`
 export default function ApiPage() {
   return (
     <DocsPage
-      title="API reference"
-      description="Props and functions of every item."
-      next={{ href: "/docs/advanced", label: "Forms and time zones" }}
+      title="Reference"
+      description="Props and functions, for looking things up."
     >
       <Section title="NepaliDatePicker, NepaliDateRangePicker">
         <Text>
@@ -37,11 +36,31 @@ export default function ApiPage() {
         </Text>
         <PropsTable
           rows={[
-            ["value", "Date | DateRange", "Controls the picker. Pass undefined for no date."],
-            ["defaultValue", "Date | DateRange", "Initial value when not controlled."],
-            ["onValueChange", "(value | undefined) => void", "Called on every change, and with undefined when cleared."],
-            ["locale", '"en" | "ne"', "Language and digits. Defaults to English."],
-            ["dateFormat", "string", 'date-fns tokens for the button text, shown in BS. Defaults to "PPP" ("LLL dd, y" for ranges).'],
+            [
+              "value",
+              "Date | DateRange",
+              "Controls the picker. Pass undefined for no date.",
+            ],
+            [
+              "defaultValue",
+              "Date | DateRange",
+              "Initial value when not controlled.",
+            ],
+            [
+              "onValueChange",
+              "(value | undefined) => void",
+              "Called on every change, and with undefined when cleared.",
+            ],
+            [
+              "locale",
+              '"en" | "ne"',
+              "Language and digits. Defaults to English.",
+            ],
+            [
+              "dateFormat",
+              "string",
+              'date-fns tokens for the button text, shown in BS. Defaults to "PPP" ("LLL dd, y" for ranges).',
+            ],
             ["placeholder", "string", "Button text when there is no date."],
             ["className", "string", "Classes for the button."],
             ["id", "string", "Id of the button, for a label."],
@@ -53,25 +72,37 @@ export default function ApiPage() {
         <Text>
           Same props as <code>NepaliDatePicker</code> without{" "}
           <code>dateFormat</code>, plus <code>name</code>. Text that is not a
-          valid, enabled date is ignored and reverts when the field loses
-          focus.
+          valid, enabled date is ignored and reverts when the field loses focus.
         </Text>
       </Section>
 
       <Section title="NepaliCalendar">
         <Text>
-          Same props as the shadcn/ui <code>Calendar</code>, except that{" "}
-          <code>locale</code> is <code>&quot;en&quot;</code> or{" "}
-          <code>&quot;ne&quot;</code>.
+          Takes the props of React DayPicker, such as <code>mode</code>,{" "}
+          <code>selected</code>, <code>onSelect</code> and{" "}
+          <code>classNames</code>, and these two:
         </Text>
+        <PropsTable
+          rows={[
+            [
+              "locale",
+              '"en" | "ne"',
+              "Language and digits. Defaults to English.",
+            ],
+            [
+              "showGregorian",
+              "boolean",
+              "Shows AD dates in small print. Defaults to true. The pickers take it too.",
+            ],
+          ]}
+        />
       </Section>
 
       <Section title="Functions">
         <Text>
           Months count from 0 (Baishakh), like <code>Date.getMonth()</code>.
-          Conversions return null for dates that don&apos;t exist or are
-          outside 1975 to 2100 BS; <code>formatBSDate</code> returns an empty
-          string.
+          Conversions return null for dates that don&apos;t exist or are outside
+          1975 to 2100 BS; <code>formatBSDate</code> returns an empty string.
         </Text>
         <CodeBlock code={functions} />
       </Section>

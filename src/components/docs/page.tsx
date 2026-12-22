@@ -1,37 +1,25 @@
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-
 import { CodeBlock } from "@/components/docs/code-block"
-import { Button } from "@/components/ui/button"
 
 export function DocsPage({
   title,
   description,
-  next,
   children,
 }: {
   title: string
   description: string
-  next?: { href: string; label: string }
   children: React.ReactNode
 }) {
   return (
     <article className="space-y-12">
       <header>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight">{title}</h1>
-        <p className="text-xl leading-relaxed text-muted-foreground">
+        <h1 className="font-poster text-4xl leading-none sm:text-5xl">
+          {title}
+        </h1>
+        <p className="mt-4 max-w-prose text-xl leading-snug text-muted-foreground">
           {description}
         </p>
       </header>
       {children}
-      {next && (
-        <Button asChild size="lg">
-          <Link href={next.href}>
-            {next.label}
-            <ArrowRight />
-          </Link>
-        </Button>
-      )}
     </article>
   )
 }
@@ -53,7 +41,7 @@ export function Section({
 
 export function Text({ children }: { children: React.ReactNode }) {
   return (
-    <p className="leading-relaxed text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-sm">
+    <p className="max-w-prose text-[1.0625rem] leading-relaxed [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem]">
       {children}
     </p>
   )
@@ -68,23 +56,32 @@ export function Example({
   children: React.ReactNode
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border">
-      <div className="flex min-h-40 items-center justify-center p-6">
-        {children}
-      </div>
-      <CodeBlock code={code} className="rounded-none border-x-0 border-b-0" />
+    <div className="rounded-md border">
+      <div className="flex min-h-32 items-center p-5 sm:p-8">{children}</div>
+      <CodeBlock code={code} className="rounded-t-none" />
     </div>
   )
 }
 
-export function PropsTable({ rows }: { rows: [string, string, string][] }) {
+export function PropsTable({
+  headings = ["Name", "Type", "Description"],
+  rows,
+}: {
+  headings?: string[]
+  rows: [string, string, string][]
+}) {
   return (
-    <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full text-sm">
-        <thead className="bg-muted/50 text-left">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable table"
+      className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <table className="w-full text-base">
+        <thead className="border-b-2 border-foreground text-left">
           <tr>
-            {["Name", "Type", "Description"].map((heading) => (
-              <th key={heading} scope="col" className="p-4 font-semibold">
+            {headings.map((heading) => (
+              <th key={heading} scope="col" className="py-2 pr-6 font-bold">
                 {heading}
               </th>
             ))}
@@ -93,11 +90,13 @@ export function PropsTable({ rows }: { rows: [string, string, string][] }) {
         <tbody className="divide-y">
           {rows.map(([name, type, description]) => (
             <tr key={name}>
-              <td className="p-4 font-mono">{name}</td>
-              <td className="p-4 font-mono text-xs text-muted-foreground">
+              <td className="py-3 pr-6 align-top font-mono text-[0.8125rem] font-semibold">
+                {name}
+              </td>
+              <td className="py-3 pr-6 align-top font-mono text-xs text-muted-foreground">
                 {type}
               </td>
-              <td className="p-4">{description}</td>
+              <td className="min-w-56 py-3 align-top">{description}</td>
             </tr>
           ))}
         </tbody>

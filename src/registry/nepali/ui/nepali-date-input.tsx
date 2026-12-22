@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CalendarIcon } from "lucide-react"
 import { dateMatchModifiers } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -18,7 +17,10 @@ import {
 } from "@/components/ui/popover"
 import { formatBSDate, parseBSDate } from "@/registry/nepali/lib/nepali-date"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
-import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
+import {
+  DateLeaf,
+  type NepaliDatePickerProps,
+} from "@/registry/nepali/ui/nepali-date-picker"
 
 export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat"> & {
   name?: string
@@ -88,10 +90,10 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
             aria-label={locale === "ne" ? "मिति छान्नुहोस्" : "Select date"}
             className={cn(
               buttonVariants({ variant: "ghost" }),
-              "size-6 rounded-[calc(var(--radius)-5px)] p-0 shadow-none has-[>svg]:p-0"
+              "size-7 rounded-sm p-0 shadow-none has-[>svg]:p-0"
             )}
           >
-            <CalendarIcon />
+            <DateLeaf date={date} locale={locale} />
           </PopoverTrigger>
           <PopoverContent
             className="w-auto overflow-hidden p-0"

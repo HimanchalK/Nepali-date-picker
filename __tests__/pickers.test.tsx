@@ -23,8 +23,11 @@ describe("NepaliCalendar", () => {
     expect(caption()).toBe("Baishakh 2081")
     const weeks = within(screen.getByRole("grid")).getAllByRole("row").slice(-6)
     // Baishakh 2081 began on a Saturday and had 31 days.
-    expect(weeks[0]).toHaveTextContent(/^1$/)
-    expect(weeks[1]).toHaveTextContent(/^2345678$/)
+    // Each cell holds the BS day, then the AD day (13 to 20 April 2024).
+    const cells = weeks.map((week) => within(week).getAllByRole("button").map((b) => [...b.childNodes].map((n) => n.textContent).join("/")))
+    expect(cells[0]).toEqual(["1/13"])
+    expect(cells[1]).toEqual(["2/14", "3/15", "4/16", "5/17", "6/18", "7/19", "8/20"])
+    expect(screen.getByText("Apr/May 2024")).toBeInTheDocument()
     expect(screen.getAllByRole("button", { name: /Baishakh/ })).toHaveLength(31)
   })
 
@@ -56,7 +59,7 @@ describe("NepaliCalendar", () => {
     )
     const [month, year] = screen.getAllByRole("combobox")
     expect(within(year).getAllByRole("option").map((o) => o.textContent)).toEqual(["2080", "2081", "2082", "2083"])
-    expect(within(month).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual(["Bai", "Jes", "Asa"])
+    expect(within(month).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual(["Baishakh", "Jestha", "Asar"])
     fireEvent.change(year, { target: { value: "2083" } })
     fireEvent.change(month, { target: { value: "5" } })
     expect(caption()).toBe("Aswin 2083")

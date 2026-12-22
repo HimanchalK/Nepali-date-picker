@@ -2,14 +2,12 @@
 
 import * as React from "react"
 import dynamic from "next/dynamic"
+import { format } from "date-fns"
 import type { DateRange } from "react-day-picker"
 
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  convertBSToAD,
-  formatBSDate,
-} from "@/registry/nepali/lib/nepali-date"
+import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
@@ -23,7 +21,7 @@ const NepaliCalendar = dynamic(
     import("@/registry/nepali/ui/nepali-calendar").then(
       (module) => module.NepaliCalendar
     ),
-  { ssr: false, loading: () => <div className="h-[306px] w-[250px]" /> }
+  { ssr: false, loading: () => <div className="h-[370px]" /> }
 )
 
 export function CalendarDemo({ locale }: { locale?: "en" | "ne" }) {
@@ -34,7 +32,6 @@ export function CalendarDemo({ locale }: { locale?: "en" | "ne" }) {
       selected={date}
       onSelect={setDate}
       locale={locale}
-      className="rounded-md border shadow-sm"
       captionLayout="dropdown"
     />
   )
@@ -43,12 +40,12 @@ export function CalendarDemo({ locale }: { locale?: "en" | "ne" }) {
 export function DatePickerDemo() {
   const [date, setDate] = React.useState<Date>()
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col gap-2">
       <NepaliDatePicker value={date} onValueChange={setDate} />
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {date
-          ? `${formatBSDate(date, "yyyy-MM-dd")} BS is ${date.toDateString()}`
-          : "The value is a normal Date."}
+          ? `Your code gets ${format(date, "d MMMM yyyy")}.`
+          : "No date picked yet."}
       </p>
     </div>
   )
@@ -61,7 +58,7 @@ export function RangeDemo() {
 
 export function DateOfBirthDemo() {
   return (
-    <Field className="w-52">
+    <Field className="w-56">
       <FieldLabel htmlFor="date-of-birth">Date of birth</FieldLabel>
       <NepaliDatePicker
         id="date-of-birth"
@@ -76,7 +73,7 @@ export function DateOfBirthDemo() {
 
 export function InputDemo() {
   return (
-    <Field className="w-52">
+    <Field className="w-56">
       <FieldLabel htmlFor="typed-date">Joining date</FieldLabel>
       <NepaliDateInput id="typed-date" />
     </Field>

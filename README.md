@@ -1,8 +1,10 @@
 # Nepali Date Picker
 
-The [shadcn/ui](https://ui.shadcn.com) calendar and date picker in Bikram Sambat (BS), distributed as a shadcn registry.
+A Bikram Sambat (BS) calendar and date picker for [shadcn/ui](https://ui.shadcn.com), styled after the Nepali wall patro. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
-It renders the `Calendar` and `Popover` already in your project and only replaces the calendar maths, through React DayPicker's `dateLib` option. It looks and behaves exactly like your shadcn date picker, and values are ordinary `Date` objects.
+It is distributed as a shadcn registry, uses your theme colours, and gives you ordinary `Date` objects.
+
+![Nepali Date Picker](public/og-image.png)
 
 ## Install
 
@@ -31,7 +33,9 @@ const [date, setDate] = React.useState<Date>()
 <NepaliDatePicker disabled={{ after: new Date() }} />
 ```
 
-Other props are passed to the calendar, which takes the same props as the shadcn/ui `Calendar`.
+Other props are passed to the calendar, which takes the props of [React DayPicker](https://daypicker.dev). Set `showGregorian={false}` to hide the AD dates.
+
+Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.
 
 ```ts
 import { convertADToBS, convertBSToAD, formatBSDate, parseBSDate } from "@/lib/nepali-date"

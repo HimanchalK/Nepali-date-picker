@@ -17,7 +17,7 @@ export function ThemeToggle() {
   const mounted = useIsClient();
 
   if (!mounted) {
-    return <Button variant="ghost" size="icon" className="w-9 h-9" />;
+    return <Button variant="ghost" size="icon" className="size-9" />;
   }
 
   return (
@@ -25,7 +25,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="w-9 h-9"
+      className="size-9"
     >
       <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
       <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { CodeBlock } from "@/components/docs/code-block"
 import {
   CalendarDemo,
   DateOfBirthDemo,
@@ -12,14 +13,35 @@ import {
 } from "@/components/docs/demos"
 import { DocsPage, Example, Section, Text } from "@/components/docs/page"
 
-export const metadata: Metadata = { title: "Usage" }
+export const metadata: Metadata = { title: "Examples" }
+
+const form = `<Controller
+  name="joinedOn"
+  control={form.control}
+  render={({ field, fieldState }) => (
+    <Field data-invalid={fieldState.invalid}>
+      <FieldLabel htmlFor={field.name}>Joined on</FieldLabel>
+      <NepaliDatePicker
+        id={field.name}
+        value={field.value}
+        onValueChange={field.onChange}
+        aria-invalid={fieldState.invalid}
+      />
+      {fieldState.error && <FieldError errors={[fieldState.error]} />}
+    </Field>
+  )}
+/>`
+
+const api = `import { format } from "date-fns"
+
+format(date, "yyyy-MM-dd")       // "2024-04-13", AD
+formatBSDate(date, "yyyy-MM-dd") // "2081-01-01", BS`
 
 export default function UsagePage() {
   return (
     <DocsPage
-      title="Usage"
-      description="The examples from the shadcn/ui date picker docs, in BS."
-      next={{ href: "/docs/api", label: "API reference" }}
+      title="Examples"
+      description="Working pickers with the code behind each one."
     >
       <Section title="Date picker">
         <Example
@@ -99,7 +121,7 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
       </Section>
 
       <Section title="Time">
-        <Text>As in shadcn/ui, pair the picker with a time input.</Text>
+        <Text>Pair the picker with a time input.</Text>
         <Example
           code={`<NepaliDatePicker />
 <Input type="time" defaultValue="10:30" />`}
@@ -110,8 +132,8 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
 
       <Section title="Calendar">
         <Text>
-          <code>NepaliCalendar</code> takes the same props as the shadcn/ui{" "}
-          <code>Calendar</code>.
+          <code>NepaliCalendar</code> stays open on the page. Set{" "}
+          <code>showGregorian</code> to false to hide the AD dates.
         </Text>
         <Example
           code={`<NepaliCalendar
@@ -119,11 +141,35 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
   selected={date}
   onSelect={setDate}
   captionLayout="dropdown"
-  className="rounded-md border shadow-sm"
 />`}
         >
           <CalendarDemo />
         </Example>
+      </Section>
+
+      <Section title="React Hook Form">
+        <Text>
+          The value is a <code>Date</code>, so a schema like{" "}
+          <code>z.date()</code> works as usual.
+        </Text>
+        <CodeBlock code={form} />
+      </Section>
+
+      <Section title="Sending dates to a server">
+        <Text>
+          A picked date is midnight in the user&apos;s time zone.{" "}
+          <code>toISOString()</code> converts to UTC, which in Nepal gives the
+          previous day. Send the calendar day instead.
+        </Text>
+        <CodeBlock code={api} />
+      </Section>
+
+      <Section title="Today in Nepal">
+        <Text>
+          &quot;Today&quot; follows the visitor&apos;s clock. Set{" "}
+          <code>timeZone</code> to always use Nepal&apos;s.
+        </Text>
+        <CodeBlock code={`<NepaliDatePicker timeZone="Asia/Kathmandu" />`} />
       </Section>
     </DocsPage>
   )

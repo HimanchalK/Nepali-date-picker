@@ -6,13 +6,14 @@ Handoff notes. Last updated: 2026-12-22.
 
 ## Current state
 
-The npm package is gone. The project is now a shadcn registry (`registry.json`) served straight from GitHub, and the picker is shadcn's own Calendar with a BS `dateLib`.
+The project is a shadcn registry (`registry.json`) served straight from GitHub. The picker is React DayPicker with a BS `dateLib` and its own look, modelled on the printed Nepali wall patro.
 
 - `src/registry/nepali/lib/nepali-date-data.ts`: month lengths, BS 1975 to 2100.
 - `src/registry/nepali/lib/nepali-date.ts`: conversion, formatting, parsing.
 - `src/registry/nepali/lib/nepali-date-lib.ts`: `dateLib` for React DayPicker.
 - `src/registry/nepali/ui/`: calendar, date and range picker, typed input.
-- `src/components/ui/`: unmodified shadcn components, used by the site.
+- `src/components/ui/`: unmodified shadcn components, used by the pickers and the site.
+- `src/components/site/`, `src/components/docs/`: the website.
 
 ## Decisions
 
@@ -20,7 +21,9 @@ The npm package is gone. The project is now a shadcn registry (`registry.json`) 
 - Locale codes are `en` and `ne` (was `np`).
 - Each registry item lists all its files instead of depending on sibling items, so it installs from GitHub, a URL or a local file.
 - Popover triggers use `buttonVariants` rather than `asChild`, so the same source works on Radix and Base UI.
-- The site uses shadcn's neutral theme and Geist, so the demos look like stock shadcn.
+- The picker no longer copies shadcn's look (owner's choice, 2026-12-22, replacing the earlier "exactly like shadcn"). It still takes its colours from the user's theme, plus `--saturday`, which the registry adds.
+- Site design: a patro hanging on a mint wall. Crimson masthead and Saturdays, blue ink, Anek Devanagari for everything but code. The pen ring is the one flourish; keep the rest quiet.
+- Docs are three pages: `/docs`, `/docs/examples`, `/docs/reference`. Old URLs redirect in `next.config.ts`.
 
 ## Data corrections (2026-12-22)
 
