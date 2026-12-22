@@ -13,7 +13,7 @@ export function Footer() {
               <span>Nepali Date Picker</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm">
-              A beautiful, accessible Bikram Sambat date picker for React and Next.js applications.
+              The shadcn/ui date picker in Bikram Sambat.
             </p>
           </div>
 

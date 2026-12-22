@@ -2,20 +2,19 @@
 
 import { motion } from "framer-motion";
 
-const codeExample = `import { BSDatePicker } from 'nepali-date-picker/components';
+const codeExample = `import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
 
-function MyComponent() {
-  const [date, setDate] = useState({ year: 2081, month: 0, day: 1 });
+export function MyForm() {
+  const [date, setDate] = React.useState<Date>()
 
   return (
-    <BSDatePicker 
+    <NepaliDatePicker
       value={date}
-      onChange={setDate}
-      locale="np"
-      minDate={{ year: 2080, month: 0, day: 1 }}
-      maxDate={{ year: 2082, month: 11, day: 30 }}
+      onValueChange={setDate}
+      locale="ne"
+      captionLayout="dropdown"
     />
-  );
+  )
 }`;
 
 export function CodeSection() {
@@ -32,7 +31,7 @@ export function CodeSection() {
             Simple to Use
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get started with just a few lines of code. Full TypeScript support included.
+            The value is a normal Date, so it fits the forms and APIs you already have.
           </p>
         </motion.div>
 
@@ -52,7 +51,7 @@ export function CodeSection() {
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
                 <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="ml-4 text-sm text-muted-foreground">App.tsx</span>
+                <span className="ml-4 text-sm text-muted-foreground">my-form.tsx</span>
               </div>
               <pre className="p-6 overflow-x-auto">
                 <code className="text-sm font-mono text-foreground">

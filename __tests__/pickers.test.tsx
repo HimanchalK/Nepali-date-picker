@@ -1,0 +1,175 @@
+import { useState } from "react"
+import { act, fireEvent, render, screen, within } from "@testing-library/react"
+import type { DateRange } from "react-day-picker"
+
+import { convertBSToAD, formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
+import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
+import { NepaliDatePicker, NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
+
+const bs = (year: number, month: number, day: number) => convertBSToAD({ year, month: month - 1, day })!
+const show = (date?: Date) => formatBSDate(date, "yyyy-MM-dd")
+const day = (name: string | RegExp) => screen.getByRole("button", { name })
+const caption = () => screen.getByRole("grid").getAttribute("aria-label")
+const next = () => screen.getByRole("button", { name: /next month/i })
+const previous = () => screen.getByRole("button", { name: /previous month/i })
+
+// Popovers are positioned asynchronously; let that finish before teardown.
+afterEach(() => act(async () => {}))
+
+describe("NepaliCalendar", () => {
+  it("lays out a BS month on the right weekdays", () => {
+    render(<NepaliCalendar mode="single" defaultMonth={bs(2081, 1, 1)} showOutsideDays={false} />)
+    expect(caption()).toBe("Baishakh 2081")
+    const weeks = within(screen.getByRole("grid")).getAllByRole("row").slice(-6)
+    // Baishakh 2081 began on a Saturday and had 31 days.
+    expect(weeks[0]).toHaveTextContent(/^1$/)
+    expect(weeks[1]).toHaveTextContent(/^2345678$/)
+    expect(screen.getAllByRole("button", { name: /Baishakh/ })).toHaveLength(31)
+  })
+
+  it("navigates by BS month and across the year", () => {
+    render(<NepaliCalendar mode="single" defaultMonth={bs(2081, 12, 5)} />)
+    fireEvent.click(next())
+    expect(caption()).toBe("Baishakh 2082")
+    fireEvent.click(previous())
+    expect(caption()).toBe("Chaitra 2081")
+  })
+
+  it("stops at both ends of the supported range", () => {
+    const { unmount } = render(<NepaliCalendar mode="single" defaultMonth={bs(1975, 1, 1)} />)
+    expect(previous()).toHaveAttribute("aria-disabled", "true")
+    unmount()
+    render(<NepaliCalendar mode="single" defaultMonth={bs(2100, 12, 1)} numberOfMonths={2} showWeekNumber fixedWeeks />)
+    expect(next()).toHaveAttribute("aria-disabled", "true")
+    expect(screen.getAllByRole("grid").map((g) => g.getAttribute("aria-label"))).toEqual(["Falgun 2100", "Chaitra 2100"])
+  })
+
+  it.each(["label", "dropdown"] as const)("survives a today outside the range (%s)", (captionLayout) => {
+    render(<NepaliCalendar mode="single" captionLayout={captionLayout} today={new Date(2060, 0, 1)} />)
+    expect(caption()).toBe("Chaitra 2100")
+  })
+
+  it("offers BS months and years in dropdowns", () => {
+    render(
+      <NepaliCalendar mode="single" captionLayout="dropdown" defaultMonth={bs(2081, 2, 1)} startMonth={bs(2080, 1, 1)} endMonth={bs(2083, 12, 1)} />
+    )
+    const [month, year] = screen.getAllByRole("combobox")
+    expect(within(year).getAllByRole("option").map((o) => o.textContent)).toEqual(["2080", "2081", "2082", "2083"])
+    expect(within(month).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual(["Bai", "Jes", "Asa"])
+    fireEvent.change(year, { target: { value: "2083" } })
+    fireEvent.change(month, { target: { value: "5" } })
+    expect(caption()).toBe("Aswin 2083")
+  })
+
+  it("moves focus by day, week and month from the keyboard", () => {
+    render(<NepaliCalendar mode="single" autoFocus defaultMonth={bs(2081, 1, 31)} selected={bs(2081, 1, 31)} />)
+    const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key })
+    const focused = () => document.activeElement!.getAttribute("aria-label")
+    press("ArrowRight")
+    expect(focused()).toContain("Jestha 1st, 2081")
+    press("ArrowUp")
+    expect(focused()).toContain("Baishakh 25th, 2081")
+    press("PageDown")
+    expect(focused()).toContain("Jestha 25th, 2081")
+  })
+
+  it("renders in Nepali", () => {
+    render(<NepaliCalendar mode="single" locale="ne" defaultMonth={bs(2081, 1, 1)} />)
+    expect(caption()).toBe("वैशाख २०८१")
+    expect(day("२०८१ वैशाख १५, शनिबार")).toHaveTextContent("१५")
+    expect(screen.getByRole("button", { name: "अर्को महिना" })).toBeInTheDocument()
+  })
+})
+
+describe("NepaliDatePicker", () => {
+  it("picks a date, shows it and closes", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliDatePicker defaultMonth={bs(2081, 1, 1)} onValueChange={onValueChange} />)
+    fireEvent.click(screen.getByText("Pick a date"))
+    fireEvent.click(day(/Baishakh 15th, 2081/))
+    expect(show(onValueChange.mock.calls[0][0])).toBe("2081-01-15")
+    expect(screen.queryByRole("grid")).toBeNull()
+    expect(day("Baishakh 15th, 2081")).toBeInTheDocument()
+  })
+
+  it("follows a controlled value, including a reset to undefined", () => {
+    function Form() {
+      const [date, setDate] = useState<Date>()
+      return (
+        <>
+          <NepaliDatePicker value={date} onValueChange={setDate} defaultMonth={bs(2081, 1, 1)} />
+          <button onClick={() => setDate(undefined)}>Reset</button>
+        </>
+      )
+    }
+    render(<Form />)
+    fireEvent.click(screen.getByText("Pick a date"))
+    fireEvent.click(day(/Baishakh 2nd, 2081/))
+    expect(screen.queryByText("Pick a date")).toBeNull()
+    fireEvent.click(day("Reset"))
+    expect(screen.getByText("Pick a date")).toBeInTheDocument()
+  })
+
+  it("does not select disabled days", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliDatePicker defaultMonth={bs(2081, 1, 1)} disabled={{ before: bs(2081, 1, 10) }} onValueChange={onValueChange} />)
+    fireEvent.click(screen.getByText("Pick a date"))
+    expect(day(/Baishakh 9th, 2081/)).toBeDisabled()
+    expect(day(/Baishakh 10th, 2081/)).toBeEnabled()
+  })
+
+  it("disables the trigger", () => {
+    render(<NepaliDatePicker disabled />)
+    expect(screen.getByRole("button")).toBeDisabled()
+  })
+})
+
+describe("NepaliDateRangePicker", () => {
+  it("selects a range across two months", () => {
+    const onValueChange = jest.fn<void, [DateRange | undefined]>()
+    render(<NepaliDateRangePicker defaultMonth={bs(2081, 1, 1)} showOutsideDays={false} onValueChange={onValueChange} />)
+    fireEvent.click(screen.getByText("Pick a date"))
+    expect(screen.getAllByRole("grid")).toHaveLength(2)
+    fireEvent.click(day(/Baishakh 30th, 2081/))
+    fireEvent.click(day(/Jestha 3rd, 2081/))
+    const range = onValueChange.mock.calls[1][0]
+    expect([show(range?.from), show(range?.to)]).toEqual(["2081-01-30", "2081-02-03"])
+    expect(screen.getByText("Bai 30, 2081 - Jes 03, 2081")).toBeInTheDocument()
+    expect(screen.getAllByRole("button", { name: /, selected$/ })).toHaveLength(5)
+  })
+})
+
+describe("NepaliDateInput", () => {
+  const type = (text: string) => fireEvent.change(screen.getByRole("textbox"), { target: { value: text } })
+
+  it("accepts typed dates in either script and tidies up on blur", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliDateInput onValueChange={onValueChange} />)
+    type("2081/1/5")
+    expect(show(onValueChange.mock.lastCall[0])).toBe("2081-01-05")
+    expect(screen.getByRole("textbox")).toHaveValue("2081/1/5")
+    fireEvent.blur(screen.getByRole("textbox"))
+    expect(screen.getByRole("textbox")).toHaveValue("2081-01-05")
+    type("२०८१-०१-०६")
+    expect(show(onValueChange.mock.lastCall[0])).toBe("2081-01-06")
+    type("")
+    expect(onValueChange.mock.lastCall[0]).toBeUndefined()
+  })
+
+  it("ignores unfinished, impossible and disabled dates", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliDateInput defaultValue={bs(2081, 1, 10)} disabled={{ before: bs(2081, 1, 1) }} onValueChange={onValueChange} />)
+    for (const text of ["2081-0", "2081-01-32", "2080-12-30"]) type(text)
+    expect(onValueChange).not.toHaveBeenCalled()
+    fireEvent.blur(screen.getByRole("textbox"))
+    expect(screen.getByRole("textbox")).toHaveValue("2081-01-10")
+  })
+
+  it("opens with ArrowDown and fills the field from the calendar", () => {
+    render(<NepaliDateInput defaultValue={bs(2081, 1, 10)} />)
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" })
+    fireEvent.click(day(/Baishakh 20th, 2081/))
+    expect(screen.getByRole("textbox")).toHaveValue("2081-01-20")
+  })
+})

@@ -1,17 +1,7 @@
 {
   "name": "nepali-date-picker",
   "version": "1.0.0",
-  "description": "A beautiful, accessible Bikram Sambat (BS) date picker for React and Next.js",
-  "keywords": [
-    "nepali",
-    "date-picker",
-    "bikram-sambat",
-    "bs-calendar",
-    "nepal",
-    "react",
-    "nextjs",
-    "typescript"
-  ],
+  "description": "The shadcn/ui calendar and date picker in Bikram Sambat (BS), distributed as a shadcn registry",
   "author": "Himanchal Khatiwada",
   "license": "MIT",
   "packageManager": "pnpm@12.23.0",
@@ -20,52 +10,32 @@
     "url": "git+https://github.com/HimanchalK/Nepali-date-picker.git"
   },
   "homepage": "https://nepali-date-picker.vercel.app",
-  "bugs": {
-    "url": "https://github.com/HimanchalK/Nepali-date-picker/issues"
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    },
-    "./components": {
-      "types": "./dist/components.d.ts",
-      "import": "./dist/components.mjs",
-      "require": "./dist/components.js"
-    }
-  },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "sideEffects": false,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:lib": "tsup",
     "start": "next start",
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:tz": "node scripts/test-timezones.mjs",
-    "prepublishOnly": "pnpm run build:lib"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "lucide-react": "^0.562.0"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "date-fns": "^4.4.0",
+    "framer-motion": "^12.26.2",
+    "lucide-react": "^0.562.0",
+    "next": "16.1.2",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
-    "@radix-ui/react-collapsible": "^1.1.12",
-    "@radix-ui/react-label": "^2.1.8",
-    "@radix-ui/react-slot": "^1.2.4",
-    "@radix-ui/react-tabs": "^1.1.13",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
@@ -74,22 +44,15 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.1.2",
-    "framer-motion": "^12.26.2",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
-    "next": "16.1.2",
-    "next-themes": "^0.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.4.0",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.6",
-    "tsup": "^8.5.1",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5"
-  }
+  },
+  "private": true
 }

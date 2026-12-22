@@ -1,57 +1,57 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Calendar, 
-  Globe, 
-  Moon, 
-  Clock, 
-  CalendarRange, 
-  Shield, 
-  Palette, 
-  Zap 
+import {
+  Calendar,
+  CalendarRange,
+  Clock,
+  Code,
+  Globe,
+  Keyboard,
+  Palette,
+  Shield,
 } from "lucide-react";
 
 const features = [
   {
+    icon: Palette,
+    title: "Your shadcn/ui",
+    description: "Renders the Calendar in your project, so it matches your style and theme.",
+  },
+  {
     icon: Calendar,
-    title: "Single & Range Selection",
-    description: "Pick single dates or select date ranges with intuitive interaction.",
-  },
-  {
-    icon: Globe,
-    title: "EN/NP Locale Toggle",
-    description: "Switch between English and Nepali languages instantly.",
-  },
-  {
-    icon: Moon,
-    title: "Dark Mode Support",
-    description: "Beautiful dark theme that adapts to system preferences.",
-  },
-  {
-    icon: Clock,
-    title: "Time Picker Integration",
-    description: "Optional time selection with intuitive hour/minute inputs.",
+    title: "Real Date values",
+    description: "Works with your existing forms, validation and APIs.",
   },
   {
     icon: CalendarRange,
-    title: "Min/Max Date Validation",
-    description: "Restrict selectable dates with configurable boundaries.",
+    title: "Single, range and multiple",
+    description: "Every selection mode of the shadcn/ui Calendar.",
+  },
+  {
+    icon: Globe,
+    title: "English and Nepali",
+    description: "Month names, weekdays and digits in either language.",
   },
   {
     icon: Shield,
-    title: "Type-Safe",
-    description: "Full TypeScript support with exported types.",
+    title: "Disable any date",
+    description: "Before, after, weekdays, ranges or your own function.",
   },
   {
-    icon: Palette,
-    title: "Customizable Styling",
-    description: "Tailwind-based styles that are easy to customize.",
+    icon: Keyboard,
+    title: "Keyboard and screen readers",
+    description: "Full keyboard navigation, with labels in both languages.",
   },
   {
-    icon: Zap,
-    title: "Performance Optimized",
-    description: "Memoized components for minimal re-renders.",
+    icon: Clock,
+    title: "Time zone safe",
+    description: "Tested in six time zones, including across daylight saving.",
+  },
+  {
+    icon: Code,
+    title: "You own the code",
+    description: "Copied into your project by the shadcn CLI. No package to wait on.",
   },
 ];
 
@@ -69,7 +69,7 @@ export function FeaturesSection() {
             Everything You Need
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive date picker built for Nepali dates, with all the features you expect from a modern component.
+            Everything the shadcn/ui date picker does, on the Nepali calendar.
           </p>
         </motion.div>
 

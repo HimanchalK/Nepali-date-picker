@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nepali-date-picker",
+  "homepage": "https://github.com/HimanchalK/Nepali-date-picker",
+  "items": [
+    {
+      "name": "nepali-date",
+      "type": "registry:lib",
+      "title": "Nepali Date",
+      "description": "Convert, format and parse Bikram Sambat dates.",
+      "dependencies": ["date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-calendar",
+      "type": "registry:ui",
+      "title": "Nepali Calendar",
+      "description": "The shadcn/ui Calendar in Bikram Sambat.",
+      "dependencies": ["date-fns", "react-day-picker"],
+      "registryDependencies": ["calendar"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-date-picker",
+      "type": "registry:ui",
+      "title": "Nepali Date Picker",
+      "description": "Single and range date pickers in Bikram Sambat.",
+      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
+      "registryDependencies": ["button", "calendar", "popover"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-date-input",
+      "type": "registry:ui",
+      "title": "Nepali Date Input",
+      "description": "Text field for typed Bikram Sambat dates, with a calendar popover.",
+      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
+      "registryDependencies": ["button", "calendar", "input-group", "popover"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-date-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    }
+  ]
+}

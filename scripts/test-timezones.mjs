@@ -16,7 +16,7 @@ const ZONES = [
 let failed = [];
 for (const tz of ZONES) {
   console.log(`\n=== TZ=${tz} ===`);
-  const result = spawnSync("pnpm", ["exec", "jest", "__tests__/lib", "--silent"], {
+  const result = spawnSync("pnpm", ["exec", "jest", "__tests__/nepali-date", "--silent"], {
     stdio: "inherit",
     env: { ...process.env, TZ: tz },
     shell: process.platform === "win32",

@@ -22,9 +22,9 @@ const sidebarItems = [
   {
     title: "Usage",
     items: [
-      { href: "/docs/usage", label: "Basic Usage", icon: Code2 },
+      { href: "/docs/usage", label: "Usage", icon: Code2 },
       { href: "/docs/api", label: "API Reference", icon: FileCode },
-      { href: "/docs/advanced", label: "Advanced", icon: Sparkles },
+      { href: "/docs/advanced", label: "Forms and time zones", icon: Sparkles },
     ],
   },
 ];

@@ -1,4 +1,4 @@
 # Packages allowed to run install scripts.
 allowBuilds:
-  esbuild: true # tsup / bundling
+  esbuild: true # shadcn CLI
   sharp: true # next/image optimisation

@@ -12,11 +12,7 @@ const config = {
       tsconfig: 'tsconfig.json',
     }],
   },
-  collectCoverageFrom: [
-    'src/lib/bs-calendar/**/*.ts',
-    'src/components/BSDatePicker/**/*.tsx',
-    '!src/**/*.d.ts',
-  ],
+  collectCoverageFrom: ['src/registry/**/*.{ts,tsx}'],
 };
 
 module.exports = config;

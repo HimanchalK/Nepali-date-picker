@@ -4,9 +4,8 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import BSDatePicker from "@/components/BSDatePicker";
-import { Suspense } from "react";
-import { PickerSkeleton } from "@/components/docs/picker-skeleton";
+import { CalendarDemo } from "@/components/docs/demos";
+import { addCommand } from "@/lib/site";
 
 export function HeroSection() {
   return (
@@ -38,16 +37,16 @@ export function HeroSection() {
             </motion.div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-              Beautiful{" "}
+              The{" "}
               <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                 Nepali Date Picker
               </span>{" "}
-              for React
+              for shadcn/ui
             </h1>
 
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0">
-              A fully-featured Bikram Sambat (BS) date picker component for React and Next.js. 
-              Supports date ranges, time selection, dark mode, and more.
+              Your own shadcn/ui calendar and date picker, in Bikram Sambat (BS).
+              Same look, same props, same Date values.
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
@@ -69,10 +68,10 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-border font-mono text-sm"
+              className="mt-8 inline-flex max-w-full gap-2 text-left break-all px-4 py-2 rounded-lg bg-card border border-border font-mono text-sm"
             >
               <span className="text-muted-foreground">$</span>
-              <span>npm install nepali-date-picker</span>
+              <span>{addCommand("nepali-date-picker")}</span>
             </motion.div>
           </motion.div>
 
@@ -92,9 +91,7 @@ export function HeroSection() {
                 <p className="text-sm text-muted-foreground mb-4 text-center">
                   Try it out ↓
                 </p>
-                <Suspense fallback={<PickerSkeleton />}>
-                  <BSDatePicker mode="inline" />
-                </Suspense>
+                <CalendarDemo />
               </div>
             </div>
           </motion.div>
