@@ -5,9 +5,9 @@ import dynamic from "next/dynamic"
 import { format } from "date-fns"
 
 import { InstallSlip } from "@/components/site/install-slip"
-import { Flags, Scenery } from "@/components/site/scenery"
+import { Scenery } from "@/components/site/scenery"
 import { Sheet } from "@/components/site/sheet"
-import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import { convertADToBS, formatBSDate } from "@/registry/nepali/lib/nepali-date"
 
 // Prerendering would print the month of the build, so render in the browser.
 const NepaliCalendar = dynamic(
@@ -32,21 +32,30 @@ const POSTER = {
     "flex-1 pb-2 text-center text-sm font-semibold last:text-saturday sm:text-lg",
 }
 
+const subscribe = () => () => {}
+
+function yearInNepal() {
+  const now = new Date().toLocaleString("en-US", { timeZone: "Asia/Kathmandu" })
+  return convertADToBS(new Date(now))?.year ?? 2083
+}
+
 export function Hero() {
+  // The page is prerendered; the browser corrects the year after New Year.
+  const year = React.useSyncExternalStore(subscribe, yearInNepal, () => 2083)
   const [date, setDate] = React.useState<Date>()
 
   return (
     <Sheet>
-      <div className="relative isolate flex min-h-[34.5rem] flex-col justify-between gap-10 overflow-hidden bg-(--sky) px-4 pt-20 pb-6 text-white sm:min-h-[30rem] sm:px-10 sm:pt-12 sm:pb-8">
-        <Scenery className="absolute inset-x-0 bottom-0 -z-10 h-3/5 w-full sm:h-full" />
-        <Flags className="absolute top-0 right-0 -z-10 w-60 sm:w-1/2" />
+      <div className="relative isolate flex min-h-[34rem] flex-col justify-between gap-10 overflow-hidden bg-linear-to-b from-(--sky) to-(--horizon) to-70% px-4 pt-10 pb-6 sm:min-h-[31rem] sm:px-10 sm:pt-14 sm:pb-8">
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-46 bg-(--hill-near) sm:hidden" />
+        <Scenery className="absolute inset-x-0 bottom-46 -z-10 h-48 w-full sm:bottom-0 sm:h-full" />
         <div className="max-w-[34rem]">
-          <h1 className="font-poster text-[clamp(2.4rem,5.6vw,4rem)] leading-[1.02]">
-            A date picker for Nepal’s calendar
+          <h1 className="font-title text-[clamp(2.5rem,5.4vw,4rem)] leading-[1.05]">
+            It’s {year} in Nepal
           </h1>
-          <p className="mt-4 max-w-[27rem] text-lg leading-snug font-medium sm:text-xl">
-            Your users pick from the patro they grew up with. Your code gets an
-            ordinary Date.
+          <p className="mt-3 max-w-[25rem] text-lg leading-snug sm:text-xl">
+            A date picker for the Bikram Sambat calendar. People pick the date
+            they know, and your code gets an ordinary Date.
           </p>
         </div>
         <InstallSlip item="nepali-date-picker" />

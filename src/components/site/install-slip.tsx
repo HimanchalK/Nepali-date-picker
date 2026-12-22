@@ -56,7 +56,7 @@ export function InstallSlip({ item }: { item: string }) {
         <button
           type="button"
           onClick={() => copy(command)}
-          className="press inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#cb1030] px-6 text-lg font-bold text-white outline-none hover:bg-[#b50e2b] focus-visible:ring-3 focus-visible:ring-[#1d3aa8] focus-visible:ring-offset-2"
+          className="press inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#17215a] px-6 text-lg font-bold text-white outline-none hover:bg-[#223080] focus-visible:ring-3 focus-visible:ring-[#1d3aa8] focus-visible:ring-offset-2"
         >
           <CopyIcon className="size-5" />
           <span className="pt-1">Copy</span>

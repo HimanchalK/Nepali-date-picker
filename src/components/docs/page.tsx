@@ -12,7 +12,7 @@ export function DocsPage({
   return (
     <article className="space-y-12">
       <header>
-        <h1 className="font-poster text-4xl leading-none sm:text-5xl">
+        <h1 className="font-title text-4xl leading-none sm:text-5xl">
           {title}
         </h1>
         <p className="mt-4 max-w-prose text-xl leading-snug text-muted-foreground">
@@ -36,7 +36,7 @@ export function Section({
       id={title.toLowerCase().replace(/[^a-z]+/g, "-")}
       className="scroll-mt-6 space-y-4"
     >
-      <h2 className="font-poster text-2xl sm:text-3xl">{title}</h2>
+      <h2 className="font-title text-2xl sm:text-3xl">{title}</h2>
       {children}
     </section>
   )

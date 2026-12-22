@@ -27,7 +27,6 @@
   --color-ring: var(--ring);
   --color-saturday: var(--saturday);
   --color-wall: var(--wall);
-  --color-masthead: var(--masthead);
   --color-rail: var(--rail);
   --color-dado: var(--dado);
   --color-ticket: var(--ticket);
@@ -63,15 +62,21 @@
   --ring: #1d3aa8;
   --saturday: #cb1030;
   --wall: #b4dcd1;
-  --masthead: #cb1030;
   --rail: #6f8f8a;
   --dado: #7fbcae;
   --ticket: #ffeeb8;
   --carbon: #ffdfe4;
   --copybook: #fffef8;
   --rule: #bfd6f2;
-  --sky: #cb1030;
-  --sun: #ffc145;
+  --sky: #cfe2ea;
+  --horizon: #fbeadb;
+  --sun: #f3b283;
+  --snow: #fdfdfb;
+  --snow-shade: #c3d3df;
+  --gilt: #dfae55;
+  --hill-far: #a9c8c3;
+  --hill: #7fada2;
+  --hill-near: #538a7f;
 }
 
 .dark {
@@ -95,15 +100,21 @@
   --ring: #bccdff;
   --saturday: #ff9095;
   --wall: #092622;
-  --masthead: #a50e28;
   --rail: #3f655e;
   --dado: #061b18;
   --ticket: #4b4322;
   --carbon: #52303a;
   --copybook: #17332f;
   --rule: #2b524b;
-  --sky: #6d0c22;
-  --sun: #f6ecc9;
+  --sky: #0f2530;
+  --horizon: #2b4654;
+  --sun: #f1e8cd;
+  --snow: #a8bac6;
+  --snow-shade: #738a9b;
+  --gilt: #c39a4f;
+  --hill-far: #2d5358;
+  --hill: #1f4345;
+  --hill-near: #143233;
 }
 
 @layer base {
@@ -127,6 +138,12 @@
   h3 {
     text-wrap: balance;
   }
+}
+
+/* Calm headings, so the calendar's numerals stay the loudest thing. */
+@utility font-title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* Heavy, wide poster lettering. */

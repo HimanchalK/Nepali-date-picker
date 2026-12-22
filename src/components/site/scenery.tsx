@@ -1,16 +1,9 @@
-const FLAGS = ["#1d3aa8", "#ffffff", "#e23b4e", "#1f8a5b", "#ffc145"]
+const FLAGS = ["#5b7fb5", "#fdfaf2", "#cf7a72", "#74a58a", "#e6c07a"]
 
-/** Points along a hanging string between two nails. */
-function hang(x1: number, y1: number, x2: number, y2: number, sag: number) {
-  return (t: number) => ({
-    x: x1 + (x2 - x1) * t,
-    y: y1 + (y2 - y1) * t + sag * 4 * t * (1 - t),
-  })
-}
-
+/** A string of small prayer flags, sagging between two points. */
 function PrayerFlags({
-  from,
-  to,
+  from: [x1, y1],
+  to: [x2, y2],
   sag,
   count,
 }: {
@@ -19,74 +12,103 @@ function PrayerFlags({
   sag: number
   count: number
 }) {
-  const at = hang(...from, ...to, sag)
-  const string = Array.from({ length: 25 }, (_, i) => at(i / 24))
+  const at = (t: number) => ({
+    x: x1 + (x2 - x1) * t,
+    y: y1 + (y2 - y1) * t + sag * 4 * t * (1 - t),
+  })
   return (
     <g>
+      <path
+        d={`M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag * 2} ${x2} ${y2}`}
+        fill="none"
+        stroke="var(--foreground)"
+        strokeOpacity="0.45"
+      />
       {Array.from({ length: count }, (_, i) => {
-        const a = at((i + 0.12) / count)
-        const b = at((i + 0.88) / count)
+        const a = at((i + 0.2) / count)
+        const b = at((i + 0.8) / count)
         return (
           <path
             key={i}
-            d={`M${a.x} ${a.y}L${b.x} ${b.y}l-2 30-${(b.x - a.x) * 0.5} -3-${(b.x - a.x) * 0.45} 4z`}
+            d={`M${a.x} ${a.y}L${b.x} ${b.y}v9L${a.x} ${a.y + 9}z`}
             fill={FLAGS[i % 5]}
           />
         )
       })}
-      <polyline
-        points={string.map(({ x, y }) => `${x},${y}`).join(" ")}
+    </g>
+  )
+}
+
+/** Drawn around the middle of its base. */
+function Stupa() {
+  return (
+    <g transform="translate(1010 306) scale(1.3)">
+      <path d="M-62 0h124v-7H-62zM-52-7H52v-6H-52z" fill="var(--snow-shade)" />
+      <path d="M-44-13C-44-42-24-54 0-54s44 12 44 41z" fill="var(--snow)" />
+      <path
+        d="M12-52.500C32-48 44-36 44-13H22C26-30 22-44 12-52.500z"
+        fill="var(--snow-shade)"
+      />
+      <path d="M-11-53h22v-15h-22z" fill="var(--gilt)" />
+      <path
+        d="M-7.5-61.500q3-2.5 6 0M1.5-61.500q3-2.5 6 0"
         fill="none"
         stroke="#17215a"
-        strokeWidth="2"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-13-68h26v-3h-26zM-9-71H9L2.5-92h-5zM-5-92H5v-2.500H-5zM-1-94.500h2v-6h-2z"
+        fill="var(--gilt)"
       />
     </g>
   )
 }
 
-/** Prayer flags strung across the top right corner. */
-export function Flags({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="600 0 600 110" className={className}>
-      <PrayerFlags from={[610, -6]} to={[1210, 34]} sag={58} count={15} />
-    </svg>
-  )
-}
-
-/** The picture every patro has on top: sunrise over the Himalaya, in four inks. */
+/** Early morning in the hills: Machhapuchhre, terraces and a stupa. */
 export function Scenery({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 1200 460"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMaxYMax slice"
       className={className}
     >
-      <rect width="1200" height="460" fill="var(--sky)" />
-      <circle cx="815" cy="196" r="104" fill="var(--sun)" />
+      <circle cx="752" cy="222" r="36" fill="var(--sun)" />
       <path
-        d="M0 338 90 292l70 24 96-44 88 40 104-46 92 32 120-84 96 70 90-46 110 62 120-72 124 74v190H0z"
-        fill="#e8596c"
+        d="M0 330 120 296l90 20 130-34 110 26 90-40 70 22 80-62 60 34 92-88 24 22 20-16 86 92 70-26 80 40 78-34v210H0z"
+        fill="var(--snow)"
       />
       <path
-        d="M0 372 110 322l66 22 118-76 60 34 44-16 92 48 70-34 96 40 118-172 26 34 22-20 108 150 74-46 92 58 104-64v210H0z"
-        fill="#ffffff"
+        d="M842 174l24 22 20-16 86 92 20 60-70-8-30-50-22 16-18-48z"
+        fill="var(--snow-shade)"
       />
-      <g fill="#a9bdf0">
-        <path d="m294 268 60 34 44-16 92 48-60 26-44-36-36 20-30-34z" />
-        <path d="m774 168 26 34 22-20 108 150-66 24-26-58-34 22-18-66z" />
-        <path d="m110 322 66 22-24 20-30-16z" />
-        <path d="m1004 286 92 58-56 14-30-30z" />
-        <path d="m1096 344 104-64v60l-70 30z" opacity=".6" />
+      <path
+        d="M690 228l60 34-14 34-30-26zM540 268l70 22-44 14zM340 282l110 26-60 14zM120 296l90 20-56 12z"
+        fill="var(--snow-shade)"
+        opacity="0.6"
+      />
+      <path
+        d="M0 350c120-34 220-30 330-14s190-26 270-34 170-58 290-58 190 14 310 34v174H0z"
+        fill="var(--hill-far)"
+      />
+      <path
+        d="M0 384c130-30 260-20 380-22s230-6 340-26 180-34 270-34 150 14 210 26v132H0z"
+        fill="var(--hill)"
+      />
+      {/* Terraced fields. */}
+      <g fill="none" stroke="var(--hill-far)" strokeWidth="2" opacity="0.7">
+        <path d="M770 338c70-16 140-22 215-22s150 10 215 22" />
+        <path d="M730 356c90-20 170-26 255-26s150 10 215 24" />
+        <path d="M690 376c110-24 200-30 295-30s150 10 215 26" />
       </g>
       <path
-        d="M0 398c110-52 190-40 290-8s180 10 280-14 190 26 300 6 210-42 330-6v90H0z"
-        fill="#1d3aa8"
+        d="M0 428c180-34 330-22 500-24s320-22 460-16 170 12 240 18v54H0z"
+        fill="var(--hill-near)"
       />
-      <path
-        d="M0 432c160-40 270-14 400-4s240-26 380-12 260 10 420-14v64H0z"
-        fill="#17215a"
-      />
+      <PrayerFlags from={[1010, 178]} to={[835, 318]} sag={16} count={15} />
+      <PrayerFlags from={[1010, 178]} to={[1185, 314]} sag={16} count={15} />
+      <Stupa />
     </svg>
   )
 }

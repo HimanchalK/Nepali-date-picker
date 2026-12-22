@@ -25,7 +25,7 @@ export default function HomePage() {
         <Hero />
 
         <section className="mx-auto mt-24 w-full max-w-6xl px-4 sm:px-8">
-          <h2 className="font-poster text-4xl sm:text-5xl">
+          <h2 className="font-title text-4xl sm:text-5xl">
             Wherever a date goes
           </h2>
           <p className="mt-2 mb-12 text-xl">
@@ -36,7 +36,7 @@ export default function HomePage() {
 
         <section className="mx-auto mt-24 grid w-full max-w-6xl items-center gap-8 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
           <div>
-            <h2 className="font-poster text-4xl sm:text-5xl">
+            <h2 className="font-title text-4xl sm:text-5xl">
               Copy it, then it’s yours
             </h2>
             <p className="mt-4 text-xl leading-snug">
