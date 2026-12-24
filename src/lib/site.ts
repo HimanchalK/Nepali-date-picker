@@ -16,6 +16,9 @@ export const RUNNERS = {
   bun: "bunx --bun",
 }
 
+/** Adds the short name `@nepali` to a project, for the hosted registry files. */
+export const NAMESPACE_COMMAND = `npx shadcn@latest registry add "@nepali=${SITE_URL}/r/{name}.json"`
+
 /** Install command for a registry item, resolved by the CLI from GitHub. */
 export const addCommand = (
   item: string,

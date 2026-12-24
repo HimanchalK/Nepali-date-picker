@@ -25,6 +25,13 @@ npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 
+Adding several? Set up the short name `@nepali` once:
+
+```bash
+npx shadcn@latest registry add "@nepali=https://hk-nepali-date-picker.vercel.app/r/{name}.json"
+npx shadcn@latest add @nepali/nepali-date-picker
+```
+
 Works with the Radix and Base UI versions of shadcn/ui.
 
 ## Use

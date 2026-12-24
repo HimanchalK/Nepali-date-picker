@@ -20,6 +20,9 @@
 # production
 /build
 
+# registry files, written by "shadcn build"
+/public/r/
+
 # misc
 .DS_Store
 *.pem

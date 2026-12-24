@@ -71,9 +71,29 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - Docs use `disabled={(date) => date > new Date()}`, which only runs when the calendar renders. Don't go back to `{ after: new Date() }`.
 - Checked in a new Next.js app: builds, and all pickers work in a browser.
 
+## Hosted registry and the shadcn directory (2026-12-24)
+
+- `pnpm build` runs `shadcn build` first, which writes `public/r/` (ignored by git). The site serves it at `/r/{name}.json`, with the list at `/r/registry.json`.
+- Namespace: `@nepali`, free in the directory on 2026-12-24. To claim it, open a pull request to `shadcn-ui/ui` that adds this to `apps/v4/registry/directory.json`:
+
+```json
+{
+  "name": "@nepali",
+  "homepage": "https://hk-nepali-date-picker.vercel.app",
+  "url": "https://hk-nepali-date-picker.vercel.app/r/{name}.json",
+  "description": "Form fields for Nepal: Bikram Sambat date pickers, a fiscal year picker, an address picker down to the ward, and rupee and phone inputs.",
+  "author": "Himanchal Khatiwada",
+  "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='2.4' stroke-linecap='round'><rect x='3' y='3' width='26' height='26' rx='3'/><path d='M4 8h24' stroke-width='5' stroke-linecap='butt'/><path d='M19 14c-5-2-9 0-9 5s4 7 8 6 5-5 4-7-4-4-8-3'/></svg>"
+}
+```
+
+- Once it is merged, `npx shadcn add @nepali/...` works without any setup, and can become the main command in `addCommand`.
+
 ## Left to do
 
-- [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and `public/robots.txt`.
+- [ ] Submit the directory entry above.
+
+- [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json `homepage` in registry.json, the README, `public/robots.txt` and the shadcn directory entry.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
 - [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.

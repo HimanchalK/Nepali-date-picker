@@ -9,7 +9,7 @@ import {
   Section,
   Text,
 } from "@/components/docs/page"
-import { addCommand } from "@/lib/site"
+import { addCommand, NAMESPACE_COMMAND } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -52,6 +52,13 @@ export default function GetStartedPage() {
           CSS. If the CLI offers to overwrite a component you have changed,
           answer no.
         </Text>
+        <Text>
+          Adding several? Set up the short name <code>@nepali</code> once:
+        </Text>
+        <CodeBlock
+          code={`${NAMESPACE_COMMAND}
+npx shadcn@latest add @nepali/nepali-date-picker`}
+        />
       </Section>
 
       <Section title="Use">

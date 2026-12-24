@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "nepali-date-picker",
-  "homepage": "https://github.com/HimanchalK/Nepali-date-picker",
+  "name": "nepali",
+  "homepage": "https://hk-nepali-date-picker.vercel.app",
   "items": [
     {
       "name": "nepali-date",
