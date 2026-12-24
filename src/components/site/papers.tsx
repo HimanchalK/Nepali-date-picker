@@ -10,9 +10,11 @@ import {
   formatNepaliAddress,
   type NepaliAddress,
 } from "@/registry/nepali/lib/nepali-address"
+import { amountInWords } from "@/registry/nepali/lib/nepali-amount"
 import { convertADToBS } from "@/registry/nepali/lib/nepali-date"
 import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
+import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
@@ -346,6 +348,56 @@ function AccountBook() {
   )
 }
 
+function Cheque() {
+  const [amount, setAmount] = React.useState<number>()
+
+  return (
+    <Paper
+      example={{ id: "amount", label: "Code for an amount" }}
+      wrapper="lg:col-span-12 lg:mx-auto lg:w-[52rem] lg:-rotate-[0.4deg]"
+      className="bg-cheque"
+      pin="left-[85%]"
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="font-poster text-2xl">Cheque</h3>
+        <p className="text-sm">A/C payee only</p>
+      </div>
+      <div className="mt-2">
+        <Filled label="Pay to">Kamala Shrestha</Filled>
+      </div>
+      <div className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-[1fr_16rem]">
+        <div>
+          <p className="text-sm">Amount in words</p>
+          <p
+            aria-live="polite"
+            className="min-h-17 border-b-2 border-dotted border-foreground/45 px-1 pt-1.5 font-hand text-lg leading-snug text-primary"
+          >
+            {amountInWords(amount)}
+          </p>
+        </div>
+        <div>
+          <label htmlFor="cheque-amount" className="text-sm">
+            Amount
+          </label>
+          <NepaliAmountInput
+            id="cheque-amount"
+            value={amount}
+            onValueChange={setAmount}
+            placeholder="1,50,000"
+            className="mt-1 [&_[data-slot=input-group]]:h-12 [&_[data-slot=input-group]]:rounded-none [&_[data-slot=input-group]]:border-2 [&_[data-slot=input-group]]:border-foreground/60 [&_[data-slot=input-group]]:bg-card [&_input]:font-hand [&_input]:text-xl [&_input]:text-primary md:[&_input]:text-xl"
+          />
+        </div>
+      </div>
+      <p className="mt-4 text-right text-sm">
+        <span className="block -rotate-3 font-hand text-2xl text-primary">
+          R. Adhikari
+        </span>
+        Signature
+      </p>
+    </Paper>
+  )
+}
+
 function WeddingCard() {
   return (
     <Paper
@@ -363,7 +415,7 @@ function WeddingCard() {
           <NepaliDatePicker
             id="wedding-date"
             locale="ne"
-            className="mx-auto h-12 w-64 [--foreground:#ffe2a0] [--muted-foreground:#ffe2a0] [--saturday:#ffe2a0] rounded-none border-0 border-b-2 border-[#e9b84e] bg-transparent text-xl text-[#ffe2a0] shadow-none hover:bg-white/10 hover:text-[#ffe2a0] data-[empty=true]:text-[#ffe2a0] dark:border-[#e9b84e] dark:bg-transparent dark:hover:bg-white/10"
+            className="mx-auto h-12 w-64 max-w-full [--foreground:#ffe2a0] [--muted-foreground:#ffe2a0] [--saturday:#ffe2a0] rounded-none border-0 border-b-2 border-[#e9b84e] bg-transparent text-xl text-[#ffe2a0] shadow-none hover:bg-white/10 hover:text-[#ffe2a0] data-[empty=true]:text-[#ffe2a0] dark:border-[#e9b84e] dark:bg-transparent dark:hover:bg-white/10"
           />
           <p className="mt-5 text-lg">
             यहाँहरूको उपस्थितिको हार्दिक अनुरोध गर्दछौं।
@@ -376,13 +428,14 @@ function WeddingCard() {
 
 export function Papers() {
   return (
-    <ul className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
+    <ul className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-12">
       <BusTicket />
       <SchoolForm />
       <LeaveLetter />
       <ShopBill />
       <Parcel />
       <AccountBook />
+      <Cheque />
       <WeddingCard />
     </ul>
   )

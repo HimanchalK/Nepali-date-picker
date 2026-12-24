@@ -29,7 +29,7 @@ export default function HomePage() {
             Forms you know, already working
           </h2>
           <p className="mt-2 mb-12 text-xl">
-            Every date, fiscal year and address here is a real component. Fill them in.
+            Every date, address and amount here is a real component. Fill them in.
           </p>
           <Papers />
         </section>

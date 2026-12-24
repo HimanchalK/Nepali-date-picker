@@ -6,7 +6,7 @@ import { DocsPage, PropsTable, Section, Text } from "@/components/docs/page"
 export const metadata: Metadata = {
   title: "Reference",
   description:
-    "Props and functions of the Nepali date, fiscal year and address pickers, and of the BS date conversion library.",
+    "Props and functions of the Nepali date, fiscal year, address and rupee inputs, and of the BS date conversion library.",
 }
 
 const functions = `import {
@@ -54,6 +54,15 @@ const pokhara = MUNICIPALITIES.find(({ name }) => name.en === "Pokhara")
 
 formatNepaliAddress(address)       // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
 formatNepaliAddress(address, "ne") // "पोखरा महानगरपालिका-६, कास्की, गण्डकी प्रदेश"`
+
+const amountCode = `import { amountInWords, formatAmount, parseAmount } from "@/lib/nepali-amount"
+
+formatAmount(1234567)      // "12,34,567"
+formatAmount(1234.5, "ne") // "१,२३४.५०"
+parseAmount("रु. १,२३४/-")  // 1234, or null if it is not an amount
+
+amountInWords(150000)       // "One lakh fifty thousand rupees only"
+amountInWords(150000, "ne") // "एक लाख पचास हजार रुपैयाँ मात्र"`
 
 export default function ApiPage() {
   return (
@@ -183,6 +192,44 @@ export default function ApiPage() {
         />
       </Section>
 
+      <Section title="NepaliAmountInput">
+        <Text>
+          Also takes <code>id</code>, <code>placeholder</code>,{" "}
+          <code>disabled</code>, <code>required</code> and{" "}
+          <code>className</code>. Negative amounts can&apos;t be typed.
+        </Text>
+        <PropsTable
+          rows={[
+            [
+              "value, defaultValue",
+              "number",
+              "Amount in rupees. Pass undefined for no amount.",
+            ],
+            [
+              "onValueChange",
+              "(value | undefined) => void",
+              "Called when the amount changes, and with undefined when emptied.",
+            ],
+            [
+              "paisa",
+              "boolean",
+              "Accepts two decimals. Defaults to true.",
+            ],
+            [
+              "words",
+              "boolean",
+              "Writes the amount in words below the field. Defaults to false.",
+            ],
+            ["locale", '"en" | "ne"', "Language of the digits and words."],
+            [
+              "name",
+              "string",
+              'Sends a plain number in a form, such as "123456.5".',
+            ],
+          ]}
+        />
+      </Section>
+
       <Section title="NepaliCalendar">
         <Text>
           Takes the props of React DayPicker, such as <code>mode</code>,{" "}
@@ -230,6 +277,14 @@ export default function ApiPage() {
           Ids are safe to store.
         </Text>
         <CodeBlock code={addressCode} />
+      </Section>
+
+      <Section title="Amount functions">
+        <Text>
+          Amounts up to 99 kharab are supported. Larger ones, and negative ones
+          in words, give an empty string.
+        </Text>
+        <CodeBlock code={amountCode} />
       </Section>
     </DocsPage>
   )

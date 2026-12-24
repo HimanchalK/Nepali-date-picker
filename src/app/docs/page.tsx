@@ -14,7 +14,7 @@ import { addCommand } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Get started",
   description:
-    "Install Nepali date, fiscal year and address pickers in a React project that uses shadcn/ui.",
+    "Install Nepali date, fiscal year, address and rupee inputs in a React project that uses shadcn/ui.",
 }
 
 const usage = `"use client"
@@ -31,7 +31,7 @@ export default function GetStartedPage() {
   return (
     <DocsPage
       title="Get started"
-      description="Date, fiscal year and address fields for Nepal, in any React project that uses shadcn/ui."
+      description="Date, fiscal year, address and amount fields for Nepal, in any React project that uses shadcn/ui."
     >
       <Section title="Install">
         <Text>
@@ -40,6 +40,7 @@ export default function GetStartedPage() {
         <CodeBlock code={addCommand("nepali-date-picker")} />
         <CodeBlock code={addCommand("nepali-fiscal-year-picker")} />
         <CodeBlock code={addCommand("nepali-address-picker")} />
+        <CodeBlock code={addCommand("nepali-amount-input")} />
         <Text>
           Take only what you need. Each command copies the source into your
           project and adds the shadcn components it uses. The date picker also
@@ -91,6 +92,11 @@ export default function GetStartedPage() {
               "nepali-address-picker",
               "ui",
               "Province, district, municipality and ward, and their names in English and Nepali.",
+            ],
+            [
+              "nepali-amount-input",
+              "ui",
+              "Rupee input, and functions for lakh and crore formatting and amounts in words.",
             ],
             ["nepali-calendar", "ui", "Only the calendar."],
             [

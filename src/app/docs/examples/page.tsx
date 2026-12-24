@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { CodeBlock } from "@/components/docs/code-block"
 import {
   AddressDemo,
+  AmountDemo,
   CalendarDemo,
   DateOfBirthDemo,
   DatePickerDemo,
@@ -11,6 +12,7 @@ import {
   FiscalYearOnlyDemo,
   InputDemo,
   LimitsDemo,
+  NepaliAmountDemo,
   NepaliDemo,
   RangeDemo,
   TimeDemo,
@@ -20,7 +22,7 @@ import { DocsPage, Example, Section, Text } from "@/components/docs/page"
 export const metadata: Metadata = {
   title: "Examples",
   description:
-    "Working Nepali date, date range, fiscal year and address pickers for React and shadcn/ui, with the code behind each one.",
+    "Working Nepali date, fiscal year, address and rupee inputs for React and shadcn/ui, with the code behind each one.",
 }
 
 const form = `<Controller
@@ -128,6 +130,31 @@ formatNepaliAddress(address) // "Pokhara Metropolitan City-6, Kaski, Gandaki Pro
           code={`<NepaliAddressPicker smallest="district" locale="ne" />`}
         >
           <DistrictDemo />
+        </Example>
+      </Section>
+
+      <Section title="Amount">
+        <Text>
+          Groups digits in lakh and crore while you type, in either script. The
+          value is an ordinary number, in rupees. Add <code>words</code> to
+          write it out below the field.
+        </Text>
+        <Example
+          code={`import { NepaliAmountInput } from "@/components/ui/nepali-amount-input"
+
+const [amount, setAmount] = React.useState<number | undefined>(1250000)
+
+<NepaliAmountInput value={amount} onValueChange={setAmount} words />`}
+        >
+          <AmountDemo />
+        </Example>
+        <Text>
+          Set <code>paisa</code> to false for whole rupees only.
+        </Text>
+        <Example
+          code={`<NepaliAmountInput locale="ne" defaultValue={45500} paisa={false} words />`}
+        >
+          <NepaliAmountDemo />
         </Example>
       </Section>
 

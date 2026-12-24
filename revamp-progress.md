@@ -31,6 +31,7 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - The project now covers form fields for Nepal, not only dates. The name, repo and domain stay "Nepali Date Picker"; the site's title and description are in `src/lib/site.ts`.
 - Address values are ids, so names can be corrected. Selects are native: they work on phones and in forms as they are.
 - Don't use `toLocaleString("ne")`: Chrome has no Nepali data and falls back to English digits, while Node has it, so tests pass.
+- Amounts are numbers in rupees, up to 99 kharab. Text that is not an amount is refused while typing, never reinterpreted: a pasted "-500" must not become 500.
 - No width axis on Anek Devanagari: it nearly tripled the font files.
 
 ## Data corrections (2026-12-22)
@@ -74,3 +75,4 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
 - [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.
 - [ ] Check address spellings against a government list.
+- [ ] Have a Nepali speaker read the number words in `nepali-amount.ts`. Two npm packages agree on every number, but spell some differently.

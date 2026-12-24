@@ -32,6 +32,7 @@
   --color-ticket: var(--ticket);
   --color-carbon: var(--carbon);
   --color-parcel: var(--parcel);
+  --color-cheque: var(--cheque);
   --color-copybook: var(--copybook);
   --color-rule: var(--rule);
   --radius-sm: calc(var(--radius) - 2px);
@@ -69,6 +70,7 @@
   --carbon: #ffdfe4;
   --copybook: #fffef8;
   --parcel: #d9b98c;
+  --cheque: #e3ecd6;
   --string: #a5552f;
   --rule: #bfd6f2;
   --sky: #cfe2ea;
@@ -109,6 +111,7 @@
   --carbon: #52303a;
   --copybook: #17332f;
   --parcel: #54432e;
+  --cheque: #2c4a34;
   --string: #94603f;
   --rule: #2b524b;
   --sky: #0f2530;

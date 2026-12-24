@@ -120,6 +120,18 @@
         { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" }
       ]
+    },
+    {
+      "name": "nepali-amount-input",
+      "type": "registry:ui",
+      "title": "Nepali Amount Input",
+      "description": "Rupee input that groups digits in lakh and crore, and writes the amount in words.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+      ]
     }
   ]
 }

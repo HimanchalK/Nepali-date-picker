@@ -14,6 +14,7 @@ import {
 import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
 import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
+import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
@@ -86,6 +87,36 @@ export function AddressDemo() {
         {formatNepaliAddress(address) || "No address picked yet."}
       </p>
     </div>
+  )
+}
+
+export function AmountDemo() {
+  const [amount, setAmount] = React.useState<number | undefined>(1250000)
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="loan-amount">Loan amount</FieldLabel>
+      <NepaliAmountInput
+        id="loan-amount"
+        value={amount}
+        onValueChange={setAmount}
+        words
+      />
+    </Field>
+  )
+}
+
+export function NepaliAmountDemo() {
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="salary">मासिक तलब</FieldLabel>
+      <NepaliAmountInput
+        id="salary"
+        locale="ne"
+        defaultValue={45500}
+        paisa={false}
+        words
+      />
+    </Field>
   )
 }
 
