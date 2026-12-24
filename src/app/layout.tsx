@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Anek_Devanagari, Geist_Mono, Kalam } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anek_Devanagari, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -8,13 +8,6 @@ import "./globals.css";
 const anek = Anek_Devanagari({
   variable: "--font-anek",
   subsets: ["latin", "devanagari"],
-});
-
-// Handwriting in both scripts, for anything a person would fill in by pen.
-const kalam = Kalam({
-  variable: "--font-kalam",
-  subsets: ["latin", "devanagari"],
-  weight: ["400", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -31,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: ["nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "nepali fiscal year", "nepal address picker", "nepal province district municipality ward", "nepali rupee input", "lakh crore formatting", "nepali number to words", "nepal phone number input", "nepali form components", "shadcn", "shadcn registry"],
+  keywords: ["nepali ui", "nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "nepali fiscal year", "nepal address picker", "nepal province district municipality ward", "nepali rupee input", "lakh crore formatting", "nepali number to words", "nepal phone number input", "nepali form components", "shadcn", "shadcn registry"],
   authors: [{ name: "Himanchal Khatiwada", url: "https://himanchalk.com.np" }],
   // Titles and descriptions of shared links come from each page.
   openGraph: {
@@ -51,6 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdfdfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1428" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -59,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anek.variable} ${geistMono.variable} ${kalam.variable}`}
+      className={`${anek.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">

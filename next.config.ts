@@ -6,9 +6,11 @@ const nextConfig: NextConfig = {
     Object.entries({
       introduction: "/docs",
       installation: "/docs",
-      usage: "/docs/examples",
-      advanced: "/docs/examples",
-      api: "/docs/reference",
+      usage: "/docs/components/date-picker",
+      advanced: "/docs/forms",
+      api: "/docs/date-functions",
+      examples: "/docs/components/date-picker",
+      reference: "/docs/components/date-picker",
     }).map(([page, destination]) => ({
       source: `/docs/${page}`,
       destination,

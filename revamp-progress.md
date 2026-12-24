@@ -2,7 +2,7 @@
 
 Handoff notes. Last updated: 2026-12-24.
 
-**Workflow:** work happens on `main`; the revamp branch is merged and deleted. Push only when the owner says so. No AI attribution in commits or PRs.
+**Workflow:** work happens on `main`. Push only when the owner says so. No AI attribution in commits or PRs.
 
 ## Current state
 
@@ -12,8 +12,9 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - `src/registry/nepali/lib/nepali-date.ts`: conversion, formatting, parsing.
 - `src/registry/nepali/lib/nepali-date-lib.ts`: `dateLib` for React DayPicker.
 - `src/registry/nepali/ui/`: calendar, date and range picker, typed input.
-- `src/components/ui/`: unmodified shadcn components, used by the pickers and the site.
-- `src/components/site/`, `src/components/docs/`: the website.
+- `src/components/ui/`: shadcn components, used by the pickers and the site. Changed only for lint (`sidebar.tsx`) and for a gap at the screen edge (`popover.tsx`).
+- `src/lib/docs.ts`: every docs page, for the sidebar, page titles, previous/next links and the sitemap.
+- `src/components/site/`, `src/components/home/`, `src/components/docs/`: the website.
 
 ## Decisions
 
@@ -22,13 +23,13 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Each registry item lists all its files instead of depending on sibling items, so it installs from GitHub, a URL or a local file.
 - Popover triggers use `buttonVariants` rather than `asChild`, so the same source works on Radix and Base UI.
 - The picker no longer copies shadcn's look (owner's choice, 2026-12-22, replacing the earlier "exactly like shadcn"). It still takes its colours from the user's theme, plus `--saturday`, which the registry adds.
-- Site design: a patro hanging on a mint wall. The owner loves the calendar itself, so leave it alone. Everything around it is a familiar object doing its usual job: taped install slip with a "Copied" stamp, bus ticket, school form, leave letter, shop bill and wedding card with working pickers, code in a ruled school copy, a light switch for dark mode, folder tabs for the docs. Avoid plain web UI. The masthead is a calm hill morning (Machhapuchhre, terraces, a stupa) with "It’s 2083 in Nepal"; the owner found the earlier crimson one too much like Hamro Patro, so keep it soft and let the calendar be the loudest thing. Page headings use `font-title`, not `font-poster`. Kalam is for anything filled in by pen, Anek Devanagari for the rest, Geist Mono for code.
-- Docs are three pages: `/docs`, `/docs/examples`, `/docs/reference`. Old URLs redirect in `next.config.ts`.
+- Site design (2026-12-24, replacing the paper objects): calm navy on white, dark mode, and one red line. The line is the top stroke of नेपाली running across the page, and the calendar hangs from it. The logo is ने cut from the same stroke, with no tile. The owner loves the calendar itself, so leave it alone, and wants the rest calm: “it’s just a UI library”. Follow Vercel’s Web Interface Guidelines, except Title Case headings and `Intl` for Nepali digits. Anek Devanagari for text, Geist Mono for code.
+- Docs: a shadcn sidebar with one page per component under `/docs/components/`. Old URLs redirect in `next.config.ts`.
 
 - Forms (2026-12-24): `name` submits the AD date (`yyyy-MM-dd`), never BS text. `NepaliDateInput` used to submit its text. Clicking the chosen day again keeps it; clearing is a button.
 - `nepali-picker-parts.tsx` holds what the pickers share, so the fiscal year picker installs without the calendar.
 - A fiscal year is identified by its starting year (2083 is 2083/84). A period is `{ from, to }`, both days included.
-- The project now covers form fields for Nepal, not only dates. The name, repo and domain stay "Nepali Date Picker"; the site's title and description are in `src/lib/site.ts`.
+- The project covers form fields for Nepal, not only dates, and is called Nepali UI. The site's title and description are in `src/lib/site.ts`.
 - Address values are ids, so names can be corrected. Selects are native: they work on phones and in forms as they are.
 - Don't use `toLocaleString("ne")`: Chrome has no Nepali data and falls back to English digits, while Node has it, so tests pass.
 - Amounts are numbers in rupees, up to 99 kharab. Text that is not an amount is refused while typing, never reinterpreted: a pasted "-500" must not become 500.

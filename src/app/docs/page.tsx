@@ -1,23 +1,55 @@
-import type { Metadata } from "next"
-
-import { CodeBlock } from "@/components/docs/code-block"
 import { DatePickerDemo } from "@/components/docs/demos"
-import {
-  DocsPage,
-  Example,
-  PropsTable,
-  Section,
-  Text,
-} from "@/components/docs/page"
-import { addCommand, NAMESPACE_COMMAND } from "@/lib/site"
+import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
+import { CodeBlock } from "@/components/docs/code-block"
+import { InstallCommand } from "@/components/site/install-command"
+import { NAMESPACE_COMMAND } from "@/lib/site"
+import { docsMetadata } from "@/lib/docs"
+import Link from "next/link"
 
-export const metadata: Metadata = {
-  title: "Get started",
-  description:
-    "Install Nepali date, fiscal year, address, rupee and phone inputs in a React project that uses shadcn/ui.",
-}
+export const metadata = docsMetadata("/docs")
 
-const usage = `"use client"
+const ITEMS = (
+  [
+    ["date-picker", "Date picker", "nepali-date-picker", "Single and range pickers, and the calendar."],
+    ["date-input", "Date input", "nepali-date-input", "Text field for typed dates, the pickers and the calendar."],
+    ["calendar", "Calendar", "nepali-calendar", "Only the calendar."],
+    ["fiscal-year-picker", "Fiscal year picker", "nepali-fiscal-year-picker", "Fiscal years, quarters and months, and functions for them."],
+    ["address-picker", "Address picker", "nepali-address-picker", "Province, district, municipality and ward, and their names in both languages."],
+    ["amount-input", "Amount input", "nepali-amount-input", "Rupee input, and functions for commas and amounts in words."],
+    ["phone-input", "Phone input", "nepali-phone-input", "Mobile and landline numbers, and functions to read and format them."],
+  ] as const
+).map(([slug, title, item, contents]): [React.ReactNode, string, string] => [
+  <Link key={slug} href={`/docs/components/${slug}`} className="rounded-sm font-sans text-[0.9375rem] underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">{title}</Link>,
+  item,
+  contents,
+]).concat([
+  [
+    <Link key="date-functions" href="/docs/date-functions" className="rounded-sm font-sans text-[0.9375rem] underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">Date functions</Link>,
+    "nepali-date",
+    "Only conversion, formatting and parsing. No React.",
+  ],
+])
+
+export default function Page() {
+  return (
+    <DocsPage
+      href="/docs"
+      sections={[
+        {
+          title: "Install",
+          content: (
+            <>
+<Text>No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. Then add a field:</Text>
+<InstallCommand item="nepali-date-picker" />
+<Text>This copies the source into your project, so you can change any of it. It also adds the shadcn components it uses, and one colour, <code>--saturday</code>. If the CLI offers to overwrite a component you have changed, answer no.</Text>
+            </>
+          ),
+        },
+        {
+          title: "Use",
+          content: (
+            <>
+<Example code={`"use client"
 
 import * as React from "react"
 import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
@@ -25,105 +57,53 @@ import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
 export function Example() {
   const [date, setDate] = React.useState<Date>()
   return <NepaliDatePicker value={date} onValueChange={setDate} />
-}`
-
-export default function GetStartedPage() {
-  return (
-    <DocsPage
-      title="Get started"
-      description="Date, address, amount and phone fields for Nepal, in any React project that uses shadcn/ui."
-    >
-      <Section title="Install">
-        <Text>
-          No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first.
-        </Text>
-        <CodeBlock code={addCommand("nepali-date-picker")} />
-        <Text>
-          For the others, use a name from{" "}
-          <a
-            href="#what-you-can-install"
-            className="underline underline-offset-4"
-          >
-            what you can install
-          </a>{" "}
-          in place of <code>nepali-date-picker</code>. Each command copies the
-          source into your project and adds the shadcn components it uses. The
-          date picker also adds one colour, <code>--saturday</code>, to your
-          CSS. If the CLI offers to overwrite a component you have changed,
-          answer no.
-        </Text>
-        <Text>
-          Adding several? Set up the short name <code>@nepali</code> once:
-        </Text>
-        <CodeBlock
-          code={`${NAMESPACE_COMMAND}
-npx shadcn@latest add @nepali/nepali-date-picker`}
-        />
-      </Section>
-
-      <Section title="Use">
-        <Example code={usage}>
-          <DatePickerDemo />
-        </Example>
-        <Text>
-          The value is an ordinary <code>Date</code> at midnight, local time.
-          Forms, validation and your API don&apos;t need to know about BS. Dates
-          from 1975 to 2100 BS (April 1918 to April 2044) are supported.
-        </Text>
-      </Section>
-
-      <Section title="Theme">
-        <Text>
-          The picker uses your shadcn colours: <code>--primary</code> for the
-          pen ring and ranges, <code>--muted</code> for today, and{" "}
-          <code>--saturday</code> for the weekly holiday.
-        </Text>
-      </Section>
-
-      <Section title="What you can install">
-        <PropsTable
-          label="What you can install"
-          headings={["Item", "Type", "Contents"]}
-          rows={[
-            [
-              "nepali-date-picker",
-              "ui",
-              "Single and range pickers, and the calendar.",
-            ],
-            [
-              "nepali-date-input",
-              "ui",
-              "Text field for typed dates, and everything above.",
-            ],
-            [
-              "nepali-fiscal-year-picker",
-              "ui",
-              "Fiscal years, quarters and months, and functions for them.",
-            ],
-            [
-              "nepali-address-picker",
-              "ui",
-              "Province, district, municipality and ward, and their names in English and Nepali.",
-            ],
-            [
-              "nepali-amount-input",
-              "ui",
-              "Rupee input, and functions for lakh and crore formatting and amounts in words.",
-            ],
-            [
-              "nepali-phone-input",
-              "ui",
-              "Mobile and landline numbers, and functions to read and format them.",
-            ],
-            ["nepali-calendar", "ui", "Only the calendar."],
-            [
-              "nepali-date",
-              "lib",
-              "Only conversion, formatting and parsing. No React.",
-            ],
-          ]}
-        />
-      </Section>
-    </DocsPage>
+}`}>
+<DatePickerDemo />
+</Example>
+<Text>The value is an ordinary <code>Date</code> at midnight, local time. Forms, validation and your API don&apos;t need to know about Bikram Sambat (BS). Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported.</Text>
+            </>
+          ),
+        },
+        {
+          title: "What you can install",
+          content: (
+            <>
+<PropsTable label="Items and what is in them" headings={["Page", "Item", "Contents"]} rows={ITEMS} />
+            </>
+          ),
+        },
+        {
+          title: "Language",
+          content: (
+            <>
+<Text>Every field has a <code>locale</code> prop. <code>{'"en"'}</code> is the default. <code>{'"ne"'}</code> gives Nepali words and digits. The value your code gets is the same in both.</Text>
+<CodeBlock code={`<NepaliDatePicker locale="ne" />`} />
+            </>
+          ),
+        },
+        {
+          title: "Theme",
+          content: (
+            <>
+<Text>The fields use your shadcn colours: <code>--primary</code> for the pen ring and ranges, <code>--muted</code> for today, and <code>--saturday</code> for the weekly holiday.</Text>
+<CodeBlock lang="css" code={`:root {
+  --primary: oklch(0.45 0.17 265);
+  --saturday: oklch(0.55 0.21 20);
+}`} />
+            </>
+          ),
+        },
+        {
+          title: "Short name",
+          content: (
+            <>
+<Text>Adding several? Set up the short name <code>@nepali</code> once:</Text>
+<CodeBlock lang="bash" code={`${NAMESPACE_COMMAND}
+npx shadcn@latest add @nepali/nepali-date-picker`} />
+            </>
+          ),
+        },
+      ]}
+    />
   )
 }

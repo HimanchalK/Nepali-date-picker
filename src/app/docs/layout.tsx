@@ -1,6 +1,11 @@
-import { DocsNav } from "@/components/docs/docs-nav"
+import { DocsSidebar } from "@/components/docs/docs-sidebar"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
 
 export default function DocsLayout({
   children,
@@ -8,15 +13,18 @@ export default function DocsLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      <Header />
-      <div className="mx-auto w-full max-w-5xl px-3 pt-8 sm:px-8">
-        <DocsNav />
-        <main className="rounded-md bg-card px-5 py-9 text-card-foreground shadow-sheet sm:px-12 sm:py-14">
+    <SidebarProvider className="flex-col">
+      <Header
+        start={<SidebarTrigger className="-ml-2 size-11" />}
+        className="sticky top-0 z-20 border-b bg-background px-4 sm:px-6"
+      />
+      <div className="flex flex-1">
+        <DocsSidebar />
+        <SidebarInset id="content" tabIndex={-1} className="min-w-0 outline-none">
           {children}
-        </main>
+          <Footer className="mx-4 mt-auto sm:mx-8" />
+        </SidebarInset>
       </div>
-      <Footer />
-    </>
+    </SidebarProvider>
   )
 }

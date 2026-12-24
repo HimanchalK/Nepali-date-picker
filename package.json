@@ -1,5 +1,5 @@
 {
-  "name": "nepali-date-picker",
+  "name": "nepali-ui",
   "version": "1.0.0",
   "description": "Bikram Sambat date pickers, a fiscal year picker, an address picker, and rupee and phone inputs for Nepal, distributed as a shadcn registry",
   "author": "Himanchal Khatiwada",
@@ -32,6 +32,7 @@
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
     "react-dom": "^19.3.1",
+    "shiki": "^4.8.2",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {

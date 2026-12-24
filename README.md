@@ -1,12 +1,14 @@
-# Nepali Date Picker
+# Nepali UI
 
 Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker, and rupee and phone inputs.
 
-The calendar is styled after the Nepali wall patro. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
+Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app).
+
+The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
 Everything is distributed as a shadcn registry, works in English and Nepali, uses your theme colours, and gives you ordinary values such as `Date`.
 
-![Nepali Date Picker](public/og-image.png)
+![The Nepali UI home page, with its Bikram Sambat calendar](public/og-image.png)
 
 ## Install
 
@@ -109,6 +111,7 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 - Months count from 0, like `Date.getMonth()`.
 - 1975 to 2100 BS is supported. Conversions return `null` outside it. Future years are projections until the official calendar is published.
 - A picked date is local midnight. Send `format(date, "yyyy-MM-dd")` to a server, not `toISOString()`, which gives the previous day in Nepal.
+- `NepaliDateInput` adds the dashes while you type: `20810115` becomes `2081-01-15`.
 - `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.
 - On a prerendered page without `cacheComponents`, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`. With `cacheComponents`, it appears once the page has loaded.
 
