@@ -3,7 +3,11 @@ import type { Metadata } from "next"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, PropsTable, Section, Text } from "@/components/docs/page"
 
-export const metadata: Metadata = { title: "Reference" }
+export const metadata: Metadata = {
+  title: "Reference",
+  description:
+    "Props and functions of the Nepali date, fiscal year and address pickers, and of the BS date conversion library.",
+}
 
 const functions = `import {
   convertADToBS,
@@ -37,6 +41,19 @@ getFiscalPeriod("month", 2083, 12)  // Asar 2084
 
 formatFiscalYear(2083)     // "2083/84"
 formatFiscalPeriod(period) // "FY 2083/84", "Q1 2083/84" or "Shrawan 2083"`
+
+const addressCode = `import {
+  DISTRICTS,
+  MUNICIPALITIES,
+  PROVINCES,
+  formatNepaliAddress,
+} from "@/lib/nepali-address"
+
+const pokhara = MUNICIPALITIES.find(({ name }) => name.en === "Pokhara")
+// { id, district, wards: 33, name: { en, ne }, fullName: { en, ne } }
+
+formatNepaliAddress(address)       // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
+formatNepaliAddress(address, "ne") // "पोखरा महानगरपालिका-६, कास्की, गण्डकी प्रदेश"`
 
 export default function ApiPage() {
   return (
@@ -127,6 +144,45 @@ export default function ApiPage() {
         />
       </Section>
 
+      <Section title="NepaliAddressPicker">
+        <Text>
+          The value is{" "}
+          <code>{"{ province, district, municipality, ward }"}</code>, where any
+          part can be missing. Rural municipalities count as municipalities.
+        </Text>
+        <PropsTable
+          rows={[
+            [
+              "value, defaultValue",
+              "NepaliAddress",
+              "Ids of the chosen places. Pass {} for no address.",
+            ],
+            [
+              "onValueChange",
+              "(value) => void",
+              "Called on every choice, so the address is incomplete at first.",
+            ],
+            [
+              "smallest",
+              '"province" | "district" | "municipality" | "ward"',
+              'The last field to show. Defaults to "ward".',
+            ],
+            [
+              "name",
+              "string",
+              "Sends the ids in a form, as name-province, name-district, name-municipality and name-ward.",
+            ],
+            [
+              "required",
+              "boolean",
+              "Stops a form from submitting until every field is filled.",
+            ],
+            ["locale", '"en" | "ne"', "Language and digits. Defaults to English."],
+            ["disabled", "boolean", "Disables every field."],
+          ]}
+        />
+      </Section>
+
       <Section title="NepaliCalendar">
         <Text>
           Takes the props of React DayPicker, such as <code>mode</code>,{" "}
@@ -165,6 +221,15 @@ export default function ApiPage() {
           start of the last day, so include that whole day in a query.
         </Text>
         <CodeBlock code={fiscal} />
+      </Section>
+
+      <Section title="Address functions">
+        <Text>
+          The lists hold all 7 provinces, 77 districts, 753 local levels and
+          their 6,743 wards. They add about 16 KB to your bundle, compressed.
+          Ids are safe to store.
+        </Text>
+        <CodeBlock code={addressCode} />
       </Section>
     </DocsPage>
   )

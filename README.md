@@ -1,8 +1,10 @@
 # Nepali Date Picker
 
-A Bikram Sambat (BS) calendar and date picker for [shadcn/ui](https://ui.shadcn.com), styled after the Nepali wall patro. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
+Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers, a fiscal year picker and an address picker.
 
-It is distributed as a shadcn registry, uses your theme colours, and gives you ordinary `Date` objects.
+The calendar is styled after the Nepali wall patro. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
+
+Everything is distributed as a shadcn registry, works in English and Nepali, uses your theme colours, and gives you ordinary values such as `Date`.
 
 ![Nepali Date Picker](public/og-image.png)
 
@@ -17,6 +19,7 @@ npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
 | `nepali-date-picker` | `NepaliDatePicker`, `NepaliDateRangePicker` and the calendar |
 | `nepali-date-input` | `NepaliDateInput`, a text field for typed dates, and everything above |
 | `nepali-fiscal-year-picker` | `NepaliFiscalYearPicker` for a fiscal year, quarter or month, and functions for them |
+| `nepali-address-picker` | `NepaliAddressPicker` for province, district, municipality and ward, and the lists behind it |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 
@@ -47,6 +50,18 @@ const [period, setPeriod] = React.useState<FiscalPeriod>() // { from: Date, to: 
 
 <NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />
 <NepaliFiscalYearPicker smallest="year" locale="ne" />
+```
+
+```tsx
+import { NepaliAddressPicker } from "@/components/ui/nepali-address-picker"
+import { formatNepaliAddress } from "@/lib/nepali-address"
+
+const [address, setAddress] = React.useState<NepaliAddress>({}) // ids
+
+<NepaliAddressPicker value={address} onValueChange={setAddress} />
+<NepaliAddressPicker smallest="district" locale="ne" />
+
+formatNepaliAddress(address) // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
 ```
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.
@@ -86,5 +101,7 @@ npx shadcn@latest add /tmp/r/nepali-date-picker.json
 ```
 
 ## License
+
+The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections.
 
 MIT. Made by [Himanchal Khatiwada](https://himanchalk.com.np).

@@ -22,7 +22,7 @@ export function Footer() {
           href={`${GITHUB_URL}/issues`}
           className="press inline-flex h-12 items-center rounded-lg bg-[#17215a] px-5 pt-1 text-lg font-bold text-white outline-none hover:bg-[#223080] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          Report a wrong date
+          Report a mistake
         </a>
       </div>
     </footer>

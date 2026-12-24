@@ -107,6 +107,19 @@
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
       ]
+    },
+    {
+      "name": "nepali-address-picker",
+      "type": "registry:ui",
+      "title": "Nepali Address Picker",
+      "description": "Province, district, municipality and ward of Nepal, in English and Nepali.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["native-select"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" }
+      ]
     }
   ]
 }

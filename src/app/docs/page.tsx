@@ -11,7 +11,11 @@ import {
 } from "@/components/docs/page"
 import { addCommand } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Get started" }
+export const metadata: Metadata = {
+  title: "Get started",
+  description:
+    "Install Nepali date, fiscal year and address pickers in a React project that uses shadcn/ui.",
+}
 
 const usage = `"use client"
 
@@ -27,16 +31,19 @@ export default function GetStartedPage() {
   return (
     <DocsPage
       title="Get started"
-      description="Add the picker to a React project that uses shadcn/ui."
+      description="Date, fiscal year and address fields for Nepal, in any React project that uses shadcn/ui."
     >
       <Section title="Install">
         <Text>
           No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first.
         </Text>
         <CodeBlock code={addCommand("nepali-date-picker")} />
+        <CodeBlock code={addCommand("nepali-fiscal-year-picker")} />
+        <CodeBlock code={addCommand("nepali-address-picker")} />
         <Text>
-          This copies the source into your project, adds the shadcn components
-          it needs, and adds one colour, <code>--saturday</code>, to your CSS.
+          Take only what you need. Each command copies the source into your
+          project and adds the shadcn components it uses. The date picker also
+          adds one colour, <code>--saturday</code>, to your CSS.
           If the CLI offers to overwrite a component you have changed, answer
           no.
         </Text>
@@ -79,6 +86,11 @@ export default function GetStartedPage() {
               "nepali-fiscal-year-picker",
               "ui",
               "Fiscal years, quarters and months, and functions for them.",
+            ],
+            [
+              "nepali-address-picker",
+              "ui",
+              "Province, district, municipality and ward, and their names in English and Nepali.",
             ],
             ["nepali-calendar", "ui", "Only the calendar."],
             [

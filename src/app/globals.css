@@ -31,6 +31,7 @@
   --color-dado: var(--dado);
   --color-ticket: var(--ticket);
   --color-carbon: var(--carbon);
+  --color-parcel: var(--parcel);
   --color-copybook: var(--copybook);
   --color-rule: var(--rule);
   --radius-sm: calc(var(--radius) - 2px);
@@ -67,6 +68,8 @@
   --ticket: #ffeeb8;
   --carbon: #ffdfe4;
   --copybook: #fffef8;
+  --parcel: #d9b98c;
+  --string: #a5552f;
   --rule: #bfd6f2;
   --sky: #cfe2ea;
   --horizon: #fbeadb;
@@ -105,6 +108,8 @@
   --ticket: #4b4322;
   --carbon: #52303a;
   --copybook: #17332f;
+  --parcel: #54432e;
+  --string: #94603f;
   --rule: #2b524b;
   --sky: #0f2530;
   --horizon: #2b4654;
@@ -130,6 +135,7 @@
   /* Anek sits high in its line box; nudge it to the middle of controls. */
   [data-slot="popover-trigger"] > .truncate,
   [data-slot="input-group-control"],
+  [data-slot="native-select"],
   button > [aria-live] {
     padding-top: 0.2em;
   }

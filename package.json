@@ -1,7 +1,7 @@
 {
   "name": "nepali-date-picker",
   "version": "1.0.0",
-  "description": "The shadcn/ui calendar and date picker in Bikram Sambat (BS), distributed as a shadcn registry",
+  "description": "Bikram Sambat date pickers, a fiscal year picker and an address picker for Nepal, distributed as a shadcn registry",
   "author": "Himanchal Khatiwada",
   "license": "MIT",
   "packageManager": "pnpm@12.23.0",

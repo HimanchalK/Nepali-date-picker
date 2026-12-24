@@ -7,8 +7,13 @@ import type { DateRange } from "react-day-picker"
 
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import {
+  formatNepaliAddress,
+  type NepaliAddress,
+} from "@/registry/nepali/lib/nepali-address"
 import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
 import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
+import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
@@ -68,6 +73,26 @@ export function FiscalYearDemo() {
           ? `Your code gets ${format(period.from, "d MMMM yyyy")} to ${format(period.to, "d MMMM yyyy")}.`
           : "No period picked yet."}
       </p>
+    </div>
+  )
+}
+
+export function AddressDemo() {
+  const [address, setAddress] = React.useState<NepaliAddress>({})
+  return (
+    <div className="w-full max-w-lg space-y-4">
+      <NepaliAddressPicker value={address} onValueChange={setAddress} />
+      <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
+        {formatNepaliAddress(address) || "No address picked yet."}
+      </p>
+    </div>
+  )
+}
+
+export function DistrictDemo() {
+  return (
+    <div className="w-full max-w-lg">
+      <NepaliAddressPicker smallest="district" locale="ne" />
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Anek_Devanagari, Geist_Mono, Kalam } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // One family for Latin and Devanagari. Adding the width axis nearly triples it.
@@ -27,25 +27,22 @@ export const metadata: Metadata = {
   // "./" is the address of the current page.
   alternates: { canonical: "./" },
   title: {
-    default: "Nepali Date Picker for shadcn/ui",
-    template: "%s | Nepali Date Picker",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "A Bikram Sambat (BS) calendar and date picker for shadcn/ui, styled after the Nepali wall patro.",
-  keywords: ["nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "shadcn", "shadcn registry"],
+  description: SITE_DESCRIPTION,
+  keywords: ["nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "nepali fiscal year", "nepal address picker", "nepal province district municipality ward", "nepali form components", "shadcn", "shadcn registry"],
   authors: [{ name: "Himanchal Khatiwada", url: "https://himanchalk.com.np" }],
+  // Titles and descriptions of shared links come from each page.
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "./",
-    siteName: "Nepali Date Picker",
-    title: "Nepali Date Picker for shadcn/ui",
-    description: "A Bikram Sambat (BS) calendar and date picker for shadcn/ui, styled after the Nepali wall patro.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nepali Date Picker" }],
+    siteName: SITE_NAME,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nepali Date Picker for shadcn/ui",
-    description: "A Bikram Sambat (BS) calendar and date picker for shadcn/ui, styled after the Nepali wall patro.",
     images: ["/og-image.png"],
   },
   robots: {

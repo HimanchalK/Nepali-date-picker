@@ -28,6 +28,9 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Forms (2026-12-24): `name` submits the AD date (`yyyy-MM-dd`), never BS text. `NepaliDateInput` used to submit its text. Clicking the chosen day again keeps it; clearing is a button.
 - `nepali-picker-parts.tsx` holds what the pickers share, so the fiscal year picker installs without the calendar.
 - A fiscal year is identified by its starting year (2083 is 2083/84). A period is `{ from, to }`, both days included.
+- The project now covers form fields for Nepal, not only dates. The name, repo and domain stay "Nepali Date Picker"; the site's title and description are in `src/lib/site.ts`.
+- Address values are ids, so names can be corrected. Selects are native: they work on phones and in forms as they are.
+- Don't use `toLocaleString("ne")`: Chrome has no Nepali data and falls back to English digits, while Node has it, so tests pass.
 - No width axis on Anek Devanagari: it nearly tripled the font files.
 
 ## Data corrections (2026-12-22)
@@ -43,6 +46,13 @@ Compared with four published npm datasets, then with calendar sites:
 | 1991 | Mangsir 29, Poush 30 | two npm datasets only, no calendar found |
 
 2096 (364 days) and 2099 match Hamro Patro and were left alone.
+
+## Address data (2026-12-24)
+
+- From `sagautam5/local-states-nepal` (MIT). Compared with `nepali-geo-pro-max` and Wikipedia: all 753 local levels match, and the total of 6,743 wards is the official one.
+- Two ward counts are disputed: Janakpurdham (25, `nepali-geo-pro-max` has 24) and Ilam (12, Wikipedia has 10).
+- About 100 English and Nepali spellings were corrected, mostly after Wikipedia. Not checked against a government list.
+- Mergers of local levels were being discussed in 2026. Add new ids; never reuse old ones.
 
 ## Verified after the merge (2026-12-22)
 
@@ -63,3 +73,4 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
 - [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.
+- [ ] Check address spellings against a government list.

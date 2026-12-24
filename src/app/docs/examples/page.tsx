@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import {
+  AddressDemo,
   CalendarDemo,
   DateOfBirthDemo,
   DatePickerDemo,
+  DistrictDemo,
   FiscalYearDemo,
   FiscalYearOnlyDemo,
   InputDemo,
@@ -15,7 +17,11 @@ import {
 } from "@/components/docs/demos"
 import { DocsPage, Example, Section, Text } from "@/components/docs/page"
 
-export const metadata: Metadata = { title: "Examples" }
+export const metadata: Metadata = {
+  title: "Examples",
+  description:
+    "Working Nepali date, date range, fiscal year and address pickers for React and shadcn/ui, with the code behind each one.",
+}
 
 const form = `<Controller
   name="joinedOn"
@@ -95,6 +101,33 @@ const [period, setPeriod] = React.useState<FiscalPeriod>()
           code={`<NepaliFiscalYearPicker smallest="year" locale="ne" />`}
         >
           <FiscalYearOnlyDemo />
+        </Example>
+      </Section>
+
+      <Section title="Address">
+        <Text>
+          Each choice narrows the next, down to the ward. The value holds ids,
+          which stay the same in both languages.
+        </Text>
+        <Example
+          code={`import { NepaliAddressPicker } from "@/components/ui/nepali-address-picker"
+
+const [address, setAddress] = React.useState<NepaliAddress>({})
+
+<NepaliAddressPicker value={address} onValueChange={setAddress} />
+
+formatNepaliAddress(address) // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"`}
+        >
+          <AddressDemo />
+        </Example>
+        <Text>
+          Set <code>smallest</code> to stop at a province, district or
+          municipality.
+        </Text>
+        <Example
+          code={`<NepaliAddressPicker smallest="district" locale="ne" />`}
+        >
+          <DistrictDemo />
         </Example>
       </Section>
 

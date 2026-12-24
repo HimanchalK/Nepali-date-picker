@@ -54,8 +54,9 @@ export function Hero() {
             It’s {year} in Nepal
           </h1>
           <p className="mt-3 max-w-[25rem] text-lg leading-snug sm:text-xl">
-            A date picker for the Bikram Sambat calendar. People pick the date
-            they know, and your code gets an ordinary Date.
+            Form fields for Nepal: Bikram Sambat dates, fiscal years and
+            addresses. People fill in what they know, and your code gets
+            ordinary values.
           </p>
         </div>
         <InstallSlip item="nepali-date-picker" />

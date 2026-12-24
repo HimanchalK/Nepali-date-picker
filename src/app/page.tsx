@@ -26,10 +26,10 @@ export default function HomePage() {
 
         <section className="mx-auto mt-24 w-full max-w-6xl px-4 sm:px-8">
           <h2 className="font-title text-4xl sm:text-5xl">
-            Wherever a date goes
+            Forms you know, already working
           </h2>
           <p className="mt-2 mb-12 text-xl">
-            Every date here is a working picker. Fill them in.
+            Every date, fiscal year and address here is a real component. Fill them in.
           </p>
           <Papers />
         </section>

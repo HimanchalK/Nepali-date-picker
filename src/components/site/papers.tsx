@@ -6,12 +6,19 @@ import { differenceInCalendarDays } from "date-fns"
 import type { DateRange } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
+import {
+  formatNepaliAddress,
+  type NepaliAddress,
+} from "@/registry/nepali/lib/nepali-address"
 import { convertADToBS } from "@/registry/nepali/lib/nepali-date"
+import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
+import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
   NepaliDateRangePicker,
 } from "@/registry/nepali/ui/nepali-date-picker"
+import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 
 /** Makes a picker look like a line on a form, filled in with a pen. */
 const LINE =
@@ -261,6 +268,84 @@ function ShopBill() {
   )
 }
 
+/** Address label on brown paper, tied with string. */
+function Parcel() {
+  const [address, setAddress] = React.useState<NepaliAddress>({})
+
+  return (
+    <Paper
+      example={{ id: "address", label: "Code for an address" }}
+      wrapper="lg:col-span-7 lg:-rotate-[0.6deg]"
+      className="bg-parcel bg-[linear-gradient(var(--string),var(--string)),linear-gradient(var(--string),var(--string))] bg-size-[4px_100%,100%_4px] bg-position-[1.1rem_0,0_1.1rem] bg-no-repeat pt-10 pl-10 sm:pt-12 sm:pl-12"
+      pin="left-[70%]"
+    >
+      <div className="bg-card p-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-poster text-2xl">Parcel</h3>
+          <p className="font-bold text-saturday">Handle with care</p>
+        </div>
+        <div className="mt-2 mb-4">
+          <Filled label="Deliver to">Maya Tamang</Filled>
+        </div>
+        <NepaliAddressPicker
+          aria-label="Delivery address"
+          value={address}
+          onValueChange={setAddress}
+          className="gap-x-5 sm:grid-cols-[1.6fr_1fr] [&_label]:font-normal [&_select]:h-11 [&_select]:rounded-none [&_select]:border-0 [&_select]:border-b-2 [&_select]:border-dotted [&_select]:border-foreground/45 [&_select]:bg-transparent [&_select]:py-0 [&_select]:pr-8 [&_select]:pl-1 [&_select]:text-ellipsis dark:[&_select]:bg-transparent [&_select]:font-hand [&_select]:text-lg [&_select]:text-primary [&_select]:shadow-none"
+        />
+        <p
+          aria-live="polite"
+          className="mt-4 min-h-14 font-hand text-lg leading-snug text-primary"
+        >
+          {formatNepaliAddress(address, "ne")}
+        </p>
+      </div>
+    </Paper>
+  )
+}
+
+function AccountBook() {
+  const [period, setPeriod] = React.useState<FiscalPeriod>()
+  const days = period
+    ? differenceInCalendarDays(period.to, period.from) + 1
+    : undefined
+
+  return (
+    <Paper
+      example={{ id: "fiscal-year", label: "Code for a fiscal year" }}
+      wrapper="lg:col-span-5 lg:rotate-[0.8deg]"
+      className="border-l-[1.25rem] border-l-[#a50e28] bg-copybook"
+      pin="left-[30%]"
+    >
+      <h3 className="font-poster text-2xl">Account book</h3>
+      <div className="mt-2 space-y-4">
+        <Filled label="Business">Himal Traders, Butwal</Filled>
+        <div>
+          <label htmlFor="book-period" className="text-sm">
+            Accounts for
+          </label>
+          <NepaliFiscalYearPicker
+            id="book-period"
+            value={period}
+            onValueChange={setPeriod}
+            className={LINE}
+          />
+        </div>
+        <div>
+          <p className="text-sm">Days in the book</p>
+          <p
+            aria-live="polite"
+            className="min-h-11 border-b-2 border-dotted border-foreground/45 px-1 pt-1.5 font-hand text-lg text-primary"
+          >
+            {days}
+          </p>
+        </div>
+        <Filled label="Kept by">Prakash</Filled>
+      </div>
+    </Paper>
+  )
+}
+
 function WeddingCard() {
   return (
     <Paper
@@ -296,6 +381,8 @@ export function Papers() {
       <SchoolForm />
       <LeaveLetter />
       <ShopBill />
+      <Parcel />
+      <AccountBook />
       <WeddingCard />
     </ul>
   )
