@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   description: "A Bikram Sambat (BS) calendar and date picker for shadcn/ui, styled after the Nepali wall patro.",
   keywords: ["nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "shadcn", "shadcn registry"],
-  authors: [{ name: "Himanchal Khatiwada" }],
+  authors: [{ name: "Himanchal Khatiwada", url: "https://himanchalk.com.np" }],
   openGraph: {
     type: "website",
     locale: "en_US",

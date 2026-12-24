@@ -75,4 +75,4 @@ npx shadcn@latest add /tmp/r/nepali-date-picker.json
 
 ## License
 
-MIT
+MIT. Made by [Himanchal Khatiwada](https://himanchalk.com.np).
