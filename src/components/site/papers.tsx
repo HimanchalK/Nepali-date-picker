@@ -20,11 +20,18 @@ import {
   NepaliDatePicker,
   NepaliDateRangePicker,
 } from "@/registry/nepali/ui/nepali-date-picker"
+import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 
 /** Makes a picker look like a line on a form, filled in with a pen. */
 const LINE =
   "h-11 w-full rounded-none border-0 border-b-2 border-dotted border-foreground/45 bg-transparent px-1 font-hand text-lg text-primary shadow-none hover:bg-primary/10 dark:border-foreground/45 dark:bg-transparent dark:hover:bg-primary/10"
+
+/** The same line for a text field inside an input group. */
+const TEXT_LINE = cn(
+  LINE,
+  "[&_[data-align=inline-start]]:pl-0 [&_input]:px-0 [&_input]:text-lg md:[&_input]:text-lg"
+)
 
 function Pin({ className }: { className?: string }) {
   return (
@@ -41,15 +48,15 @@ function Pin({ className }: { className?: string }) {
 function Paper({
   className,
   pin,
-  example,
+  examples,
   children,
   wrapper,
 }: {
   className?: string
   wrapper?: string
   pin?: string
-  /** Section of the examples page with this picker's code. */
-  example: { id: string; label: string }
+  /** Sections of the examples page with the code for this paper's fields. */
+  examples: { id: string; label: string }[]
   children: React.ReactNode
 }) {
   return (
@@ -65,12 +72,17 @@ function Paper({
           {children}
         </div>
       </div>
-      <Link
-        href={`/docs/examples#${example.id}`}
-        className="mt-4 self-start rounded-sm font-semibold underline decoration-2 underline-offset-4 outline-none hover:text-saturday focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {example.label}
-      </Link>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        {examples.map(({ id, label }) => (
+          <Link
+            key={id}
+            href={`/docs/examples#${id}`}
+            className="rounded-sm font-semibold underline decoration-2 underline-offset-4 outline-none hover:text-saturday focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
     </li>
   )
 }
@@ -89,7 +101,7 @@ function Filled({ label, children }: { label: string; children: string }) {
 function BusTicket() {
   return (
     <Paper
-      example={{ id: "date-picker", label: "Code for one date" }}
+      examples={[{ id: "date-picker", label: "Code for one date" }]}
       wrapper="lg:col-span-7 lg:-rotate-1"
       className="bg-ticket [mask:radial-gradient(circle_0.6rem_at_0_50%,transparent_98%,black)_left/51%_1.9rem_repeat-y,radial-gradient(circle_0.6rem_at_100%_50%,transparent_98%,black)_right/51%_1.9rem_repeat-y]"
     >
@@ -101,8 +113,9 @@ function BusTicket() {
           </div>
           <p className="mt-3 flex items-center gap-3 text-xl font-bold sm:text-2xl">
             काठमाडौं
+            <span className="sr-only">to</span>
             <span
-              aria-label="to"
+              aria-hidden
               className="h-0 flex-1 border-t-2 border-dashed border-foreground/50"
             />
             पोखरा
@@ -137,7 +150,7 @@ function SchoolForm() {
 
   return (
     <Paper
-      example={{ id: "date-of-birth", label: "Code for date of birth" }}
+      examples={[{ id: "date-of-birth", label: "Code for date of birth" }]}
       wrapper="lg:col-span-5 lg:rotate-1"
       className="bg-card"
     >
@@ -187,7 +200,7 @@ function LeaveLetter() {
 
   return (
     <Paper
-      example={{ id: "range", label: "Code for a range" }}
+      examples={[{ id: "range", label: "Code for a range" }]}
       wrapper="lg:col-span-7 lg:rotate-[0.6deg]"
       className="flex flex-col bg-card"
       pin="left-[12%]"
@@ -233,7 +246,9 @@ const ITEMS = [
 function ShopBill() {
   return (
     <Paper
-      example={{ id: "input", label: "Code for a typed date" }}
+      examples={[
+        { id: "input", label: "Code for a typed date" },
+      ]}
       wrapper="lg:col-span-5 lg:-rotate-[0.8deg]"
       className="bg-carbon"
       pin="left-[80%]"
@@ -247,10 +262,7 @@ function ShopBill() {
       </label>
       <NepaliDateInput
         id="bill-date"
-        className={cn(
-          LINE,
-          "[&_input]:px-0 [&_input]:text-lg md:[&_input]:text-lg"
-        )}
+        className={TEXT_LINE}
       />
       <table className="mt-4 w-full font-hand text-lg text-primary">
         <tbody>
@@ -276,7 +288,10 @@ function Parcel() {
 
   return (
     <Paper
-      example={{ id: "address", label: "Code for an address" }}
+      examples={[
+        { id: "address", label: "Code for an address" },
+        { id: "phone", label: "Code for a phone number" },
+      ]}
       wrapper="lg:col-span-7 lg:-rotate-[0.6deg]"
       className="bg-parcel bg-[linear-gradient(var(--string),var(--string)),linear-gradient(var(--string),var(--string))] bg-size-[4px_100%,100%_4px] bg-position-[1.1rem_0,0_1.1rem] bg-no-repeat pt-10 pl-10 sm:pt-12 sm:pl-12"
       pin="left-[70%]"
@@ -295,6 +310,10 @@ function Parcel() {
           onValueChange={setAddress}
           className="gap-x-5 sm:grid-cols-[1.6fr_1fr] [&_label]:font-normal [&_select]:h-11 [&_select]:rounded-none [&_select]:border-0 [&_select]:border-b-2 [&_select]:border-dotted [&_select]:border-foreground/45 [&_select]:bg-transparent [&_select]:py-0 [&_select]:pr-8 [&_select]:pl-1 [&_select]:text-ellipsis dark:[&_select]:bg-transparent [&_select]:font-hand [&_select]:text-lg [&_select]:text-primary [&_select]:shadow-none"
         />
+        <label htmlFor="parcel-phone" className="mt-4 block text-sm">
+          Phone
+        </label>
+        <NepaliPhoneInput id="parcel-phone" className={TEXT_LINE} />
         <p
           aria-live="polite"
           className="mt-4 min-h-14 font-hand text-lg leading-snug text-primary"
@@ -314,7 +333,7 @@ function AccountBook() {
 
   return (
     <Paper
-      example={{ id: "fiscal-year", label: "Code for a fiscal year" }}
+      examples={[{ id: "fiscal-year", label: "Code for a fiscal year" }]}
       wrapper="lg:col-span-5 lg:rotate-[0.8deg]"
       className="border-l-[1.25rem] border-l-[#a50e28] bg-copybook"
       pin="left-[30%]"
@@ -353,7 +372,7 @@ function Cheque() {
 
   return (
     <Paper
-      example={{ id: "amount", label: "Code for an amount" }}
+      examples={[{ id: "amount", label: "Code for an amount" }]}
       wrapper="lg:col-span-12 lg:mx-auto lg:w-[52rem] lg:-rotate-[0.4deg]"
       className="bg-cheque"
       pin="left-[85%]"
@@ -401,7 +420,7 @@ function Cheque() {
 function WeddingCard() {
   return (
     <Paper
-      example={{ id: "nepali", label: "Code for Nepali" }}
+      examples={[{ id: "nepali", label: "Code for Nepali" }]}
       wrapper="lg:col-span-12 lg:mx-auto lg:w-[44rem]"
       className="bg-[#a50e28] text-[#ffe2a0] sm:p-4"
     >

@@ -1,6 +1,6 @@
 # Nepali Date Picker
 
-Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker and a rupee input.
+Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker, and rupee and phone inputs.
 
 The calendar is styled after the Nepali wall patro. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
@@ -21,6 +21,7 @@ npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
 | `nepali-fiscal-year-picker` | `NepaliFiscalYearPicker` for a fiscal year, quarter or month, and functions for them |
 | `nepali-address-picker` | `NepaliAddressPicker` for province, district, municipality and ward, and the lists behind it |
 | `nepali-amount-input` | `NepaliAmountInput` for rupees, with lakh and crore commas, and functions for formatting and words |
+| `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 
@@ -76,6 +77,15 @@ const [amount, setAmount] = React.useState<number>() // in rupees
 
 formatAmount(1234567)       // "12,34,567"
 amountInWords(150000, "ne") // "एक लाख पचास हजार रुपैयाँ मात्र"
+```
+
+```tsx
+import { NepaliPhoneInput } from "@/components/ui/nepali-phone-input"
+
+const [phone, setPhone] = React.useState<string>() // "+9779841234567"
+
+<NepaliPhoneInput value={phone} onValueChange={setPhone} />
+<NepaliPhoneInput landline />
 ```
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.

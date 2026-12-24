@@ -14,6 +14,7 @@ import {
   LimitsDemo,
   NepaliAmountDemo,
   NepaliDemo,
+  PhoneDemo,
   RangeDemo,
   TimeDemo,
 } from "@/components/docs/demos"
@@ -22,7 +23,7 @@ import { DocsPage, Example, Section, Text } from "@/components/docs/page"
 export const metadata: Metadata = {
   title: "Examples",
   description:
-    "Working Nepali date, fiscal year, address and rupee inputs for React and shadcn/ui, with the code behind each one.",
+    "Working Nepali date, fiscal year, address, rupee and phone inputs for React and shadcn/ui, with the code behind each one.",
 }
 
 const form = `<Controller
@@ -155,6 +156,24 @@ const [amount, setAmount] = React.useState<number | undefined>(1250000)
           code={`<NepaliAmountInput locale="ne" defaultValue={45500} paisa={false} words />`}
         >
           <NepaliAmountDemo />
+        </Example>
+      </Section>
+
+      <Section title="Phone">
+        <Text>
+          Takes a number any way people write it, with or without{" "}
+          <code>+977</code>, and tidies it when the field loses focus. The value
+          is always like <code>+9779841234567</code>. Set <code>landline</code>{" "}
+          to accept landlines as well.
+        </Text>
+        <Example
+          code={`import { NepaliPhoneInput } from "@/components/ui/nepali-phone-input"
+
+const [phone, setPhone] = React.useState<string>()
+
+<NepaliPhoneInput value={phone} onValueChange={setPhone} />`}
+        >
+          <PhoneDemo />
         </Example>
       </Section>
 

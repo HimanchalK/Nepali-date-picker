@@ -15,6 +15,7 @@ import {
   type NepaliAddress,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-address"
+import { openOnClick } from "@/registry/nepali/lib/open-on-click"
 
 const LEVELS = ["province", "district", "municipality", "ward"] as const
 
@@ -161,6 +162,7 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
               required={required}
               disabled={disabled || options.length === 0}
               aria-invalid={ariaInvalid}
+              {...openOnClick}
             >
               <NativeSelectOption value="">
                 {text.placeholder}

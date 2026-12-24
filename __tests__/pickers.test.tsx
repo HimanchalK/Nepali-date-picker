@@ -306,3 +306,52 @@ describe("NepaliDateInput", () => {
     expect(screen.getByRole("textbox")).toHaveValue("2081-01-20")
   })
 })
+
+describe("popovers", () => {
+  it("have a spoken name", () => {
+    render(<><NepaliDatePicker /><NepaliDateRangePicker placeholder="Trip" /><NepaliDateInput /><NepaliFiscalYearPicker locale="ne" /></>)
+    for (const [button, name] of [["Pick a date", "Pick a date"], ["Trip", "Trip"], ["Select date", "Select date"], ["आर्थिक वर्ष छान्नुहोस्", "आर्थिक वर्ष छान्नुहोस्"]]) {
+      fireEvent.click(day(button))
+      expect(screen.getByRole("dialog", { name })).toBeInTheDocument()
+      fireEvent.keyDown(document.activeElement!, { key: "Escape" })
+    }
+  })
+
+  it("write a range of one day once", () => {
+    render(<NepaliDateRangePicker defaultValue={{ from: bs(2081, 1, 5), to: bs(2081, 1, 5) }} dateFormat="yyyy-MM-dd" />)
+    expect(screen.getByRole("button")).toHaveTextContent(/^\D*52081-01-05$/)
+  })
+})
+
+describe("dropdowns", () => {
+  const showPicker = jest.fn()
+  const month = () => screen.getAllByRole("combobox")[0]
+  // jsdom has no PointerEvent, so set its field by hand.
+  const press = (select: HTMLElement, pointerType: string) => {
+    const down = new MouseEvent("pointerdown", { bubbles: true, button: 0 })
+    fireEvent(select, Object.assign(down, { pointerType }))
+    return fireEvent.mouseDown(select)
+  }
+  beforeEach(() => {
+    showPicker.mockClear()
+    HTMLSelectElement.prototype.showPicker = showPicker
+    render(<NepaliCalendar mode="single" captionLayout="dropdown" />)
+  })
+  afterEach(() => {
+    delete (HTMLSelectElement.prototype as Partial<HTMLSelectElement>).showPicker
+  })
+
+  it("open when the mouse button comes up, not when it goes down", () => {
+    expect(press(month(), "mouse")).toBe(false) // the browser's own list is held back
+    expect(showPicker).not.toHaveBeenCalled()
+    expect(month()).toHaveFocus()
+    fireEvent.click(month())
+    expect(showPicker).toHaveBeenCalledTimes(1)
+  })
+
+  it("leave touch and labels to the browser", () => {
+    expect(press(month(), "touch")).toBe(true)
+    fireEvent.click(month())
+    expect(showPicker).not.toHaveBeenCalled()
+  })
+})

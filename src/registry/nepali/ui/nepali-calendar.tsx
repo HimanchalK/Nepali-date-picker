@@ -24,6 +24,7 @@ import {
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
+import { openOnClick } from "@/registry/nepali/lib/open-on-click"
 
 // Omit on each member, so `selected` and `onSelect` still follow `mode`.
 type WithoutLocale<T> = T extends unknown
@@ -190,7 +191,11 @@ const Chevron: CustomComponents["Chevron"] = ({ orientation, className }) => {
   return <Icon className={cn("size-4", className)} />
 }
 
-const COMPONENTS = { DayButton, MonthCaption, Chevron }
+const Select: CustomComponents["Select"] = (props) => (
+  <select {...props} {...openOnClick} />
+)
+
+const COMPONENTS = { DayButton, MonthCaption, Chevron, Select }
 
 /**
  * A Bikram Sambat calendar styled after the Nepali wall patro. Takes React

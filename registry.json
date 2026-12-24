@@ -22,6 +22,7 @@
       "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
@@ -49,6 +50,7 @@
         { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
@@ -77,6 +79,7 @@
         { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
@@ -118,6 +121,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" }
       ]
     },
@@ -131,6 +135,17 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-phone-input",
+      "type": "registry:ui",
+      "title": "Nepali Phone Input",
+      "description": "Nepali mobile or landline number, typed any way people write it.",
+      "registryDependencies": ["input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" }
       ]
     }
   ]

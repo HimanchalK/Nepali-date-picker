@@ -2,9 +2,9 @@
 export const SITE_URL = "https://hk-nepali-date-picker.vercel.app"
 
 export const SITE_NAME = "Nepali Date Picker"
-export const SITE_TITLE = "Nepali date, address and rupee inputs for shadcn/ui"
+export const SITE_TITLE = "Nepali date, address, rupee and phone inputs for shadcn/ui"
 export const SITE_DESCRIPTION =
-  "Free React form components for Nepal: Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker down to the ward, and a rupee input with lakh, crore and words."
+  "Free React form components for Nepal: Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker down to the ward, a rupee input with lakh and crore, and a phone number input."
 
 export const GITHUB_REPO = "HimanchalK/Nepali-date-picker"
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`

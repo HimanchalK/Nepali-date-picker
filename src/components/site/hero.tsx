@@ -54,8 +54,8 @@ export function Hero() {
             It’s {year} in Nepal
           </h1>
           <p className="mt-3 max-w-[25rem] text-lg leading-snug sm:text-xl">
-            Form fields for Nepal: Bikram Sambat dates, fiscal years,
-            addresses and rupees. Your code gets ordinary values.
+            Form fields for Nepal: Bikram Sambat dates, addresses, rupees and
+            phone numbers. Your code gets ordinary values.
           </p>
         </div>
         <InstallSlip item="nepali-date-picker" />

@@ -32,6 +32,9 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Address values are ids, so names can be corrected. Selects are native: they work on phones and in forms as they are.
 - Don't use `toLocaleString("ne")`: Chrome has no Nepali data and falls back to English digits, while Node has it, so tests pass.
 - Amounts are numbers in rupees, up to 99 kharab. Text that is not an amount is refused while typing, never reinterpreted: a pasted "-500" must not become 500.
+- Phone numbers are checked by shape, not against a list of operator prefixes, because new ones keep appearing and installed copies don't update. Landline area codes are from Google's libphonenumber.
+- No PAN field (owner's choice, 2026-12-24): with no published checksum, all it could do was count nine digits.
+- Native lists open through `open-on-click.ts`. Chromium on Linux drops a long list under the pointer when it fits neither above nor below, and the release of the opening click then picks an entry. In the calendar that changed the month and led to the popover closing.
 - No width axis on Anek Devanagari: it nearly tripled the font files.
 
 ## Data corrections (2026-12-22)

@@ -21,6 +21,7 @@ import {
   NepaliDateRangePicker,
 } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
+import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -120,6 +121,19 @@ export function NepaliAmountDemo() {
   )
 }
 
+export function PhoneDemo() {
+  const [phone, setPhone] = React.useState<string>()
+  return (
+    <Field className="max-w-xs">
+      <FieldLabel htmlFor="mobile">Mobile number</FieldLabel>
+      <NepaliPhoneInput id="mobile" value={phone} onValueChange={setPhone} />
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {phone ? `Your code gets ${phone}.` : "No complete number yet."}
+      </p>
+    </Field>
+  )
+}
+
 export function DistrictDemo() {
   return (
     <div className="w-full max-w-lg">
@@ -135,9 +149,9 @@ export function FiscalYearOnlyDemo() {
 export function DateOfBirthDemo() {
   return (
     <Field className="w-56">
-      <FieldLabel htmlFor="date-of-birth">Date of birth</FieldLabel>
+      <FieldLabel htmlFor="birth-date">Date of birth</FieldLabel>
       <NepaliDatePicker
-        id="date-of-birth"
+        id="birth-date"
         captionLayout="dropdown"
         placeholder="Select date"
         className="w-full"

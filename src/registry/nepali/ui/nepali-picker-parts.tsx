@@ -49,6 +49,13 @@ export function useValue<T>(
   return [isControlled ? value : internal, setValue] as const
 }
 
+/**
+ * For a popover: scrolls when the window is too short for it, instead of running
+ * off the screen. The variables are those of Radix and of Base UI.
+ */
+export const POPOVER_CLASS =
+  "max-h-[var(--radix-popover-content-available-height,var(--available-height,none))] w-auto overflow-y-auto p-0"
+
 /** What a form submits: the AD date, as a native date input would. */
 export const toFormValue = (date?: Date) =>
   date ? format(date, "yyyy-MM-dd") : ""

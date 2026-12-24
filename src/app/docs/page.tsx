@@ -14,7 +14,7 @@ import { addCommand } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Get started",
   description:
-    "Install Nepali date, fiscal year, address and rupee inputs in a React project that uses shadcn/ui.",
+    "Install Nepali date, fiscal year, address, rupee and phone inputs in a React project that uses shadcn/ui.",
 }
 
 const usage = `"use client"
@@ -31,22 +31,26 @@ export default function GetStartedPage() {
   return (
     <DocsPage
       title="Get started"
-      description="Date, fiscal year, address and amount fields for Nepal, in any React project that uses shadcn/ui."
+      description="Date, address, amount and phone fields for Nepal, in any React project that uses shadcn/ui."
     >
       <Section title="Install">
         <Text>
           No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first.
         </Text>
         <CodeBlock code={addCommand("nepali-date-picker")} />
-        <CodeBlock code={addCommand("nepali-fiscal-year-picker")} />
-        <CodeBlock code={addCommand("nepali-address-picker")} />
-        <CodeBlock code={addCommand("nepali-amount-input")} />
         <Text>
-          Take only what you need. Each command copies the source into your
-          project and adds the shadcn components it uses. The date picker also
-          adds one colour, <code>--saturday</code>, to your CSS.
-          If the CLI offers to overwrite a component you have changed, answer
-          no.
+          For the others, use a name from{" "}
+          <a
+            href="#what-you-can-install"
+            className="underline underline-offset-4"
+          >
+            what you can install
+          </a>{" "}
+          in place of <code>nepali-date-picker</code>. Each command copies the
+          source into your project and adds the shadcn components it uses. The
+          date picker also adds one colour, <code>--saturday</code>, to your
+          CSS. If the CLI offers to overwrite a component you have changed,
+          answer no.
         </Text>
       </Section>
 
@@ -71,6 +75,7 @@ export default function GetStartedPage() {
 
       <Section title="What you can install">
         <PropsTable
+          label="What you can install"
           headings={["Item", "Type", "Contents"]}
           rows={[
             [
@@ -97,6 +102,11 @@ export default function GetStartedPage() {
               "nepali-amount-input",
               "ui",
               "Rupee input, and functions for lakh and crore formatting and amounts in words.",
+            ],
+            [
+              "nepali-phone-input",
+              "ui",
+              "Mobile and landline numbers, and functions to read and format them.",
             ],
             ["nepali-calendar", "ui", "Only the calendar."],
             [

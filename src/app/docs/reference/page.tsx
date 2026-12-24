@@ -6,7 +6,7 @@ import { DocsPage, PropsTable, Section, Text } from "@/components/docs/page"
 export const metadata: Metadata = {
   title: "Reference",
   description:
-    "Props and functions of the Nepali date, fiscal year, address and rupee inputs, and of the BS date conversion library.",
+    "Props and functions of the Nepali date, fiscal year, address, rupee and phone inputs, and of the BS date conversion library.",
 }
 
 const functions = `import {
@@ -64,6 +64,15 @@ parseAmount("रु. १,२३४/-")  // 1234, or null if it is not an amount
 amountInWords(150000)       // "One lakh fifty thousand rupees only"
 amountInWords(150000, "ne") // "एक लाख पचास हजार रुपैयाँ मात्र"`
 
+const phoneCode = `import { formatPhone, isMobilePhone, parsePhone } from "@/lib/nepali-phone"
+
+parsePhone("984-1234567")                   // "+9779841234567", or null
+parsePhone("01-4567890", { landline: true }) // "+97714567890"
+
+formatPhone("+9779841234567")                          // "984-1234567"
+formatPhone("+9779841234567", { international: true }) // "+977 984-1234567"
+isMobilePhone("+97714567890")                          // false`
+
 export default function ApiPage() {
   return (
     <DocsPage
@@ -77,6 +86,7 @@ export default function ApiPage() {
           calendar. <code>{"disabled={true}"}</code> also disables the button.
         </Text>
         <PropsTable
+          label="NepaliDatePicker, NepaliDateRangePicker"
           rows={[
             [
               "value",
@@ -138,6 +148,7 @@ export default function ApiPage() {
           and <code>id</code> like the range picker, and these:
         </Text>
         <PropsTable
+          label="NepaliFiscalYearPicker"
           rows={[
             [
               "smallest",
@@ -160,6 +171,7 @@ export default function ApiPage() {
           part can be missing. Rural municipalities count as municipalities.
         </Text>
         <PropsTable
+          label="NepaliAddressPicker"
           rows={[
             [
               "value, defaultValue",
@@ -199,6 +211,7 @@ export default function ApiPage() {
           <code>className</code>. Negative amounts can&apos;t be typed.
         </Text>
         <PropsTable
+          label="NepaliAmountInput"
           rows={[
             [
               "value, defaultValue",
@@ -230,6 +243,36 @@ export default function ApiPage() {
         />
       </Section>
 
+      <Section title="NepaliPhoneInput">
+        <Text>
+          Also takes <code>id</code>, <code>placeholder</code>,{" "}
+          <code>disabled</code>, <code>required</code>, <code>locale</code> and{" "}
+          <code>className</code>. Text that can&apos;t be read stays in the
+          field when it loses focus, marked <code>aria-invalid</code>.
+        </Text>
+        <PropsTable
+          label="NepaliPhoneInput"
+          rows={[
+            [
+              "value, defaultValue",
+              "string",
+              'A number like "+9779841234567". Pass undefined for no number.',
+            ],
+            [
+              "onValueChange",
+              "(value | undefined) => void",
+              "Called with undefined while the text is empty or incomplete.",
+            ],
+            ["name", "string", "Sends the value in a form, not the text."],
+            [
+              "landline",
+              "boolean",
+              "Accepts landlines too. Defaults to false.",
+            ],
+          ]}
+        />
+      </Section>
+
       <Section title="NepaliCalendar">
         <Text>
           Takes the props of React DayPicker, such as <code>mode</code>,{" "}
@@ -237,6 +280,7 @@ export default function ApiPage() {
           <code>classNames</code>, and these two:
         </Text>
         <PropsTable
+          label="NepaliCalendar"
           rows={[
             [
               "locale",
@@ -285,6 +329,15 @@ export default function ApiPage() {
           in words, give an empty string.
         </Text>
         <CodeBlock code={amountCode} />
+      </Section>
+
+      <Section title="Phone functions">
+        <Text>
+          Any ten digits starting with 96, 97, 98 or 900 count as a mobile
+          number, so new prefixes keep working. To know that a number is in
+          use, send it a code.
+        </Text>
+        <CodeBlock code={phoneCode} />
       </Section>
     </DocsPage>
   )

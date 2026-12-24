@@ -32,6 +32,7 @@ import {
 } from "@/registry/nepali/lib/nepali-fiscal-year"
 import {
   ClearButton,
+  POPOVER_CLASS,
   FormValue,
   useValue,
 } from "@/registry/nepali/ui/nepali-picker-parts"
@@ -117,7 +118,11 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
           triggerRef={triggerRef}
         />
       ))}
-      <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+      <PopoverContent
+        aria-label={placeholder}
+        className={POPOVER_CLASS}
+        align="start"
+      >
         <Panel
           selected={period}
           months={smallest === "month"}

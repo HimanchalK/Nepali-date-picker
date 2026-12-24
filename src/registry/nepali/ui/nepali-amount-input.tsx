@@ -71,10 +71,17 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
       ? groupDigits(draft, locale)
       : formatAmount(amount, locale)
 
+  // True after letters are typed into an empty field, as in "Rs. 500".
+  const afterLetters = React.useRef(false)
+
   function handleChange(input: HTMLInputElement) {
-    const typed = input.value
+    // The letters of "Rs." are dropped one by one. Drop its period with them,
+    // or "Rs. 500" would be read as 0.50.
+    const typed =
+      afterLetters.current && input.value === "." ? "" : input.value
     const caret = input.selectionStart ?? typed.length
     const digits = cleanAmount(typed)
+    afterLetters.current = typed !== "" && !digits && text === ""
 
     // Not an amount: put the old text back, with the caret where it was.
     if (digits === null || (!paisa && digits.includes("."))) {
@@ -121,7 +128,10 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
           aria-describedby={words ? wordsId : undefined}
           value={text}
           onChange={(e) => handleChange(e.currentTarget)}
-          onBlur={() => setDraft(null)}
+          onBlur={() => {
+            afterLetters.current = false
+            setDraft(null)
+          }}
         />
         {name && (
           <input

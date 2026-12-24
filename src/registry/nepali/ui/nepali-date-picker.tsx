@@ -19,6 +19,7 @@ import {
 } from "@/registry/nepali/ui/nepali-calendar"
 import {
   ClearButton,
+  POPOVER_CLASS,
   DateLeaf,
   FormValue,
   useValue,
@@ -104,7 +105,11 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
         disabled={calendarProps.disabled === true}
         triggerRef={triggerRef}
       />
-      <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+      <PopoverContent
+        aria-label={placeholder}
+        className={POPOVER_CLASS}
+        align="start"
+      >
         <NepaliCalendar
           defaultMonth={date}
           {...calendarProps}
@@ -176,6 +181,8 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
             ? [range.from, range.to]
                 .filter((date) => date !== undefined)
                 .map((date) => formatBSDate(date, dateFormat, locale))
+                // One day, as after the first click, is written once.
+                .filter((text, i, all) => text !== all[i - 1])
                 .join(" - ")
             : placeholder}
         </span>
@@ -191,7 +198,11 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
           triggerRef={triggerRef}
         />
       ))}
-      <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+      <PopoverContent
+        aria-label={placeholder}
+        className={POPOVER_CLASS}
+        align="start"
+      >
         <NepaliCalendar
           defaultMonth={range?.from}
           numberOfMonths={2}

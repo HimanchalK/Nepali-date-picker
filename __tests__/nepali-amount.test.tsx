@@ -88,6 +88,18 @@ describe("NepaliAmountInput", () => {
     expect(onValueChange).not.toHaveBeenCalled()
   })
 
+  it.each(["Rs. 1234", "रु. १२३४", "NPR 1234"])("reads %j typed key by key", (text) => {
+    render(<NepaliAmountInput />)
+    for (const key of text) insert(key)
+    expect(input()).toHaveValue("1,234")
+  })
+
+  it("still takes an amount that starts with a period", () => {
+    render(<NepaliAmountInput />)
+    for (const key of ".5") insert(key)
+    expect(input()).toHaveValue("0.5")
+  })
+
   it("works in Nepali, with words", () => {
     render(<NepaliAmountInput locale="ne" words />)
     for (const key of "१५0000") insert(key)

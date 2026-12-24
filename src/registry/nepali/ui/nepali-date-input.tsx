@@ -21,6 +21,7 @@ import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
 import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
 import {
   ClearButton,
+  POPOVER_CLASS,
   DateLeaf,
   toFormValue,
 } from "@/registry/nepali/ui/nepali-picker-parts"
@@ -48,6 +49,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     ...calendarProps
   } = props
   const { disabled } = calendarProps
+  const pickLabel = locale === "ne" ? "मिति छान्नुहोस्" : "Select date"
   const [open, setOpen] = React.useState(false)
   const [internal, setInternal] = React.useState(defaultValue)
   // Typed text, kept after blur only if it is not a date. Null shows the date.
@@ -134,7 +136,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
             disabled={disabled === true}
-            aria-label={locale === "ne" ? "मिति छान्नुहोस्" : "Select date"}
+            aria-label={pickLabel}
             className={cn(
               buttonVariants({ variant: "ghost" }),
               "size-7 rounded-sm p-0 shadow-none has-[>svg]:p-0"
@@ -143,7 +145,8 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
             <DateLeaf date={date} locale={locale} />
           </PopoverTrigger>
           <PopoverContent
-            className="w-auto overflow-hidden p-0"
+            aria-label={pickLabel}
+            className={POPOVER_CLASS}
             align="end"
             alignOffset={-8}
             sideOffset={10}

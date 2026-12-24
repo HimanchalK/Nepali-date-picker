@@ -70,9 +70,12 @@ export function Example({
 }
 
 export function PropsTable({
+  label,
   headings = ["Name", "Type", "Description"],
   rows,
 }: {
+  /** Names the table for screen readers. */
+  label: string
   headings?: string[]
   rows: [string, string, string][]
 }) {
@@ -80,7 +83,7 @@ export function PropsTable({
     <div
       tabIndex={0}
       role="region"
-      aria-label="Scrollable table"
+      aria-label={label}
       className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <table className="w-full text-base">
