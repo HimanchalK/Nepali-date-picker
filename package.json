@@ -7,7 +7,7 @@
   "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HimanchalK/Nepali-date-picker.git"
+    "url": "git+https://github.com/HimanchalK/Nepali-ui.git"
   },
   "homepage": "https://nepali-ui.vercel.app",
   "scripts": {

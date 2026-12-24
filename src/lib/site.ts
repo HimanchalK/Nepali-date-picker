@@ -6,7 +6,7 @@ export const SITE_TITLE = "Nepali date, address, rupee and phone inputs for shad
 export const SITE_DESCRIPTION =
   "Free React form components for Nepal: Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker down to the ward, a rupee input with lakh and crore, and a phone number input."
 
-export const GITHUB_REPO = "HimanchalK/Nepali-date-picker"
+export const GITHUB_REPO = "HimanchalK/Nepali-ui"
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`
 
 export const RUNNERS = {

@@ -11,7 +11,7 @@ Everything is distributed as a shadcn registry, works in English and Nepali, use
 ## Install
 
 ```bash
-npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
+npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 ```
 
 | Item | What you get |
