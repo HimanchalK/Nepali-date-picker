@@ -47,6 +47,7 @@
       "registryDependencies": ["button", "popover"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
@@ -74,6 +75,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-date-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
@@ -90,6 +92,21 @@
           "saturday": "oklch(0.74 0.15 18)"
         }
       }
+    },
+    {
+      "name": "nepali-fiscal-year-picker",
+      "type": "registry:ui",
+      "title": "Nepali Fiscal Year Picker",
+      "description": "Picks a Nepali fiscal year (Shrawan to Asar), or a quarter or month of one.",
+      "dependencies": ["cn", "date-fns", "lucide-react"],
+      "registryDependencies": ["button", "popover"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-fiscal-year-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
     }
   ]
 }

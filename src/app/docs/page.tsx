@@ -75,6 +75,11 @@ export default function GetStartedPage() {
               "ui",
               "Text field for typed dates, and everything above.",
             ],
+            [
+              "nepali-fiscal-year-picker",
+              "ui",
+              "Fiscal years, quarters and months, and functions for them.",
+            ],
             ["nepali-calendar", "ui", "Only the calendar."],
             [
               "nepali-date",

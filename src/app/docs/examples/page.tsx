@@ -5,6 +5,8 @@ import {
   CalendarDemo,
   DateOfBirthDemo,
   DatePickerDemo,
+  FiscalYearDemo,
+  FiscalYearOnlyDemo,
   InputDemo,
   LimitsDemo,
   NepaliDemo,
@@ -31,6 +33,14 @@ const form = `<Controller
     </Field>
   )}
 />`
+
+const plainForm = `<form action="/leave">
+  <NepaliDatePicker name="date" required />
+  <NepaliDateRangePicker name="leave" />
+  <button>Send</button>
+</form>
+
+// date=2024-04-27&leave-from=2024-04-28&leave-to=2024-04-30`
 
 const api = `import { format } from "date-fns"
 
@@ -60,6 +70,31 @@ export default function UsagePage() {
 <NepaliDateRangePicker value={range} onValueChange={setRange} />`}
         >
           <RangeDemo />
+        </Example>
+      </Section>
+
+      <Section title="Fiscal year">
+        <Text>
+          Picks a Nepali fiscal year (Shrawan to Asar), or a quarter or month of
+          one. The value is <code>{"{ from, to }"}</code>, the first and last
+          day, so it also works with the range picker.
+        </Text>
+        <Example
+          code={`import { NepaliFiscalYearPicker } from "@/components/ui/nepali-fiscal-year-picker"
+
+const [period, setPeriod] = React.useState<FiscalPeriod>()
+
+<NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />`}
+        >
+          <FiscalYearDemo />
+        </Example>
+        <Text>
+          For whole years only, set <code>smallest</code>.
+        </Text>
+        <Example
+          code={`<NepaliFiscalYearPicker smallest="year" locale="ne" />`}
+        >
+          <FiscalYearOnlyDemo />
         </Example>
       </Section>
 
@@ -151,6 +186,14 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
         >
           <CalendarDemo />
         </Example>
+      </Section>
+
+      <Section title="Plain form">
+        <Text>
+          Give a picker a <code>name</code> and the form receives the AD date.
+          With <code>required</code>, the browser won&apos;t submit without one.
+        </Text>
+        <CodeBlock code={plainForm} />
       </Section>
 
       <Section title="React Hook Form">

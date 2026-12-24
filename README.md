@@ -16,6 +16,7 @@ npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
 | --- | --- |
 | `nepali-date-picker` | `NepaliDatePicker`, `NepaliDateRangePicker` and the calendar |
 | `nepali-date-input` | `NepaliDateInput`, a text field for typed dates, and everything above |
+| `nepali-fiscal-year-picker` | `NepaliFiscalYearPicker` for a fiscal year, quarter or month, and functions for them |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 
@@ -35,7 +36,18 @@ const [date, setDate] = React.useState<Date>()
 
 These go in a client component (`"use client"`). For limits based on today, pass a function as above: `disabled={{ after: new Date() }}` reads the clock while the page is prerendered, which stops `next build` in projects with `cacheComponents` on, the default for new Next.js apps.
 
+In a form, `name` sends the AD date as `2024-04-27`, and `required` works as on a native input. Range and fiscal year pickers send `name-from` and `name-to`.
+
 Other props are passed to the calendar, which takes the props of [React DayPicker](https://daypicker.dev). Set `showGregorian={false}` to hide the AD dates.
+
+```tsx
+import { NepaliFiscalYearPicker } from "@/components/ui/nepali-fiscal-year-picker"
+
+const [period, setPeriod] = React.useState<FiscalPeriod>() // { from: Date, to: Date }
+
+<NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />
+<NepaliFiscalYearPicker smallest="year" locale="ne" />
+```
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.
 

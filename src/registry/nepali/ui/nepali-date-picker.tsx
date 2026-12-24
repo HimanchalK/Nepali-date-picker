@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { isSameDay } from "date-fns"
 import { ChevronDownIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
@@ -11,14 +12,17 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import {
-  formatBSDate,
-  type NepaliLocale,
-} from "@/registry/nepali/lib/nepali-date"
+import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 import {
   NepaliCalendar,
   type NepaliCalendarProps,
 } from "@/registry/nepali/ui/nepali-calendar"
+import {
+  ClearButton,
+  DateLeaf,
+  FormValue,
+  useValue,
+} from "@/registry/nepali/ui/nepali-picker-parts"
 
 /** Any calendar prop (disabled, captionLayout, startMonth...) can be passed. */
 type PickerProps<T> = Omit<
@@ -27,6 +31,13 @@ type PickerProps<T> = Omit<
 > & {
   /** Id of the trigger button, for a label's `htmlFor`. */
   id?: string
+  /**
+   * Name in a form, which receives the AD date as "2024-04-27". A range sends
+   * two, `name-from` and `name-to`.
+   */
+  name?: string
+  /** Stops a form from submitting without a date, and removes "Clear". */
+  required?: boolean
   /** Controls the picker. Pass undefined for "no date". */
   value?: T
   defaultValue?: T
@@ -42,48 +53,11 @@ type PickerProps<T> = Omit<
 export type NepaliDatePickerProps = PickerProps<Date>
 export type NepaliDateRangePickerProps = PickerProps<DateRange>
 
-/** A leaf of a tear-off calendar showing the chosen day. */
-export function DateLeaf({
-  date,
-  locale = "en",
-}: {
-  date?: Date
-  locale?: NepaliLocale
-}) {
-  return (
-    <span
-      aria-hidden
-      className="flex size-5.5 shrink-0 flex-col overflow-hidden rounded-[3px] border border-current/40 text-[0.6875rem] leading-none font-semibold text-foreground"
-    >
-      <span className="h-1 bg-saturday" />
-      <span className="flex flex-1 items-center justify-center">
-        {formatBSDate(date, "d", locale)}
-      </span>
-    </span>
-  )
-}
-
-/**
- * Controlled when the `value` prop is present at all: with `useState<Date>()`
- * it is undefined until a date is picked, and again after a reset.
- */
-function useValue<T>(
-  isControlled: boolean,
-  value: T | undefined,
-  defaultValue: T | undefined,
-  onValueChange?: (value: T | undefined) => void
-) {
-  const [internal, setInternal] = React.useState(defaultValue)
-  const setValue = (next: T | undefined) => {
-    setInternal(next)
-    onValueChange?.(next)
-  }
-  return [isControlled ? value : internal, setValue] as const
-}
-
 export function NepaliDatePicker(props: NepaliDatePickerProps) {
   const {
     id,
+    name,
+    required,
     value,
     defaultValue,
     onValueChange,
@@ -94,6 +68,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = useValue(
     "value" in props,
@@ -105,6 +80,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
+        ref={triggerRef}
         id={id}
         aria-invalid={ariaInvalid}
         disabled={calendarProps.disabled === true}
@@ -121,18 +97,36 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
+      <FormValue
+        name={name}
+        date={date}
+        required={required}
+        disabled={calendarProps.disabled === true}
+        triggerRef={triggerRef}
+      />
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <NepaliCalendar
           defaultMonth={date}
           {...calendarProps}
           locale={locale}
           mode="single"
+          // Clicking the chosen day again keeps it.
+          required
           selected={date}
           onSelect={(next) => {
-            setDate(next)
+            if (!date || !isSameDay(date, next)) setDate(next)
             setOpen(false)
           }}
         />
+        {date && !required && (
+          <ClearButton
+            locale={locale}
+            onClick={() => {
+              setDate(undefined)
+              setOpen(false)
+            }}
+          />
+        )}
       </PopoverContent>
     </Popover>
   )
@@ -141,6 +135,8 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
 export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
   const {
     id,
+    name,
+    required,
     value,
     defaultValue,
     onValueChange,
@@ -151,6 +147,8 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = React.useState(false)
   const [range, setRange] = useValue(
     "value" in props,
     value,
@@ -159,8 +157,9 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
   )
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
+        ref={triggerRef}
         id={id}
         aria-invalid={ariaInvalid}
         disabled={calendarProps.disabled === true}
@@ -182,6 +181,16 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
+      {(["from", "to"] as const).map((end) => (
+        <FormValue
+          key={end}
+          name={name && `${name}-${end}`}
+          date={range?.[end]}
+          required={required}
+          disabled={calendarProps.disabled === true}
+          triggerRef={triggerRef}
+        />
+      ))}
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <NepaliCalendar
           defaultMonth={range?.from}
@@ -189,9 +198,19 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
           {...calendarProps}
           locale={locale}
           mode="range"
+          required
           selected={range}
           onSelect={setRange}
         />
+        {range?.from && !required && (
+          <ClearButton
+            locale={locale}
+            onClick={() => {
+              setRange(undefined)
+              setOpen(false)
+            }}
+          />
+        )}
       </PopoverContent>
     </Popover>
   )

@@ -1,6 +1,6 @@
 # Revamp Progress
 
-Handoff notes. Last updated: 2026-12-22.
+Handoff notes. Last updated: 2026-12-24.
 
 **Workflow:** work happens on `main`; the revamp branch is merged and deleted. Push only when the owner says so. No AI attribution in commits or PRs.
 
@@ -24,6 +24,11 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - The picker no longer copies shadcn's look (owner's choice, 2026-12-22, replacing the earlier "exactly like shadcn"). It still takes its colours from the user's theme, plus `--saturday`, which the registry adds.
 - Site design: a patro hanging on a mint wall. The owner loves the calendar itself, so leave it alone. Everything around it is a familiar object doing its usual job: taped install slip with a "Copied" stamp, bus ticket, school form, leave letter, shop bill and wedding card with working pickers, code in a ruled school copy, a light switch for dark mode, folder tabs for the docs. Avoid plain web UI. The masthead is a calm hill morning (Machhapuchhre, terraces, a stupa) with "It’s 2083 in Nepal"; the owner found the earlier crimson one too much like Hamro Patro, so keep it soft and let the calendar be the loudest thing. Page headings use `font-title`, not `font-poster`. Kalam is for anything filled in by pen, Anek Devanagari for the rest, Geist Mono for code.
 - Docs are three pages: `/docs`, `/docs/examples`, `/docs/reference`. Old URLs redirect in `next.config.ts`.
+
+- Forms (2026-12-24): `name` submits the AD date (`yyyy-MM-dd`), never BS text. `NepaliDateInput` used to submit its text. Clicking the chosen day again keeps it; clearing is a button.
+- `nepali-picker-parts.tsx` holds what the pickers share, so the fiscal year picker installs without the calendar.
+- A fiscal year is identified by its starting year (2083 is 2083/84). A period is `{ from, to }`, both days included.
+- No width axis on Anek Devanagari: it nearly tripled the font files.
 
 ## Data corrections (2026-12-22)
 
@@ -56,3 +61,5 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 
 - [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and `public/robots.txt`.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
+- [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
+- [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.

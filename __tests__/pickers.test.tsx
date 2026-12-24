@@ -1,11 +1,13 @@
-import { useState } from "react"
+import { cloneElement, useState } from "react"
 import { act, fireEvent, render, screen, within } from "@testing-library/react"
 import type { DateRange } from "react-day-picker"
 
-import { convertBSToAD, formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import { convertBSToAD, formatBSDate, getDaysInBSMonth } from "@/registry/nepali/lib/nepali-date"
+import { getFiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import { NepaliDatePicker, NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
+import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 
 const bs = (year: number, month: number, day: number) => convertBSToAD({ year, month: month - 1, day })!
 const show = (date?: Date) => formatBSDate(date, "yyyy-MM-dd")
@@ -125,6 +127,102 @@ describe("NepaliDatePicker", () => {
   it("disables the trigger", () => {
     render(<NepaliDatePicker disabled />)
     expect(screen.getByRole("button")).toBeDisabled()
+  })
+})
+
+describe("in a form", () => {
+  const sent = (container: HTMLElement) => Object.fromEntries(new FormData(container.querySelector("form")!))
+
+  it("sends AD dates, whatever the locale", () => {
+    const { container } = render(
+      <form>
+        <NepaliDatePicker name="a" locale="ne" defaultValue={bs(2081, 1, 15)} />
+        <NepaliDateInput name="b" locale="ne" defaultValue={bs(2081, 1, 15)} />
+        <NepaliDateRangePicker name="c" defaultValue={{ from: bs(2081, 1, 15), to: bs(2081, 1, 16) }} />
+        <NepaliFiscalYearPicker name="d" defaultValue={getFiscalPeriod("year", 2083)!} />
+        <NepaliDatePicker name="e" disabled defaultValue={bs(2081, 1, 15)} />
+      </form>
+    )
+    expect(sent(container)).toEqual({
+      a: "2024-04-27", b: "2024-04-27",
+      "c-from": "2024-04-27", "c-to": "2024-04-28",
+      "d-from": "2026-07-17", "d-to": "2027-07-16",
+    })
+  })
+
+  it("needs a date when required, and points at the button", () => {
+    const { container } = render(
+      <form><NepaliDatePicker name="date" required defaultMonth={bs(2081, 1, 1)} /></form>
+    )
+    const form = container.querySelector("form")!
+    expect(form.checkValidity()).toBe(false)
+    act(() => container.querySelector("input")!.focus())
+    expect(screen.getByRole("button")).toHaveFocus()
+    fireEvent.click(screen.getByText("Pick a date"))
+    fireEvent.click(day(/Baishakh 15th, 2081/))
+    expect(form.checkValidity()).toBe(true)
+    fireEvent.click(day("Baishakh 15th, 2081"))
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull()
+  })
+
+  it("does not send the previous date when Enter follows invalid text", () => {
+    const { container } = render(<form><NepaliDateInput name="date" defaultValue={bs(2081, 1, 15)} /></form>)
+    const input = screen.getByRole("textbox")
+    fireEvent.change(input, { target: { value: "2081-13" } })
+    fireEvent.keyDown(input, { key: "Enter" })
+    expect(container.querySelector("form")!.checkValidity()).toBe(false)
+    expect(sent(container)).toEqual({ date: "" })
+  })
+})
+
+describe("clearing", () => {
+  it.each([
+    ["picker", <NepaliDatePicker key="p" defaultValue={bs(2081, 1, 15)} />],
+    ["input", <NepaliDateInput key="i" defaultValue={bs(2081, 1, 15)} />],
+  ])("%s keeps a date clicked twice, and has a Clear button", (_, picker) => {
+    const onValueChange = jest.fn()
+    render(cloneElement(picker, { onValueChange }))
+    fireEvent.click(screen.getByRole("button"))
+    fireEvent.click(day(/Baishakh 15th, 2081, selected/))
+    expect(screen.queryByRole("grid")).toBeNull()
+    expect(onValueChange).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole("button"))
+    fireEvent.click(day("Clear"))
+    expect(onValueChange.mock.calls).toEqual([[undefined]])
+    expect(screen.queryByRole("grid")).toBeNull()
+  })
+})
+
+describe("NepaliFiscalYearPicker", () => {
+  beforeEach(() => jest.useFakeTimers({ now: new Date(2026, 11, 24), doNotFake: ["queueMicrotask", "setTimeout"] }))
+  afterEach(() => jest.useRealTimers())
+
+  it("picks a year, quarter or month", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliFiscalYearPicker onValueChange={onValueChange} />)
+    const pick = (from: string, name: string) => {
+      fireEvent.click(day(from))
+      fireEvent.click(day(name))
+      const { from: start, to } = onValueChange.mock.lastCall[0]
+      return [show(start), show(to)]
+    }
+    expect(pick("Pick a fiscal year", "Whole year, FY 2083/84")).toEqual(["2083-04-01", `2084-03-${getDaysInBSMonth(2084, 2)}`])
+    expect(pick("FY 2083/84", "Q4 2083/84")).toEqual(["2084-01-01", `2084-03-${getDaysInBSMonth(2084, 2)}`])
+    expect(pick("Q4 2083/84", "Shrawan 2083")).toEqual(["2083-04-01", "2083-04-31"])
+    fireEvent.click(day("Shrawan 2083"))
+    expect(day("Poush 2083")).toHaveAttribute("aria-current", "date")
+    fireEvent.click(day("Previous"))
+    fireEvent.click(day("Asar 2083"))
+    expect(show(onValueChange.mock.lastCall[0].from)).toBe("2083-03-01")
+  })
+
+  it("offers only years, and disables periods", () => {
+    render(<NepaliFiscalYearPicker smallest="year" locale="ne" disabled={({ from }) => from > new Date()} />)
+    fireEvent.click(day("आर्थिक वर्ष छान्नुहोस्"))
+    expect(screen.queryByRole("button", { name: /त्रैमास/ })).toBeNull()
+    expect(day("आ.व. २०८४/८५")).toBeDisabled()
+    fireEvent.click(day("आ.व. २०८३/८४"))
+    expect(day("आ.व. २०८३/८४")).toBeInTheDocument()
   })
 })
 

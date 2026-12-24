@@ -8,11 +8,13 @@ import type { DateRange } from "react-day-picker"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
+import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import {
   NepaliDatePicker,
   NepaliDateRangePicker,
 } from "@/registry/nepali/ui/nepali-date-picker"
+import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -54,6 +56,24 @@ export function DatePickerDemo() {
 export function RangeDemo() {
   const [range, setRange] = React.useState<DateRange>()
   return <NepaliDateRangePicker value={range} onValueChange={setRange} />
+}
+
+export function FiscalYearDemo() {
+  const [period, setPeriod] = React.useState<FiscalPeriod>()
+  return (
+    <div className="flex flex-col gap-2">
+      <NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {period
+          ? `Your code gets ${format(period.from, "d MMMM yyyy")} to ${format(period.to, "d MMMM yyyy")}.`
+          : "No period picked yet."}
+      </p>
+    </div>
+  )
+}
+
+export function FiscalYearOnlyDemo() {
+  return <NepaliFiscalYearPicker smallest="year" locale="ne" />
 }
 
 export function DateOfBirthDemo() {

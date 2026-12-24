@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { isSameDay } from "date-fns"
 import { dateMatchModifiers } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -17,24 +18,26 @@ import {
 } from "@/components/ui/popover"
 import { formatBSDate, parseBSDate } from "@/registry/nepali/lib/nepali-date"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
+import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
 import {
+  ClearButton,
   DateLeaf,
-  type NepaliDatePickerProps,
-} from "@/registry/nepali/ui/nepali-date-picker"
+  toFormValue,
+} from "@/registry/nepali/ui/nepali-picker-parts"
 
-export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat"> & {
-  name?: string
-}
+export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat">
 
 /**
  * Date picker with a text field that accepts typed BS dates ("2081-01-15",
  * ASCII or Devanagari digits). Text that is not a valid, enabled date clears the
- * value and marks the field invalid when it loses focus.
+ * value and marks the field invalid when it loses focus. A form receives the AD
+ * date, not the text.
  */
 export function NepaliDateInput(props: NepaliDateInputProps) {
   const {
     id,
     name,
+    required,
     value,
     defaultValue,
     onValueChange,
@@ -85,7 +88,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     if (typed || !text.trim()) setDate(typed)
   }
 
-  function handleBlur() {
+  function finishTyping() {
     if (!typing || draft === null) return
     setTyping(false)
     if (!draft.trim() || read(draft)) return setDraft(null)
@@ -97,7 +100,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
       <InputGroupInput
         ref={inputRef}
         id={id}
-        name={name}
+        required={required}
         autoComplete="off"
         placeholder={placeholder}
         aria-invalid={invalid || ariaInvalid}
@@ -108,14 +111,25 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
             : formatBSDate(date, "yyyy-MM-dd", locale)
         }
         onChange={(e) => handleType(e.target.value)}
-        onBlur={handleBlur}
+        onBlur={finishTyping}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault()
             setOpen(true)
           }
+          // Enter submits a form without a blur. Check the text first, or the
+          // form would send the previous date.
+          if (e.key === "Enter") finishTyping()
         }}
       />
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={toFormValue(date)}
+          disabled={disabled === true}
+        />
+      )}
       <InputGroupAddon align="inline-end">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
@@ -139,13 +153,24 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
               {...calendarProps}
               locale={locale}
               mode="single"
+              required
               selected={date}
               onSelect={(next) => {
                 setDraft(null)
-                setDate(next)
+                if (!date || !isSameDay(date, next)) setDate(next)
                 setOpen(false)
               }}
             />
+            {date && !required && (
+              <ClearButton
+                locale={locale}
+                onClick={() => {
+                  setDraft(null)
+                  setDate(undefined)
+                  setOpen(false)
+                }}
+              />
+            )}
           </PopoverContent>
         </Popover>
       </InputGroupAddon>
