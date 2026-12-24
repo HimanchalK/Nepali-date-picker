@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/HimanchalK/Nepali-date-picker.git"
   },
-  "homepage": "https://hk-nepali-date-picker.vercel.app",
+  "homepage": "https://nepali-ui.vercel.app",
   "scripts": {
     "dev": "next dev",
     "build": "shadcn build && next build",

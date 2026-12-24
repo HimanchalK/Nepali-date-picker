@@ -1,5 +1,5 @@
 /** Production address. Also in package.json and public/robots.txt. */
-export const SITE_URL = "https://hk-nepali-date-picker.vercel.app"
+export const SITE_URL = "https://nepali-ui.vercel.app"
 
 export const SITE_NAME = "Nepali Date Picker"
 export const SITE_TITLE = "Nepali date, address, rupee and phone inputs for shadcn/ui"

@@ -79,8 +79,8 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 ```json
 {
   "name": "@nepali",
-  "homepage": "https://hk-nepali-date-picker.vercel.app",
-  "url": "https://hk-nepali-date-picker.vercel.app/r/{name}.json",
+  "homepage": "https://nepali-ui.vercel.app",
+  "url": "https://nepali-ui.vercel.app/r/{name}.json",
   "description": "Form fields for Nepal: Bikram Sambat date pickers, a fiscal year picker, an address picker down to the ward, and rupee and phone inputs.",
   "author": "Himanchal Khatiwada",
   "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='var(--foreground)' stroke-width='2.4' stroke-linecap='round'><rect x='3' y='3' width='26' height='26' rx='3'/><path d='M4 8h24' stroke-width='5' stroke-linecap='butt'/><path d='M19 14c-5-2-9 0-9 5s4 7 8 6 5-5 4-7-4-4-8-3'/></svg>"
@@ -91,9 +91,9 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 
 ## Left to do
 
-- [ ] Submit the directory entry above.
+- [ ] Directory entry submitted 2026-12-24: https://github.com/shadcn-ui/ui/pull/13359. Once merged, make `@nepali/...` the main install command.
 
-- [x] Domain for now: `hk-nepali-date-picker.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json `homepage` in registry.json, the README, `public/robots.txt` and the shadcn directory entry.
+- [x] Domain for now: `nepali-ui.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and registry.json, the README, `public/robots.txt` and the shadcn directory entry.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
 - [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.

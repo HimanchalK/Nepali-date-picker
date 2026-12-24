@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hk-nepali-date-picker.vercel.app/sitemap.xml
+Sitemap: https://nepali-ui.vercel.app/sitemap.xml

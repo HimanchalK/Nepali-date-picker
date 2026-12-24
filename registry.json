@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nepali",
-  "homepage": "https://hk-nepali-date-picker.vercel.app",
+  "homepage": "https://nepali-ui.vercel.app",
   "items": [
     {
       "name": "nepali-date",

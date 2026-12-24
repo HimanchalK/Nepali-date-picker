@@ -28,7 +28,7 @@ npx shadcn@latest add HimanchalK/Nepali-date-picker/nepali-date-picker
 Adding several? Set up the short name `@nepali` once:
 
 ```bash
-npx shadcn@latest registry add "@nepali=https://hk-nepali-date-picker.vercel.app/r/{name}.json"
+npx shadcn@latest registry add "@nepali=https://nepali-ui.vercel.app/r/{name}.json"
 npx shadcn@latest add @nepali/nepali-date-picker
 ```
 
