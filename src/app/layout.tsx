@@ -4,11 +4,10 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// One family for Latin and Devanagari; the width axis gives the poster numerals.
+// One family for Latin and Devanagari. Adding the width axis nearly triples it.
 const anek = Anek_Devanagari({
   variable: "--font-anek",
   subsets: ["latin", "devanagari"],
-  axes: ["wdth"],
 });
 
 // Handwriting in both scripts, for anything a person would fill in by pen.

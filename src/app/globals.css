@@ -146,9 +146,8 @@
   letter-spacing: -0.025em;
 }
 
-/* Heavy, wide poster lettering. */
+/* Heavy poster lettering. */
 @utility font-poster {
-  font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
