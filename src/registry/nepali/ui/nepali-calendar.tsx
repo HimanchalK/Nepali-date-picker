@@ -68,7 +68,7 @@ const CLASS_NAMES = {
     "flex items-center gap-1 text-lg leading-tight font-semibold [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
   dropdowns: "flex items-center gap-3",
   dropdown_root:
-    "relative rounded-sm hover:text-saturday has-focus-visible:ring-2 has-focus-visible:ring-ring",
+    "relative flex min-h-6 items-center rounded-sm hover:text-saturday has-focus-visible:ring-2 has-focus-visible:ring-ring",
   dropdown:
     "absolute inset-0 cursor-pointer bg-popover text-popover-foreground opacity-0",
   nav: "absolute top-0 right-0 z-10 flex gap-1",

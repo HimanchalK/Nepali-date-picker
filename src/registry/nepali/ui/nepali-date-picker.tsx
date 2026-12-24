@@ -207,6 +207,11 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
           defaultMonth={range?.from}
           numberOfMonths={2}
           {...calendarProps}
+          classNames={{
+            // Phones have room for one month; the arrows still reach the rest.
+            month: "flex flex-col gap-3 max-md:not-first-of-type:hidden",
+            ...calendarProps.classNames,
+          }}
           locale={locale}
           mode="range"
           required

@@ -16,7 +16,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { formatBSDate, parseBSDate } from "@/registry/nepali/lib/nepali-date"
+import {
+  formatBSDate,
+  fromDevanagariDigits,
+  parseBSDate,
+  toDevanagariDigits,
+} from "@/registry/nepali/lib/nepali-date"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
 import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
 import {
@@ -29,8 +34,28 @@ import {
 export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat">
 
 /**
+ * Puts typed digits in the form 2081-01-15: "2081" becomes "2081-", and a month
+ * or day that can only have one digit gets its zero. Text it can't follow, such
+ * as "15-01-2081", is returned as it is.
+ */
+function addDashes(text: string): string {
+  const match = /^(\d{4})(.*)$/.exec(text.trim())
+  if (!match) return text
+  const [, year, rest] = match
+
+  // A separator ends a month of one digit. Others are already there.
+  const [, month, ended, day] = /^\D*(\d{0,2})(\D*)(\d{0,2})/.exec(rest)!
+  if (!month) return `${year}-`
+  if (month.length === 1 && month < "2" && !(ended && month === "1")) {
+    return `${year}-${month}`
+  }
+  const lastDay = day.length === 1 && day > "3" ? `0${day}` : day
+  return `${year}-${month.padStart(2, "0")}-${lastDay}`
+}
+
+/**
  * Date picker with a text field that accepts typed BS dates ("2081-01-15",
- * ASCII or Devanagari digits). Text that is not a valid, enabled date clears the
+ * ASCII or Devanagari digits) and adds the dashes. Text that is not a valid, enabled date clears the
  * value and marks the field invalid when it loses focus. A form receives the AD
  * date, not the text.
  */
@@ -43,7 +68,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     defaultValue,
     onValueChange,
     locale = "en",
-    placeholder = locale === "ne" ? "२०८१-०१-१५" : "2081-01-15",
+    placeholder = locale === "ne" ? "साल-महिना-गते" : "YYYY-MM-DD",
     className,
     "aria-invalid": ariaInvalid,
     ...calendarProps
@@ -83,7 +108,35 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     }
   }
 
-  function handleType(text: string) {
+  const shown =
+    draft !== null && (typing || !date)
+      ? draft
+      : formatBSDate(date, "yyyy-MM-dd", locale)
+
+  function handleType(input: HTMLInputElement, inputType = "") {
+    const caret = input.selectionStart ?? input.value.length
+    const atEnd = caret === input.value.length
+    let text = fromDevanagariDigits(input.value)
+
+    // Refuse a typed letter. Pasted text stays, so that it can be corrected.
+    if (inputType === "insertText" && /[^\d\s./-]/.test(text)) {
+      input.value = shown
+      const at = Math.max(0, shown.length - (text.length - caret))
+      input.setSelectionRange(at, at)
+      return
+    }
+
+    // Only at the end, and not while deleting, or a dash could not be removed.
+    if (atEnd && !/^(delete|history)/.test(inputType) && /^[\d\s./-]*$/.test(text)) {
+      text = addDashes(text)
+    }
+    if (locale === "ne") text = toDevanagariDigits(text)
+    if (text !== input.value) {
+      input.value = text
+      const at = atEnd ? text.length : caret
+      input.setSelectionRange(at, at)
+    }
+
     setDraft(text)
     setTyping(true)
     const typed = read(text)
@@ -107,12 +160,12 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         placeholder={placeholder}
         aria-invalid={invalid || ariaInvalid}
         disabled={disabled === true}
-        value={
-          draft !== null && (typing || !date)
-            ? draft
-            : formatBSDate(date, "yyyy-MM-dd", locale)
+        // The dashes are added, so a phone's number pad is enough.
+        inputMode="numeric"
+        value={shown}
+        onChange={(e) =>
+          handleType(e.currentTarget, (e.nativeEvent as InputEvent).inputType)
         }
-        onChange={(e) => handleType(e.target.value)}
         onBlur={finishTyping}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {

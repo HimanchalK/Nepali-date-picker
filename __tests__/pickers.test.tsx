@@ -242,15 +242,44 @@ describe("NepaliDateRangePicker", () => {
 })
 
 describe("NepaliDateInput", () => {
+  it.each([
+    ["2082", "2082-"],
+    ["20820", "2082-0"],
+    ["2082-1", "2082-1"],
+    ["2082-1-", "2082-01-"],
+    ["2082-5", "2082-05-"],
+    ["2082--", "2082-"],
+    ["20820115", "2082-01-15"],
+    ["2082/1/5", "2082-01-05"],
+    ["2082-01-3", "2082-01-3"],
+    ["2082-01-159", "2082-01-15"],
+    ["२०८२", "2082-"],
+    ["15-01-2082", "15-01-2082"],
+  ])("turns %s into %s", (typed, shown) => {
+    render(<NepaliDateInput />)
+    const input = screen.getByRole<HTMLInputElement>("textbox")
+    fireEvent.change(input, { target: { value: typed } })
+    expect(input.value).toBe(shown)
+  })
+
+  it("lets a dash be deleted, and refuses letters", () => {
+    render(<NepaliDateInput locale="ne" />)
+    const input = screen.getByRole<HTMLInputElement>("textbox")
+    fireEvent.input(input, { target: { value: "2082" }, inputType: "insertText" })
+    expect(input.value).toBe("२०८२-")
+    fireEvent.input(input, { target: { value: "२०८२-a" }, inputType: "insertText" })
+    expect(input.value).toBe("२०८२-")
+    fireEvent.input(input, { target: { value: "२०८२" }, inputType: "deleteContentBackward" })
+    expect(input.value).toBe("२०८२")
+  })
+
   const type = (text: string) => fireEvent.change(screen.getByRole("textbox"), { target: { value: text } })
 
-  it("accepts typed dates in either script and tidies up on blur", () => {
+  it("accepts typed dates in either script and tidies them up", () => {
     const onValueChange = jest.fn()
     render(<NepaliDateInput onValueChange={onValueChange} />)
     type("2081/1/5")
     expect(show(onValueChange.mock.lastCall[0])).toBe("2081-01-05")
-    expect(screen.getByRole("textbox")).toHaveValue("2081/1/5")
-    fireEvent.blur(screen.getByRole("textbox"))
     expect(screen.getByRole("textbox")).toHaveValue("2081-01-05")
     type("२०८१-०१-०६")
     expect(show(onValueChange.mock.lastCall[0])).toBe("2081-01-06")
