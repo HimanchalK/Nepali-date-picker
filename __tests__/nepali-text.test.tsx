@@ -29,6 +29,9 @@ describe("suggestWords", () => {
     ["tapai", "तपाईं"], ["tapain", "तपाईं"], ["chhaina", "छैन"], ["hoina", "होइन"], ["uslai", "उसलाई"],
     ["mobile", "मोबाइल"], ["email", "इमेल"], ["bata", "बाट"], ["NEPAL", "NEPAL"],
     ["aayush", "आयुष"], ["kaamal", "कामल"], ["kamal", "कमल"], ["bikash", "विकास"],
+    ["vidyalaya", "विद्यालय"], ["vidyalay", "विद्यालय"], ["rastriya", "राष्ट्रिय"], ["hridaya", "हृदय"],
+    ["samaya", "समय"], ["maya", "माया"], ["abhinaya", "अभिनय"], ["malai", "मलाई"], ["kharab", "खराब"],
+    ["shahi", "शाही"], ["milan", "मिलन"], // names, before सही and मिलान
   ])("puts the usual spelling of %s first", (roman, nepali) => expect(suggestWords(roman)[0]).toBe(nepali))
 
   it("follows the rules for words it doesn't know", () => {

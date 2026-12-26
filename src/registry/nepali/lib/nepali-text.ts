@@ -140,7 +140,8 @@ function spellings(word: string): string[] {
     .replace(/्/g, "")
     .replace(/[^*ँं]/g, (char) => ROMAN[char] ?? "")
   const isShort = !/[aeiou*].*[aeiou*]/.test(roman)
-  const endsInCluster = /्[क-ह]$/.test(word)
+  // A last य is heard or not: विद्यालय is "vidyalaya" or "vidyalay".
+  const endsInCluster = /(्[क-ह]|य)$/.test(word)
 
   let forms = [""]
   for (let i = 0; i < roman.length; i++) {
@@ -194,7 +195,7 @@ export function romanSpellings(word: string): string[] {
   return [...new Set([...known, ...spellings(word)])]
 }
 
-/** Built on first use, in a few milliseconds. */
+/** Built on first use, in about 20 milliseconds. */
 function lookUp(word: string, extra?: Map<string, string[]>) {
   if (!dictionary) {
     dictionary = new Map()
@@ -254,7 +255,7 @@ export function suggestWords(
     .replace(
       /[क-ह]$/,
       /[aeiou].*[^aeiou]a$/i.test(word) &&
-        !/([dgkpt]r|chh|shw|shn|[jnt]y)a$/.test(word)
+        !/([dgkpt]r|chh|shw|shn|[jnt]y|[aeiou].*ay)a$/.test(word)
         ? "$&ा"
         : "$&"
     )
