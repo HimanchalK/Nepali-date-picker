@@ -1,8 +1,10 @@
 # Nepali UI
 
-Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts, and functions such as Preeti to Unicode.
+Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts and tax invoices, and functions such as Preeti to Unicode.
 
-Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app).
+Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
+
+> **More components are on the way.** There are 28 items today, and the library is still growing. See [What comes next](#what-comes-next).
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
@@ -174,6 +176,14 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 - `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.
 - On a prerendered page without `cacheComponents`, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`. With `cacheComponents`, it appears once the page has loaded.
 
+## What comes next
+
+More components will be added. Finance tools for Nepal are planned next.
+
+Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again.
+
+Missing something, or found a mistake? [Open an issue](https://github.com/HimanchalK/Nepali-ui/issues).
+
 ## Develop
 
 The registry source is in `src/registry/nepali`, listed in `registry.json`. The rest of `src` is the documentation site.
@@ -193,7 +203,9 @@ pnpm exec shadcn build -o /tmp/r
 npx shadcn@latest add /tmp/r/nepali-date-picker.json
 ```
 
-## License
+## Sources and license
+
+What the dates, tax rules and other facts are based on is listed at [nepali-ui.vercel.app/docs/sources](https://nepali-ui.vercel.app/docs/sources).
 
 The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections. The map comes from [nepal-geojson](https://github.com/Acesmndr/nepal-geojson) (MIT, Aashish Manandhar), simplified. The Preeti keys were checked against [preeti2unicode](https://www.npmjs.com/package/preeti2unicode) and [nepali-keyboard-layouts](https://www.npmjs.com/package/nepali-keyboard-layouts) (both MIT).
 
