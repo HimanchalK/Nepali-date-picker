@@ -132,6 +132,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Receipt",
         "A paper bill with a BS date, lakh commas, VAT and the amount in words. It can print itself."
       ),
+      component(
+        "event-calendar",
+        "Event calendar",
+        "A month in BS with your own events and holidays on it, and a list of them below."
+      ),
+      component(
+        "timeline",
+        "Timeline",
+        "What happened when, in BS: the steps of an application, or a history by month or year."
+      ),
       // more
     ],
   },

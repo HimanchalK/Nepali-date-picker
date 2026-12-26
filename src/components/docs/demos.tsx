@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import dynamic from "next/dynamic"
-import { format } from "date-fns"
+import { addDays, format } from "date-fns"
 import type { DateRange } from "react-day-picker"
 
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -48,6 +48,15 @@ import {
 import { cn } from "@/lib/utils"
 import { useOpened } from "@/components/docs/use-opened"
 import { NepaliReceipt } from "@/registry/nepali/ui/nepali-receipt"
+import {
+  AwardIcon,
+  GraduationCapIcon,
+  UserPlusIcon,
+} from "lucide-react"
+import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
+import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
+import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
+import { NepaliTimeline } from "@/registry/nepali/ui/nepali-timeline"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -507,5 +516,59 @@ export function ReceiptDemo() {
         note="धन्यवाद, फेरि भेटौंला।"
       />
     </div>
+  )
+}
+
+/** The month of the page's visitor, with events on fixed days of it. */
+function useSampleEvents() {
+  const opened = useOpened()
+  return React.useMemo(() => {
+    const month = nepaliDateLib.startOfMonth!(new Date(opened ?? 0))
+    const on = (day: number) => addDays(month, day - 1)
+    const events: NepaliEvent[] = [
+      { id: 1, title: "त्रैमासिक परीक्षा", from: on(5), to: on(11), description: "कक्षा ६ देखि १०" },
+      { id: 2, title: "विद्यालय बिदा", from: on(15), holiday: true },
+      { id: 3, title: "अभिभावक भेला", from: new Date(on(18).setHours(11)), color: "oklch(0.6 0.13 165)" },
+      { id: 4, title: "शैक्षिक भ्रमण", from: on(19), to: on(20), description: "लुम्बिनी", color: "oklch(0.6 0.13 165)" },
+      { id: 5, title: "शुल्क बुझाउने म्याद", from: on(8), color: "oklch(0.6 0.2 320)" },
+      { id: 6, title: "पुस्तकालय सप्ताह", from: on(20), to: on(26), color: "oklch(0.7 0.15 75)" },
+    ]
+    return { month, events: opened ? events : [] }
+  }, [opened])
+}
+
+export function EventCalendarDemo() {
+  const { events } = useSampleEvents()
+  return <NepaliEventCalendar events={events} locale="ne" />
+}
+
+export function TimelineDemo() {
+  return (
+    <NepaliTimeline
+      locale="ne"
+      showGregorian
+      className="max-w-sm"
+      items={[
+        { id: 1, title: "निवेदन दर्ता", date: "2026-12-02", description: "दर्ता नं. २३४" },
+        { id: 2, title: "कागजात जाँच", date: "2026-12-14" },
+        { id: 3, title: "अन्तर्वार्ता", date: "2026-12-24", status: "current", description: "जिल्ला प्रशासन कार्यालय, भक्तपुर" },
+        { id: 4, title: "स्वीकृति", status: "upcoming" },
+      ]}
+    />
+  )
+}
+
+export function TimelineGroupDemo() {
+  return (
+    <NepaliTimeline
+      groupBy="year"
+      dateFormat="MMMM d"
+      className="max-w-sm"
+      items={[
+        { id: 1, title: "Joined as a trainee", date: "2024-05-02", icon: <UserPlusIcon /> },
+        { id: 2, title: "Finished the training", date: "2024-08-20", icon: <GraduationCapIcon /> },
+        { id: 3, title: "Promoted to officer", date: "2025-07-17", icon: <AwardIcon /> },
+      ]}
+    />
   )
 }

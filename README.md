@@ -33,6 +33,8 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-receipt` | `NepaliReceipt`, a paper bill with a BS date, VAT and the amount in words |
+| `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
+| `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |

@@ -679,6 +679,93 @@ function ReceiptScene({ step }: SceneProps) {
   )
 }
 
+/** Row, column, length and name. */
+const PLANS = [
+  [0, 2, 3, "परीक्षा"],
+  [1, 0, 2, "भेला"],
+  [1, 4, 2, "भ्रमण"],
+  [2, 1, 5, "पुस्तकालय सप्ताह"],
+  [3, 3, 1, "बिदा"],
+] as const
+
+function EventsScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "relative w-[18em] px-[0.7em] pt-[0.7em] pb-[0.7em]")}>
+        <div className="relative grid grid-cols-7 border-t border-l">
+          {Array.from({ length: 28 }, (_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "flex h-[2.15em] border-r border-b items-start pt-[0.24em] pl-[0.3em] leading-none",
+                (i % 7 === 6 || (i === 24 && step > 4)) && "text-saturday"
+              )}
+            >
+              <span className="text-[0.72em]">{toDevanagariDigits(i + 1)}</span>
+            </span>
+          ))}
+          {PLANS.map(([row, column, length, name], i) => (
+            <span
+              key={name}
+              style={{
+                top: `${row * 2.15 + 1.06}em`,
+                left: `${(column / 7) * 100}%`,
+                width: `${(length / 7) * 100}%`,
+              }}
+              className="absolute px-[0.12em]"
+            >
+              <span
+                className={cn(
+                  "block h-[0.96em] origin-left overflow-hidden rounded-[0.2em] text-stage-ink transition-transform duration-500 ease-out motion-reduce:transition-none",
+                  name === "बिदा" ? "bg-saturday text-card" : "bg-stage",
+                  i >= step && "scale-x-0"
+                )}
+              >
+                <span className="block pl-[0.35em] text-[0.68em] leading-[1.5]">{name}</span>
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
+const PROGRESS = ["दर्ता", "जाँच", "अन्तर्वार्ता", "स्वीकृति"]
+
+function TimelineScene({ step }: SceneProps) {
+  const at = Math.min(step, PROGRESS.length)
+  return (
+    <Hang>
+      <div lang="ne" className="relative h-full pt-[0.1em]">
+        <div className="absolute top-0 left-[0.48em] h-[9.1em] w-[0.24em] bg-current/25" />
+        <div
+          style={{ height: `${Math.max(0, at * 2.35 - 0.6)}em` }}
+          className="absolute top-0 left-[0.48em] w-[0.24em] bg-current transition-[height] duration-700 ease-out motion-reduce:transition-none"
+        />
+        {PROGRESS.map((name, i) => (
+          <p key={name} className="relative flex h-[2.35em] items-end gap-[0.9em]">
+            <span
+              className={cn(
+                "size-[1.2em] shrink-0 rounded-full border-[0.22em] border-current transition-colors delay-300 duration-300 motion-reduce:transition-none",
+                i < at ? "bg-card" : "bg-stage"
+              )}
+            />
+            <span
+              className={cn(
+                "text-[1.35em] leading-[0.95] font-semibold transition-opacity delay-300 duration-300 motion-reduce:transition-none",
+                i >= at && "opacity-50"
+              )}
+            >
+              {name}
+            </span>
+          </p>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -773,6 +860,8 @@ export const SCENES = {
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),
   receipt: scene(ReceiptScene, 7, 420),
+  "event-calendar": scene(EventsScene, 7, 550),
+  timeline: scene(TimelineScene, 6, 800),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

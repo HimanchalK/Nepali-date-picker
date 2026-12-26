@@ -9,6 +9,7 @@ import {
   readDate,
   type DateValue,
 } from "@/registry/nepali/lib/nepali-relative-time"
+import { useNow } from "@/registry/nepali/lib/use-now"
 
 export interface NepaliRelativeTimeProps
   extends Omit<React.ComponentProps<"time">, "dateTime" | "children"> {
@@ -26,26 +27,6 @@ export interface NepaliRelativeTimeProps
   fallback?: React.ReactNode
 }
 
-// One clock for the whole page, however many of these are on it.
-const listeners = new Set<() => void>()
-let timer: ReturnType<typeof setInterval> | undefined
-let now = 0
-
-function subscribe(listener: () => void) {
-  if (listeners.size === 0) {
-    now = Date.now()
-    timer = setInterval(() => {
-      now = Date.now()
-      listeners.forEach((listener) => listener())
-    }, 30_000)
-  }
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-    if (listeners.size === 0) clearInterval(timer)
-  }
-}
-
 /**
  * "3 days ago" or "३ दिन अघि", kept up to date. A server doesn't know when its
  * page will be read, so it writes the BS date, which the browser replaces.
@@ -59,11 +40,7 @@ export function NepaliRelativeTime({
   className,
   ...props
 }: NepaliRelativeTimeProps) {
-  const present = React.useSyncExternalStore(
-    subscribe,
-    () => (now ||= Date.now()),
-    () => null
-  )
+  const now = useNow()
   const date = readDate(value, timeZone)
   if (!date) return <>{fallback}</>
   const inFull = formatBSDate(date.local, "PPP", locale)
@@ -77,9 +54,9 @@ export function NepaliRelativeTime({
       className={cn("tabular-nums", className)}
       {...props}
     >
-      {present === null
+      {now === null
         ? inFull
-        : formatRelativeTime(value, { now: present, locale, smallest, timeZone })}
+        : formatRelativeTime(value, { now, locale, smallest, timeZone })}
     </time>
   )
 }

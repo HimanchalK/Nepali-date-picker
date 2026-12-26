@@ -207,21 +207,6 @@
       ]
     },
     {
-      "name": "nepali-display",
-      "type": "registry:ui",
-      "title": "Nepali Display",
-      "description": "Shows BS dates, relative times and rupee amounts with lakh and crore, in English or Nepali.",
-      "dependencies": ["cn", "date-fns"],
-      "files": [
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
-      ]
-    },
-    {
       "name": "nepali-avatar",
       "type": "registry:ui",
       "title": "Nepali Avatar",
@@ -245,27 +230,6 @@
         { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-map-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
-      ]
-    },
-    {
-      "name": "nepali-data-table",
-      "type": "registry:ui",
-      "title": "Nepali Data Table",
-      "description": "Table that sorts Nepali names in alphabetical order, finds them typed in either script, and shows BS dates and lakh and crore.",
-      "dependencies": ["cn", "date-fns", "lucide-react"],
-      "registryDependencies": ["button", "input-group"],
-      "files": [
-        { "path": "src/registry/nepali/ui/nepali-data-table.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-sort.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" }
       ]
     },
     {
@@ -296,6 +260,86 @@
         { "path": "src/registry/nepali/lib/nepali-receipt.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "nepali-event-calendar",
+      "type": "registry:ui",
+      "title": "Nepali Event Calendar",
+      "description": "A Bikram Sambat month with your own events and holidays on it, and a list of them below.",
+      "dependencies": ["cn", "date-fns", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-event-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-events.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
+      "name": "nepali-timeline",
+      "type": "registry:ui",
+      "title": "Nepali Timeline",
+      "description": "The steps of an application or a history, with Bikram Sambat dates.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-timeline.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-display",
+      "type": "registry:ui",
+      "title": "Nepali Display",
+      "description": "Shows BS dates, relative times and rupee amounts with lakh and crore, in English or Nepali.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-data-table",
+      "type": "registry:ui",
+      "title": "Nepali Data Table",
+      "description": "Table that sorts Nepali names in alphabetical order, finds them typed in either script, and shows BS dates and lakh and crore.",
+      "dependencies": ["cn", "date-fns", "lucide-react"],
+      "registryDependencies": ["button", "input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-data-table.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-sort.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
       ]
     },
     {
