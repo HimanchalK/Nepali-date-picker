@@ -97,11 +97,22 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Search",
         "A dropdown that finds श्रेष्ठ when you type “shrestha”, in any list you give it."
       ),
+    ],
+  },
+  {
+    title: "Display",
+    pages: [
       component(
         "display",
         "Display",
         "Show BS dates, “३ दिन अघि” and lakh and crore amounts in tables, cards and text."
       ),
+      component(
+        "avatar",
+        "Avatar",
+        "A photo or initials that respect Nepali letters: श्रेष्ठ becomes श्रे, not श."
+      ),
+      // more
     ],
   },
   {

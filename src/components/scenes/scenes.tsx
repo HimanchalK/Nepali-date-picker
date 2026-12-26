@@ -25,6 +25,8 @@ import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
 import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
+import { getInitials } from "@/registry/nepali/lib/nepali-initials"
+import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
 
 /*
  * Short films of the fields, drawn with the functions of the library itself.
@@ -500,6 +502,32 @@ function DisplayScene({ step }: SceneProps) {
   )
 }
 
+const FACES = ["श्रेष्ठ", "क्षेत्री", "ज्ञवाली", "त्रिपाठी"]
+
+function AvatarScene({ step }: SceneProps) {
+  const name = FACES[Math.min(Math.floor(step / 2), FACES.length - 1)]
+  // First what most code shows, and then the whole syllable.
+  const isWhole = step % 2 === 1 || step >= FACES.length * 2
+  return (
+    <Hang>
+      <div className={cn(PAPER, "flex w-[17em] items-center gap-[1.1em] px-[1.2em] pt-[1.2em] pb-[1em]")}>
+        <NepaliAvatar name={name} className="size-[5.2em]" key={name} />
+        <div lang="ne">
+          <p className="text-[1.9em] leading-tight font-bold">{name}</p>
+          <p className="mt-[0.1em] text-[1.1em] text-muted-foreground">
+            <span className={cn("transition-opacity duration-300", isWhole && "line-through opacity-50")}>
+              {name[0]}
+            </span>
+            <span className={cn("ml-[0.6em] font-semibold text-foreground transition-opacity duration-300", !isWhole && "opacity-0")}>
+              {getInitials(name)}
+            </span>
+          </p>
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -589,6 +617,7 @@ export const SCENES = {
   "name-input": scene(NameScene, FULL_NAME.length + 1, 200),
   search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
   display: scene(DisplayScene, SHOWN.length + 1, 600),
+  avatar: scene(AvatarScene, FACES.length * 2, 800),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

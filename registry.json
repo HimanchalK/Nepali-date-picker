@@ -222,6 +222,17 @@
       ]
     },
     {
+      "name": "nepali-avatar",
+      "type": "registry:ui",
+      "title": "Nepali Avatar",
+      "description": "Photo or initials of a person. Nepali initials are whole syllables: श्रे, not श.",
+      "dependencies": ["cn"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-avatar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-initials.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",
