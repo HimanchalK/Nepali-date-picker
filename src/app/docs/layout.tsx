@@ -16,7 +16,7 @@ export default function DocsLayout({
     <SidebarProvider className="flex-col">
       <Header
         start={<SidebarTrigger className="-ml-2 size-11" />}
-        className="sticky top-0 z-20 border-b bg-background px-4 sm:px-6"
+        className="px-4 sm:px-6"
       />
       <div className="flex flex-1">
         <DocsSidebar />

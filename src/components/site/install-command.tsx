@@ -25,7 +25,7 @@ export function InstallCommand({ item }: { item: string }) {
             type="button"
             aria-pressed={manager === name}
             onClick={() => setManager(name)}
-            className="-mb-px h-10 cursor-pointer border-b-2 border-transparent px-2.5 font-mono text-[0.8125rem] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:border-foreground aria-pressed:text-foreground"
+            className="-mb-px h-10 cursor-pointer border-b-2 border-transparent px-2.5 font-mono text-[0.8125rem] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:border-brand aria-pressed:text-foreground"
           >
             {name}
           </button>

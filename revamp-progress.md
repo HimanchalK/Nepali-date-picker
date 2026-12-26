@@ -53,6 +53,14 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - No holiday list: the official one covers a single year, leaves some dates open and is added to during the year.
 - Another project, `sandeshthapa07/nepali-ui-kit` (`@nepali-ui/*` on npm, since 2026-11-30), has the same name and similar fields.
 
+## Site design (2026-12-26, branch `site-motion`)
+
+- Everything moves the way Devanagari is written: things hang from the headline bar. No video files and no motion library. `src/components/scenes/scenes.tsx` draws each film from a step number with the library's own functions, in em tied to the width of the stage.
+- The film on the home page plays by itself and has a pause button. Cards play under the pointer or focus. A docs page plays its scene once. With reduced motion they all show the last frame.
+- Themes are in `lib/themes.ts` and again in `globals.css`. Each is a pair: `--primary` for the fields, `--brand` for the bar. `--deep` is the stage in both modes.
+- Headings and buttons are in Title Case, after Vercel's Web Interface Guidelines. The docs do it with `titleCase`.
+- Nothing in `src/registry` changed.
+
 ## Data corrections (2026-12-22)
 
 Compared with four published npm datasets, then with calendar sites:

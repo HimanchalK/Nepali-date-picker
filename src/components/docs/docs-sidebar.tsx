@@ -36,7 +36,7 @@ export function DocsSidebar() {
                       <SidebarMenuButton
                         asChild
                         isActive={pathname === href}
-                        className="h-9 text-[0.9375rem] max-md:h-11"
+                        className="relative h-9 text-[0.9375rem] before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:rounded-r-full data-[active=true]:before:bg-brand max-md:h-11"
                       >
                         <Link
                           href={href}

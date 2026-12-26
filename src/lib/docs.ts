@@ -1,18 +1,23 @@
 import type { Metadata } from "next"
 
+import type { SceneName } from "@/components/scenes/scenes"
+
 export interface DocsEntry {
   href: string
   title: string
   description: string
   /** The file on GitHub the page is about. */
   source?: string
+  /** The film that shows it. */
+  scene?: SceneName
 }
 
-const component = (slug: string, title: string, description: string) => ({
+const component = (slug: SceneName, title: string, description: string) => ({
   href: `/docs/components/${slug}`,
   title,
   description,
   source: `src/registry/nepali/ui/nepali-${slug}.tsx`,
+  scene: slug,
 })
 
 /** The sidebar, in reading order. Also used for page titles and the sitemap. */
@@ -37,6 +42,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
   {
     title: "Components",
     pages: [
+      {
+        href: "/docs/components",
+        title: "All components",
+        description: "Every field and block, and what each of them does.",
+      },
       component(
         "date-picker",
         "Date picker",
@@ -88,6 +98,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description:
           "A job application with names in both scripts, date of birth, phone, address and salary.",
         source: "src/registry/nepali/blocks/nepali-application-form.tsx",
+        scene: "application-form",
       },
     ],
   },
@@ -100,10 +111,29 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description:
           "Convert, format and parse Bikram Sambat dates. Works without React.",
         source: "src/registry/nepali/lib/nepali-date.ts",
+        scene: "date-functions",
       },
     ],
   },
 ]
+
+const SMALL_WORDS = /^(a|an|and|as|at|but|by|for|from|in|of|on|or|the|to|with)$/
+
+/** "Date of birth" to "Date of Birth". */
+export const titleCase = (title: string) =>
+  title
+    .split(" ")
+    .map((word, i) =>
+      i > 0 && SMALL_WORDS.test(word)
+        ? word
+        : word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(" ")
+
+for (const group of DOCS) {
+  group.title = titleCase(group.title)
+  for (const page of group.pages) page.title = titleCase(page.title)
+}
 
 export const DOCS_PAGES = DOCS.flatMap((group) => group.pages)
 

@@ -1,0 +1,540 @@
+"use client"
+
+import * as React from "react"
+
+import { useStep } from "@/components/scenes/use-step"
+import { cn } from "@/lib/utils"
+import {
+  formatShortAddress,
+  MUNICIPALITIES,
+  DISTRICTS,
+  PROVINCES,
+} from "@/registry/nepali/lib/nepali-address"
+import { amountInWords, groupDigits } from "@/registry/nepali/lib/nepali-amount"
+import {
+  convertBSToAD,
+  formatBSDate,
+  toDevanagariDigits,
+} from "@/registry/nepali/lib/nepali-date"
+import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
+import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
+
+/*
+ * Short films of the fields, drawn with the functions of the library itself.
+ * Sizes are in em, which a stage ties to its own width, so a scene looks the
+ * same on a card and across the page. Keep them within 21em by 12em.
+ */
+
+interface Timing {
+  steps: number
+  /** Of one step, and of the last one. */
+  ms: number
+  hold: number
+}
+
+type SceneProps = { step: number }
+
+/** The headline bar. Everything on a stage hangs from it. */
+function Hang({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <>
+      <div className="absolute inset-x-0 top-[1.5em] z-10 h-[0.4em] bg-current" />
+      <div
+        className={cn(
+          "absolute inset-x-0 top-[1.9em] bottom-0 flex flex-col items-center overflow-hidden",
+          className
+        )}
+      >
+        {children}
+      </div>
+    </>
+  )
+}
+
+/** A white piece that hangs from the bar. */
+const PAPER = "rounded-b-[0.6em] bg-card text-card-foreground"
+
+const Caret = () => (
+  <span className="scene-caret ml-[0.06em] inline-block h-[1em] w-[0.07em] translate-y-[0.14em] bg-current" />
+)
+
+/** Fades and slides in, by transition, once `when` is true. */
+function Appear({
+  when,
+  className,
+  children,
+}: {
+  when: boolean
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        "transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none",
+        when ? "opacity-100" : "translate-y-[-0.6em] opacity-0",
+        className
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+const PHRASE = "mero naam sita ho "
+const WORDS = PHRASE.trim().split(" ")
+
+function TextScene({ step }: SceneProps) {
+  const typed = PHRASE.slice(0, step)
+  const ended = typed.split(" ").length - 1
+  const word = typed.split(" ").at(-1)!
+  return (
+    <div className="absolute inset-0 flex flex-col items-center">
+      <p
+        lang="ne"
+        className="mt-[0.85em] text-[3.3em] leading-none font-bold whitespace-pre"
+      >
+        {/* The bar of the letters, carried on to both edges. */}
+        <span className="relative inline-block h-0 w-0">
+          <span className="absolute bottom-[0.535em] left-[-40em] h-[0.113em] w-[80em] bg-current" />
+        </span>
+        {WORDS.map((roman, i) => (
+          <span
+            key={roman}
+            className={cn(
+              "inline-block transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
+              i < ended ? "opacity-100" : "translate-y-[0.25em] opacity-0"
+            )}
+          >
+            {toNepaliText(roman)}
+            {i < WORDS.length - 1 && " "}
+          </span>
+        ))}
+      </p>
+      <p className="mt-[1.1em] text-[1.5em] leading-none font-medium whitespace-pre">
+        {typed}
+        <Caret />
+      </p>
+      <div lang="ne" className="mt-[1.1em] flex h-[1.9em] gap-[0.35em]">
+        {word &&
+          suggestWords(word, { limit: 3 }).map((choice, i) => (
+            <span
+              key={choice}
+              className={cn(
+                "flex items-center rounded-[0.35em] px-[0.6em] pt-[0.15em]",
+                i === 0 ? "bg-card text-card-foreground" : "bg-current/15"
+              )}
+            >
+              <span className={i === 0 ? "" : "text-stage-ink"}>{choice}</span>
+            </span>
+          ))}
+      </div>
+    </div>
+  )
+}
+
+const TYPED_DATE = "20550412"
+
+function DateInputScene({ step }: SceneProps) {
+  const digits = TYPED_DATE.slice(0, step)
+  const text = [digits.slice(0, 4), digits.slice(4, 6), digits.slice(6)]
+    .filter((part, i) => part || (i > 0 && digits.length === [0, 4, 6][i]))
+    .join("-")
+  const date = convertBSToAD({ year: 2055, month: 3, day: 12 })!
+  return (
+    <Hang>
+      <div
+        className={cn(
+          PAPER,
+          "flex h-[4.6em] w-[17em] items-center justify-center pt-[0.4em]"
+        )}
+      >
+        <span className="text-[2.5em] leading-none font-semibold tabular-nums">
+          {toDevanagariDigits(text)}
+          <Caret />
+        </span>
+      </div>
+      <Appear when={step > TYPED_DATE.length} className="mt-[1.4em] text-center">
+        <p lang="ne" className="text-[1.25em] leading-tight font-medium">
+          {formatBSDate(date, "PPPP", "ne")}
+        </p>
+        <p className="mt-[0.3em] opacity-85">
+          {date.toLocaleDateString("en-US", { dateStyle: "long" })}
+        </p>
+      </Appear>
+    </Hang>
+  )
+}
+
+/** The loop people draw around a date, as in the calendar itself. */
+function Ring() {
+  return (
+    <svg
+      viewBox="0 0 46 40"
+      fill="none"
+      className="absolute inset-0 m-auto h-[1.8em] text-primary"
+    >
+      <path
+        d="M36 4C24-1 5 5 3 19c-2 13 12 19 24 17 12-1 18-10 16-19C41 7 28 2 11 9"
+        pathLength={1}
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeDasharray={1}
+        className="transition-[stroke-dashoffset] duration-500 ease-out [stroke-dashoffset:0] motion-reduce:transition-none starting:[stroke-dashoffset:1]"
+      />
+    </svg>
+  )
+}
+
+const POUSH = convertBSToAD({ year: 2083, month: 8, day: 1 })!
+const BEFORE = POUSH.getDay()
+
+/** Poush 2083, with some days ringed and those between them tinted. */
+function Month({ rings, tint }: { rings: number[]; tint?: [number, number] }) {
+  return (
+    <div lang="ne" className={cn(PAPER, "w-[17em] px-[0.9em] pt-[0.7em] pb-[0.8em]")}>
+      <p className="mb-[0.35em] text-[1.15em] leading-none font-semibold">
+        {formatBSDate(POUSH, "LLLL yyyy", "ne")}
+      </p>
+      <div className="grid grid-cols-7 border-t border-l">
+        {Array.from({ length: 35 }, (_, i) => {
+          const day = i - BEFORE + 1
+          const isShown = day > 0 && day <= 30
+          return (
+            <span
+              key={i}
+              className={cn(
+                "relative flex h-[1.65em] items-center justify-center border-r border-b pt-[0.15em] leading-none transition-colors duration-200 motion-reduce:transition-none",
+                i % 7 === 6 && "text-saturday",
+                tint && day >= tint[0] && day <= tint[1] && "bg-primary/15"
+              )}
+            >
+              {isShown && toDevanagariDigits(String(day))}
+              {rings.includes(day) && <Ring />}
+            </span>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function DatePickerScene({ step }: SceneProps) {
+  const last = 5 + Math.max(0, step - 2)
+  return (
+    <Hang>
+      <Month
+        rings={step === 0 ? [] : step < 9 ? [5] : [5, 12]}
+        tint={step > 1 ? [5, Math.min(12, last)] : undefined}
+      />
+    </Hang>
+  )
+}
+
+const VISITS = [4, 15, 23, 11]
+
+function CalendarScene({ step }: SceneProps) {
+  const day = VISITS[step]
+  const date = convertBSToAD({ year: 2083, month: 8, day })!
+  return (
+    <Hang className="flex-row justify-center gap-[1em]">
+      <div className="self-start">
+        <Month rings={[day]} />
+      </div>
+      <div className="w-[4em] self-center">
+        <p lang="ne" className="text-[3em] leading-none font-bold">
+          {toDevanagariDigits(String(day))}
+        </p>
+        <p className="mt-[0.2em] leading-tight opacity-85">
+          {date.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
+const FISCAL_MONTHS = Array.from({ length: 12 }, (_, i) =>
+  formatBSDate(
+    convertBSToAD({ year: i < 9 ? 2083 : 2084, month: (i + 3) % 12, day: 1 }),
+    "LLL"
+  )
+)
+
+function FiscalScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div className="flex gap-[0.2em]">
+        {FISCAL_MONTHS.map((month, i) => (
+          <span
+            key={month}
+            style={{ marginRight: i % 3 === 2 && i < 11 ? "0.45em" : 0 }}
+            className={cn(
+              PAPER,
+              "flex h-[5.4em] w-[1.42em] items-end justify-center rounded-b-[0.3em] pb-[0.8em] transition-transform duration-500 ease-out motion-reduce:transition-none",
+              i >= step && "-translate-y-full"
+            )}
+          >
+            <span className="rotate-180 text-[0.8em] leading-none font-medium [writing-mode:vertical-rl]">
+              {month}
+            </span>
+          </span>
+        ))}
+      </div>
+      <Appear when={step > 12} className="mt-[1.1em]">
+        <p lang="ne" className="text-[2em] leading-none font-bold">
+          आ.व. २०८३/८४
+        </p>
+      </Appear>
+    </Hang>
+  )
+}
+
+const HOME = { province: 1, district: 4, municipality: 28, ward: 5 }
+const LEVELS = [
+  PROVINCES.find(({ id }) => id === HOME.province)!.name.ne,
+  DISTRICTS.find(({ id }) => id === HOME.district)!.name.ne,
+  MUNICIPALITIES.find(({ id }) => id === HOME.municipality)!.name.ne,
+  toDevanagariDigits(String(HOME.ward)),
+]
+const LEVEL_NAMES = ["प्रदेश", "जिल्ला", "पालिका", "वडा"]
+
+function AddressScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div lang="ne" className="flex gap-[0.4em]">
+        {LEVELS.map((name, i) => (
+          <div
+            key={name}
+            style={{ height: `${3.6 + i * 0.75}em` }}
+            className={cn(
+              PAPER,
+              "flex w-[4.9em] flex-col justify-end px-[0.6em] pb-[0.5em] transition-transform duration-500 ease-out motion-reduce:transition-none",
+              i >= step && "-translate-y-full"
+            )}
+          >
+            <span className="text-[0.75em] leading-tight text-muted-foreground">
+              {LEVEL_NAMES[i]}
+            </span>
+            <span className="text-[1.05em] leading-tight font-semibold whitespace-nowrap">
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+      <Appear when={step > 4} className="mt-[1em]">
+        <p lang="ne" className="text-[1.75em] leading-none font-bold">
+          {formatShortAddress(HOME, "ne")}
+        </p>
+      </Appear>
+    </Hang>
+  )
+}
+
+const RUPEES = "1234567"
+
+function AmountScene({ step }: SceneProps) {
+  const digits = RUPEES.slice(0, Math.max(1, step))
+  return (
+    <Hang>
+      <div
+        className={cn(
+          PAPER,
+          "flex h-[4.8em] w-[17em] items-center justify-center gap-[0.8em] pt-[0.4em]"
+        )}
+      >
+        <span className="text-[1.4em] text-muted-foreground">रु.</span>
+        <span className="text-[2.7em] leading-none font-semibold tabular-nums">
+          {groupDigits(digits, "ne")}
+          <Caret />
+        </span>
+      </div>
+      <p
+        lang="ne"
+        className="mt-[1em] max-w-[17em] text-center text-[1.2em] leading-snug font-medium text-balance"
+      >
+        {amountInWords(Number(digits), "ne")}
+      </p>
+    </Hang>
+  )
+}
+
+const NUMBER = "9841234567"
+
+function PhoneScene({ step }: SceneProps) {
+  const isDone = step > NUMBER.length
+  return (
+    <Hang>
+      <div
+        className={cn(
+          PAPER,
+          "flex h-[4.8em] w-[19em] items-center gap-[0.8em] px-[1.2em] pt-[0.4em]"
+        )}
+      >
+        <span className="rounded-[0.3em] border bg-muted px-[0.4em] pt-[0.3em] pb-[0.1em] text-[1.1em] text-muted-foreground tabular-nums">
+          +977
+        </span>
+        <span className="text-[1.9em] leading-none font-semibold whitespace-nowrap tabular-nums">
+          {isDone
+            ? formatPhone(`+977${NUMBER}`, { international: true }).slice(5)
+            : NUMBER.slice(0, step)}
+          <Caret />
+        </span>
+      </div>
+      <Appear when={isDone} className="mt-[1.4em]">
+        <p className="font-mono text-[1.15em]">{`"+977${NUMBER}"`}</p>
+      </Appear>
+    </Hang>
+  )
+}
+
+const ANSWERS = [
+  ["नाम", toNepaliText("sita shrestha")],
+  ["जन्म मिति", "२०५५-०४-१२"],
+  ["मोबाइल", "९८४-१२३४५६७"],
+  ["ठेगाना", formatShortAddress(HOME, "ne")],
+]
+
+function FormScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div
+        lang="ne"
+        className={cn(PAPER, "grid w-[20em] grid-cols-2 gap-[0.8em] p-[1.1em]")}
+      >
+        {ANSWERS.map(([label, answer], i) => (
+          <div key={label}>
+            <p className="mb-[0.25em] text-[0.85em] leading-tight font-medium">
+              {label}
+            </p>
+            <div
+              className={cn(
+                "flex h-[2.1em] items-center rounded-[0.4em] border px-[0.6em] pt-[0.15em] whitespace-nowrap transition-colors duration-300",
+                i === step ? "border-primary" : "border-input"
+              )}
+            >
+              <Appear when={i < step}>{answer}</Appear>
+            </div>
+          </div>
+        ))}
+        <p
+          className={cn(
+            "col-span-2 flex h-[2.2em] items-center justify-center rounded-[0.4em] bg-primary pt-[0.15em] font-medium text-primary-foreground transition-opacity duration-300",
+            step < 5 && "opacity-40"
+          )}
+        >
+          पठाउनुहोस्
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
+function FunctionsScene({ step }: SceneProps) {
+  const date = convertBSToAD({ year: 2083, month: 8, day: 4 + step })!
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return (
+    <Hang>
+      <div className={cn(PAPER, "w-[17em] px-[1.2em] pt-[1.1em] pb-[0.9em]")}>
+        {[
+          ["BS", formatBSDate(date, "yyyy-MM-dd")],
+          [
+            "AD",
+            `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
+          ],
+        ].map(([era, text]) => (
+          <p
+            key={era}
+            className="flex items-baseline justify-between not-first:mt-[0.5em] not-first:border-t not-first:pt-[0.7em]"
+          >
+            <span className="text-[1.1em] text-muted-foreground">{era}</span>
+            <span className="text-[2.1em] leading-none font-semibold tabular-nums">
+              {text}
+            </span>
+          </p>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
+const scene = (
+  Picture: React.ComponentType<SceneProps>,
+  steps: number,
+  ms: number,
+  hold = 2200
+) => ({ Picture, timing: { steps, ms, hold } satisfies Timing })
+
+/** By the slug of the page each belongs to. */
+export const SCENES = {
+  "text-input": scene(TextScene, PHRASE.length + 1, 150),
+  "date-picker": scene(DatePickerScene, 10, 260),
+  "address-picker": scene(AddressScene, 6, 550),
+  "amount-input": scene(AmountScene, RUPEES.length + 1, 420),
+  "fiscal-year-picker": scene(FiscalScene, 14, 150),
+  "date-input": scene(DateInputScene, TYPED_DATE.length + 2, 260),
+  "phone-input": scene(PhoneScene, NUMBER.length + 2, 200),
+  calendar: scene(CalendarScene, VISITS.length, 1300),
+  "application-form": scene(FormScene, 6, 650),
+  "date-functions": scene(FunctionsScene, 8, 450),
+}
+
+export type SceneName = keyof typeof SCENES
+
+export const isScene = (name: string): name is SceneName =>
+  Object.hasOwn(SCENES, name)
+
+export const duration = (name: SceneName) => {
+  const { steps, ms, hold } = SCENES[name].timing
+  return (steps - 1) * ms + hold
+}
+
+/**
+ * One film on its coloured stage. Decoration: whatever it shows is also said in
+ * words next to it. Change its key to start it over.
+ */
+export function Scene({
+  name,
+  playing,
+  from,
+  onEnd,
+  wide,
+  className,
+}: {
+  name: SceneName
+  playing: boolean
+  from?: number
+  onEnd?: () => void
+  /** Across the page instead of on a card. */
+  wide?: boolean
+  className?: string
+}) {
+  const { Picture, timing } = SCENES[name]
+  const step = useStep(timing, playing, from, onEnd)
+  return (
+    <div
+      aria-hidden
+      data-playing={playing}
+      className={cn(
+        "stage @container relative overflow-hidden bg-stage text-stage-ink select-none",
+        wide ? "aspect-[16/11] sm:aspect-[16/7]" : "aspect-[16/10]",
+        className
+      )}
+    >
+      <div
+        className={cn(
+          "absolute inset-0 text-[4.2cqi]",
+          wide && "sm:text-[3cqi]"
+        )}
+      >
+        <Picture step={step} />
+      </div>
+    </div>
+  )
+}

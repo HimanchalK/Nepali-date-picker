@@ -20,8 +20,12 @@ export function Footer({ className }: { className?: string }) {
       </p>
       <p>
         Free under the MIT license.{" "}
+        <a href={GITHUB_URL} className={link}>
+          Source on GitHub
+        </a>
+        {", "}
         <a href={`${GITHUB_URL}/issues`} className={link}>
-          Report a mistake
+          report a mistake
         </a>
       </p>
     </footer>

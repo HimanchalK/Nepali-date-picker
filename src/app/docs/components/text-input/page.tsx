@@ -48,7 +48,7 @@ const [name, setName] = React.useState("")
           title: "Keys",
           content: (
             <>
-<PropsTable label="Keys" headings={["Key", "In a word", "What it does"]} rows={[
+<PropsTable label="What each key does" headings={["Key", "In a word", "What it does"]} rows={[
             ["Space", "any sign too", "Takes the marked spelling and goes on."],
             ["↑ ↓", "", "Mark another spelling."],
             ["Enter", "", "Takes the marked spelling, without sending the form."],

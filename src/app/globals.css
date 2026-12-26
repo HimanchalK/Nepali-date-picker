@@ -27,6 +27,8 @@
   --color-saturday: var(--saturday);
   --color-brand: var(--brand);
   --color-code: var(--code);
+  --color-stage: var(--stage);
+  --color-stage-ink: var(--stage-ink);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -56,14 +58,14 @@
   --primary-foreground: #ffffff;
   --secondary: #eef0f6;
   --secondary-foreground: #1b2140;
-  --muted: #eef1f8;
+  --muted: color-mix(in oklab, var(--primary) 7%, #ffffff);
   --muted-foreground: #555d78;
-  --accent: #e9edf8;
+  --accent: color-mix(in oklab, var(--primary) 10%, #ffffff);
   --accent-foreground: #1b2140;
   --destructive: #b3261e;
   --border: #dadeea;
   --input: #868ea9;
-  --ring: #2b4fc4;
+  --ring: var(--primary);
   --saturday: #c4183c;
   --brand: #c4183c;
   --code: #f6f7fb;
@@ -71,15 +73,13 @@
   --sidebar-foreground: #464e69;
   --sidebar-primary: #1b2140;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef0f6;
+  --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: #1b2140;
   --sidebar-border: #dadeea;
-  --sidebar-ring: #2b4fc4;
-  --tone-blue: #3a63cf;
-  --tone-slate: #59617c;
-  --tone-rose: #bd4259;
-  --tone-green: #2a8056;
-  --tone-gold: #b98a14;
+  --sidebar-ring: var(--primary);
+  --deep: #2b4fc4;
+  --stage: var(--deep);
+  --stage-ink: #ffffff;
 }
 
 .dark {
@@ -94,14 +94,14 @@
   --primary-foreground: #0f1428;
   --secondary: #1f2747;
   --secondary-foreground: #e9edfb;
-  --muted: #222b4d;
+  --muted: color-mix(in oklab, var(--primary) 14%, #151b33);
   --muted-foreground: #a9b1cc;
-  --accent: #28325a;
+  --accent: color-mix(in oklab, var(--primary) 20%, #151b33);
   --accent-foreground: #e9edfb;
   --destructive: #ff9c94;
   --border: #2a3150;
   --input: #6f789b;
-  --ring: #9db5ff;
+  --ring: var(--primary);
   --saturday: #ff8096;
   --brand: #ff8096;
   --code: #141a31;
@@ -109,41 +109,41 @@
   --sidebar-foreground: #b9c0d9;
   --sidebar-primary: #e9edfb;
   --sidebar-primary-foreground: #0f1428;
-  --sidebar-accent: #1f2747;
+  --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: #e9edfb;
   --sidebar-border: #2a3150;
-  --sidebar-ring: #9db5ff;
-  --tone-blue: #7f9ff2;
-  --tone-slate: #8d97b8;
-  --tone-rose: #e98699;
-  --tone-green: #67bd90;
-  --tone-gold: #d9b04e;
+  --sidebar-ring: var(--primary);
+  --stage: color-mix(in oklab, var(--deep) 62%, #0f1428);
+  --stage-ink: #ffffff;
 }
 
-/* The colours to try on the home page. Only the primary colour changes. */
-[data-accent="green"] {
+/* The themes in the header. Also in `lib/themes.ts`. Flag is the default. */
+[data-accent="rhododendron"] {
+  --primary: #b3246b;
+  --deep: #b3246b;
+  --brand: #1d7a4e;
+}
+.dark[data-accent="rhododendron"] {
+  --primary: #ff9ac6;
+  --brand: #7fd6a6;
+}
+[data-accent="terai"] {
   --primary: #1d7a4e;
-  --ring: #1d7a4e;
+  --deep: #1d7a4e;
+  --brand: #b4500b;
 }
-[data-accent="plum"] {
-  --primary: #8b3a9c;
-  --ring: #8b3a9c;
-}
-[data-accent="orange"] {
-  --primary: #b4500b;
-  --ring: #b4500b;
-}
-.dark[data-accent="green"] {
+.dark[data-accent="terai"] {
   --primary: #7fd6a6;
-  --ring: #7fd6a6;
+  --brand: #ffb27a;
 }
-.dark[data-accent="plum"] {
-  --primary: #dfa3ec;
-  --ring: #dfa3ec;
+[data-accent="tihar"] {
+  --primary: #b4500b;
+  --deep: #b4500b;
+  --brand: #8b3a9c;
 }
-.dark[data-accent="orange"] {
+.dark[data-accent="tihar"] {
   --primary: #ffb27a;
-  --ring: #ffb27a;
+  --brand: #dfa3ec;
 }
 
 @layer base {
@@ -153,6 +153,14 @@
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-padding-top: calc(var(--header) + 1.5rem);
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
   }
   body {
     @apply bg-background text-foreground;
@@ -196,16 +204,73 @@
   color: var(--shiki-dark);
 }
 
-/* The one moving thing: the headline bar is drawn across the page on load. */
+/* Behind a live example: the squares of a school exercise book, in the theme. */
+.squared {
+  background-image:
+    linear-gradient(var(--square) 1px, transparent 1px),
+    linear-gradient(90deg, var(--square) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: center;
+  --square: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+/* A section hangs its heading from the bar, as letters do. */
+.hang {
+  position: relative;
+  padding-top: 1.5rem;
+}
+.hang::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+  background: var(--brand);
+  transform-origin: left;
+}
+
+/* The headline bar is drawn across the page, on load or as it scrolls in. */
 @media (prefers-reduced-motion: no-preference) {
   .draw-line {
     transform-box: fill-box;
     transform-origin: left;
     animation: draw-line 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
   }
+  @supports (animation-timeline: view()) {
+    .hang::before {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+  .stage[data-playing="true"] .scene-caret {
+    animation: scene-caret 1s steps(1) infinite;
+  }
+  .payload-new {
+    animation: payload-new 1.2s ease-out;
+  }
+  @keyframes scene-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes payload-new {
+    from {
+      background: color-mix(in oklab, var(--primary) 22%, transparent);
+    }
+  }
   @keyframes draw-line {
     from {
       transform: scaleX(0);
     }
+  }
+}
+
+/* How long a scene of the film has to go. It is information, so it stays. */
+.scene-progress {
+  animation: scene-progress linear both;
+}
+@keyframes scene-progress {
+  from {
+    transform: scaleX(0);
   }
 }

@@ -3,8 +3,11 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { TableOfContents } from "@/components/docs/table-of-contents"
-import { DOCS_PAGES, slugify, type DocsEntry } from "@/lib/docs"
+import { ExampleTabs } from "@/components/docs/example-tabs"
+import { SceneOnce } from "@/components/scenes/scene-card"
+import { DOCS, DOCS_PAGES, slugify, titleCase, type DocsEntry } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 export interface DocsSection {
   title: string
@@ -20,44 +23,63 @@ export function DocsPage({
   sections: DocsSection[]
 }) {
   const index = DOCS_PAGES.findIndex((page) => page.href === href)
-  const { title, description, source } = DOCS_PAGES[index]
+  const { title, description, source, scene } = DOCS_PAGES[index]
+  const group = DOCS.find(({ pages }) => pages.includes(DOCS_PAGES[index]))!
   const headings = sections.map((section) => ({
     id: slugify(section.title),
-    title: section.title,
+    title: titleCase(section.title),
   }))
 
   return (
     <div className="mx-auto flex w-full max-w-[64rem] gap-12 px-4 pt-8 sm:px-8 lg:pt-10">
       <article className="min-w-0 flex-1">
-        <header>
-          <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-2 max-w-prose text-lg leading-snug text-muted-foreground">
-            {description}
-          </p>
-          {source && (
-            <a
-              href={`${GITHUB_URL}/blob/main/${source}`}
-              className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Source on GitHub
-              <ArrowUpRightIcon className="size-4 text-muted-foreground" />
-            </a>
+        <header
+          className={
+            scene &&
+            "grid items-center gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_20rem] md:max-lg:grid-cols-1"
+          }
+        >
+          <div className="min-w-0">
+            <p className="mb-2 text-[0.9375rem] text-muted-foreground">
+              {group.title}
+            </p>
+            <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-[2.75rem]">
+              {title}
+            </h1>
+            <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
+              {description}
+            </p>
+            {source && (
+              <a
+                href={`${GITHUB_URL}/blob/main/${source}`}
+                className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-lg border bg-card px-3.5 font-medium outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="nudge leading-none">Source on GitHub</span>
+                <ArrowUpRightIcon
+                  aria-hidden
+                  className="size-4 text-muted-foreground"
+                />
+              </a>
+            )}
+          </div>
+          {scene && (
+            <div className="w-full max-w-md">
+              <SceneOnce name={scene} />
+            </div>
           )}
         </header>
-        <div className="mt-10 space-y-14">
-          {sections.map(({ title, content }, i) => (
-            <section key={title} aria-labelledby={headings[i].id}>
+        <div className="mt-12 space-y-16">
+          {sections.map(({ content }, i) => (
+            <section key={headings[i].id} aria-labelledby={headings[i].id}>
               <h2
                 id={headings[i].id}
-                className="group mb-4 text-2xl leading-snug font-semibold tracking-tight"
+                className="mb-4 text-2xl leading-snug font-semibold tracking-tight"
               >
                 <a
                   href={`#${headings[i].id}`}
                   className="rounded-sm outline-none hover:underline hover:decoration-2 hover:underline-offset-6 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {title}
+                  {headings[i].title}
                 </a>
               </h2>
               <div className="space-y-4">{content}</div>
@@ -66,7 +88,7 @@ export function DocsPage({
         </div>
         <nav
           aria-label="Previous and next page"
-          className="mt-16 mb-12 flex justify-between gap-4"
+          className="mt-20 mb-12 grid gap-4 sm:grid-cols-2"
         >
           <PagerLink page={DOCS_PAGES[index - 1]} />
           <PagerLink page={DOCS_PAGES[index + 1]} next />
@@ -78,19 +100,30 @@ export function DocsPage({
 }
 
 function PagerLink({ page, next }: { page?: DocsEntry; next?: boolean }) {
-  if (!page) return <span />
+  if (!page) return <span className="max-sm:hidden" />
+  const Icon = next ? ArrowRightIcon : ArrowLeftIcon
   return (
     <Link
       href={page.href}
       rel={next ? "next" : "prev"}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+      className={cn(
+        "group flex items-center gap-4 rounded-xl border bg-card px-4 py-3.5 outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+        next && "flex-row-reverse text-right"
+      )}
     >
-      {!next && <ArrowLeftIcon className="size-4 shrink-0" />}
-      <span className="nudge leading-tight">
-        <span className="sr-only">{next ? "Next: " : "Previous: "}</span>
-        {page.title}
+      <Icon
+        aria-hidden
+        className={cn(
+          "size-5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none",
+          next ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"
+        )}
+      />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm text-muted-foreground">
+          {next ? "Next" : "Previous"}
+        </span>
+        <span className="block leading-snug font-medium">{page.title}</span>
       </span>
-      {next && <ArrowRightIcon className="size-4 shrink-0" />}
     </Link>
   )
 }
@@ -105,11 +138,13 @@ export function Text({ children }: { children: React.ReactNode }) {
 
 export function Heading({ children }: { children: string }) {
   return (
-    <h3 className="pt-5 text-lg leading-snug font-semibold">{children}</h3>
+    <h3 className="pt-6 text-lg leading-snug font-semibold">
+      {titleCase(children)}
+    </h3>
   )
 }
 
-/** A live example with its source underneath. */
+/** A live example, and its source on a second tab. */
 export function Example({
   code,
   children,
@@ -118,15 +153,11 @@ export function Example({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-lg border bg-card">
-      <div className="flex min-h-44 items-center justify-center p-5 sm:p-8">
-        {children}
-      </div>
-      <CodeBlock
-        code={code}
-        className="rounded-t-none border-x-0 border-b-0"
-      />
-    </div>
+    <ExampleTabs
+      code={<CodeBlock code={code} className="rounded-none border-0" />}
+    >
+      {children}
+    </ExampleTabs>
   )
 }
 
@@ -145,7 +176,7 @@ export function PropsTable({
       tabIndex={0}
       role="region"
       aria-label={label}
-      className="overflow-x-auto rounded-lg border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="overflow-x-auto rounded-xl border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <table className="w-full text-[0.9375rem] leading-snug">
         <thead className="border-b bg-code text-left">
@@ -159,8 +190,11 @@ export function PropsTable({
         </thead>
         <tbody className="divide-y">
           {rows.map(([name, type, description], i) => (
-            <tr key={i}>
-              <td className="px-4 py-3 align-top font-mono text-[0.8125rem] font-medium">
+            <tr key={i} className="hover:bg-accent/50">
+              <td
+                translate="no"
+                className="px-4 py-3 align-top font-mono text-[0.8125rem] font-medium text-primary"
+              >
                 {name}
               </td>
               <td className="px-4 py-3 align-top font-mono text-xs leading-5 text-muted-foreground">

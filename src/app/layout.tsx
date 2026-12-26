@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Devanagari, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/themes";
 import "./globals.css";
 
 // One family for Latin and Devanagari. Adding the width axis nearly triples it.
@@ -63,6 +64,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

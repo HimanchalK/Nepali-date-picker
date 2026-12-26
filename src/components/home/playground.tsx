@@ -7,6 +7,8 @@ import { ArrowRightIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
 import { Value, dateCode as code } from "@/components/home/value"
+import { CopyButton } from "@/components/site/copy-button"
+import { addCommand } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import type { NepaliAddress } from "@/registry/nepali/lib/nepali-address"
 import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
@@ -55,91 +57,34 @@ export function Playground({ children }: { children: React.ReactNode }) {
   return <Settings value={settings}>{children}</Settings>
 }
 
-const ACCENTS = [
-  { id: "blue", label: "Blue", swatch: "bg-[#2b4fc4] dark:bg-[#9db5ff]" },
-  { id: "green", label: "Green", swatch: "bg-[#1d7a4e] dark:bg-[#7fd6a6]" },
-  { id: "plum", label: "Plum", swatch: "bg-[#8b3a9c] dark:bg-[#dfa3ec]" },
-  { id: "orange", label: "Orange", swatch: "bg-[#b4500b] dark:bg-[#ffb27a]" },
-]
-
-/** Switches the language and main colour of every field on the page. */
-export function PlaygroundControls() {
+/** Switches the language of every field on the page. */
+export function LanguageSwitch() {
   const { locale, setLocale } = React.use(Settings)
-  const [accent, setAccent] = React.useState("blue")
-
-  // On <html>, because popovers are rendered outside this page's own elements.
-  React.useEffect(() => {
-    document.documentElement.dataset.accent = accent
-    return () => {
-      delete document.documentElement.dataset.accent
-    }
-  }, [accent])
-
   return (
-    <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
-      <fieldset>
-        <legend className="mb-1.5 text-sm text-muted-foreground">
-          Language of the fields
-        </legend>
-        <div className="flex rounded-lg border bg-card p-0.5">
-          {(["ne", "en"] as const).map((value) => (
-            <label
-              key={value}
-              className="flex h-10 cursor-pointer items-center rounded-md px-4 text-muted-foreground hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
-            >
-              <input
-                type="radio"
-                name="language"
-                value={value}
-                checked={locale === value}
-                onChange={() => setLocale(value)}
-                className="sr-only"
-              />
-              <span lang={value} className="nudge">
-                {value === "ne" ? "नेपाली" : "English"}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-1.5 text-sm text-muted-foreground">
-          Your theme colour
-        </legend>
-        <div className="flex h-11.5 items-center gap-1">
-          {ACCENTS.map(({ id, label, swatch }) => (
-            <label
-              key={id}
-              title={label}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full has-checked:[&>span]:ring-2 has-focus-visible:outline-2 has-focus-visible:outline-ring"
-            >
-              <input
-                type="radio"
-                name="colour"
-                value={id}
-                checked={accent === id}
-                onChange={() => setAccent(id)}
-                aria-label={label}
-                className="sr-only"
-              />
-              <span
-                className={cn(
-                  "size-6 rounded-full ring-foreground ring-offset-3 ring-offset-background",
-                  swatch
-                )}
-              />
-            </label>
-          ))}
-        </div>
-      </fieldset>
-    </div>
+    <fieldset>
+      <legend className="sr-only">Language of the fields</legend>
+      <div className="flex rounded-lg border bg-card p-0.5">
+        {(["ne", "en"] as const).map((value) => (
+          <label
+            key={value}
+            className="flex h-10 cursor-pointer items-center rounded-md px-4 text-muted-foreground hover:text-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+          >
+            <input
+              type="radio"
+              name="language"
+              value={value}
+              checked={locale === value}
+              onChange={() => setLocale(value)}
+              className="sr-only"
+            />
+            <span lang={value} className="nudge">
+              {value === "ne" ? "नेपाली" : "English"}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
-}
-
-/** The calendar that hangs from the headline bar. */
-export function HeroCalendar() {
-  const { locale } = React.use(Settings)
-  return <Calendar locale={locale} />
 }
 
 /** Without `htmlFor` it is plain text: a button already says what it does. */
@@ -164,66 +109,62 @@ function Label({
   )
 }
 
-/** A field hanging from its own piece of line. */
+/** A field to try, on a squared page, and what it is underneath. */
 function FieldCard({
   title,
   href,
   text,
   value,
-  source,
-  tone,
+  className,
   children,
 }: {
   title: string
   href: string
   text: string
-  value: string
-  source: React.ReactNode
-  tone: string
+  /** What the field hands to the code. */
+  value?: string
+  className?: string
   children: React.ReactNode
 }) {
+  const item = `nepali-${href}`
   return (
     <section
-      style={{ "--tone": `var(--tone-${tone})` } as React.CSSProperties}
-      className="min-w-0 border-t-6 border-(--tone) pt-4"
+      className={cn(
+        "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card",
+        className
+      )}
     >
-      <h3 className="text-xl leading-snug font-semibold tracking-tight">
-        <Link
-          href={`/docs/components/${href}`}
-          className="group inline-flex items-center gap-2 rounded-sm outline-none hover:underline hover:decoration-(--tone) hover:decoration-2 hover:underline-offset-6 focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {title}
-          <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-        </Link>
-      </h3>
-      <p className="mt-0.5 mb-5 leading-snug text-muted-foreground">{text}</p>
-      {children}
-      <Value>{value}</Value>
-      <details className="mt-1.5">
-        <summary className="-ml-1 inline-flex h-9 cursor-pointer items-center rounded-sm px-1 text-sm font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">
-          Install and use
-        </summary>
-        <div className="mt-1.5">{source}</div>
-      </details>
+      <div className="squared flex flex-1 flex-col justify-center border-b p-4 sm:p-6 [&_[data-slot=input-group]]:bg-card [&_[data-slot=native-select]]:bg-card">
+        {children}
+        {value && <Value>{value}</Value>}
+      </div>
+      <div className="flex items-start gap-2 py-3 pr-2 pl-4 sm:pl-6">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg leading-snug font-semibold">
+            <Link
+              href={`/docs/components/${href}`}
+              className="group inline-flex items-center gap-1.5 rounded-sm outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {title}
+              <ArrowRightIcon
+                aria-hidden
+                className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              />
+            </Link>
+          </h3>
+          <p className="leading-snug text-muted-foreground">{text}</p>
+        </div>
+        <CopyButton
+          text={addCommand(item)}
+          label={`Copy the install command of ${item}`}
+        />
+      </div>
     </section>
   )
 }
 
-export type FieldName =
-  | "text"
-  | "input"
-  | "range"
-  | "fiscal"
-  | "address"
-  | "amount"
-  | "phone"
-
-/** Every other field, working. `sources` is their highlighted code. */
-export function FieldGrid({
-  sources,
-}: {
-  sources: Record<FieldName, React.ReactNode>
-}) {
+/** Every field, working. */
+export function FieldGrid() {
   const { locale } = React.use(Settings)
   const ne = locale === "ne"
   const [name, setName] = React.useState("नमस्ते ")
@@ -237,14 +178,21 @@ export function FieldGrid({
   const [phone, setPhone] = React.useState<string | undefined>("+9779841234567")
 
   return (
-    <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
       <FieldCard
-        title="Nepali text"
+        title="Calendar"
+        href="calendar"
+        text="Bikram Sambat, with the AD dates in small print."
+        className="md:row-span-2 lg:col-span-2"
+      >
+        <Calendar locale={locale} />
+      </FieldCard>
+      <FieldCard
+        title="Nepali Text"
+        className="lg:col-span-2"
         href="text-input"
         text="Type “mero naam” on any keyboard. No special capitals."
         value={`"${name}"`}
-        source={sources.text}
-        tone="rose"
       >
         <Label htmlFor="home-text" lang={locale}>
           {ne ? "सन्देश" : "Message"}
@@ -258,12 +206,11 @@ export function FieldGrid({
         />
       </FieldCard>
       <FieldCard
-        title="Typed date"
+        title="Typed Date"
+        className="lg:col-span-2"
         href="date-input"
         text="Type the digits, the dashes are added."
         value={code(date)}
-        source={sources.input}
-        tone="blue"
       >
         <Label htmlFor="home-date" lang={locale}>
           {ne ? "जन्म मिति" : "Date of birth"}
@@ -277,7 +224,8 @@ export function FieldGrid({
         />
       </FieldCard>
       <FieldCard
-        title="Date range"
+        title="Date Range"
+        className="lg:col-span-2"
         href="date-picker"
         text="Leave, bookings, reports: a first and a last day."
         value={
@@ -285,8 +233,6 @@ export function FieldGrid({
             ? `{ from: ${code(range.from)}, to: ${code(range.to)} }`
             : "undefined"
         }
-        source={sources.range}
-        tone="blue"
       >
         <Label lang={locale}>
           {ne ? "बिदाको अवधि" : "Leave dates"}
@@ -299,7 +245,8 @@ export function FieldGrid({
         />
       </FieldCard>
       <FieldCard
-        title="Fiscal year"
+        title="Fiscal Year"
+        className="lg:col-span-2"
         href="fiscal-year-picker"
         text="Shrawan to Asar, or one quarter or month of it."
         value={
@@ -307,8 +254,6 @@ export function FieldGrid({
             ? `{ from: ${code(period.from)}, to: ${code(period.to)} }`
             : "undefined"
         }
-        source={sources.fiscal}
-        tone="slate"
       >
         <Label lang={locale}>
           {ne ? "आर्थिक वर्ष" : "Fiscal year"}
@@ -321,12 +266,28 @@ export function FieldGrid({
         />
       </FieldCard>
       <FieldCard
+        title="Address"
+        className="md:col-span-2 lg:col-span-4 lg:row-span-2"
+        href="address-picker"
+        text="Search 753 local levels by name, or choose step by step."
+        value={`{ ${Object.entries(address)
+          .map(([level, id]) => `${level}: ${id}`)
+          .join(", ")} }`}
+      >
+        <NepaliAddressPicker
+          locale={locale}
+          value={address}
+          onValueChange={setAddress}
+          search
+          className="[&_[data-slot=input-group]]:h-11 [&_select]:h-11"
+        />
+      </FieldCard>
+      <FieldCard
         title="Rupees"
+        className="lg:col-span-2"
         href="amount-input"
         text="Lakh and crore commas as you type, and the words."
         value={amount === undefined ? "undefined" : String(amount)}
-        source={sources.amount}
-        tone="green"
       >
         <Label htmlFor="home-amount" lang={locale}>
           {ne ? "रकम" : "Amount"}
@@ -341,30 +302,11 @@ export function FieldGrid({
         />
       </FieldCard>
       <FieldCard
-        title="Address"
-        href="address-picker"
-        text="Search 753 local levels by name, or choose step by step."
-        value={`{ ${Object.entries(address)
-          .map(([level, id]) => `${level}: ${id}`)
-          .join(", ")} }`}
-        source={sources.address}
-        tone="rose"
-      >
-        <NepaliAddressPicker
-          locale={locale}
-          value={address}
-          onValueChange={setAddress}
-          search
-          className="[&_[data-slot=input-group]]:h-11 [&_select]:h-11"
-        />
-      </FieldCard>
-      <FieldCard
         title="Phone"
+        className="lg:col-span-2"
         href="phone-input"
         text="Typed any way people write it, then tidied up."
         value={phone ? `"${phone}"` : "undefined"}
-        source={sources.phone}
-        tone="gold"
       >
         <Label htmlFor="home-phone" lang={locale}>
           {ne ? "मोबाइल नम्बर" : "Mobile number"}
