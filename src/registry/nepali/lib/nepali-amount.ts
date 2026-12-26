@@ -34,6 +34,27 @@ export function formatAmount(
 }
 
 /**
+ * "12.35 lakh" or "१२.३५ लाख", for a dashboard or a headline. Rounded to the
+ * given number of decimals. Below a thousand it is the whole amount.
+ */
+export function formatCompactAmount(
+  value: number | null | undefined,
+  locale: NepaliLocale = "en",
+  decimals = 2
+): string {
+  if (value == null || !isSupported(value)) return ""
+  const amount = Math.abs(value)
+  if (amount < 1000) return formatAmount(value, locale)
+  // The largest unit that still gives 1 after rounding: 99,99,999 is 1 crore.
+  const unit = UNITS.find(
+    ({ size }) => Number((amount / size).toFixed(decimals)) >= 1
+  )!
+  const count = String(Number((amount / unit.size).toFixed(decimals)))
+  const sign = value < 0 ? "-" : ""
+  return `${sign}${groupDigits(count, locale)} ${unit[locale]}`
+}
+
+/**
  * Tidies text being typed as an amount, in either script, to plain digits:
  * "Rs. 1,234.5" gives "1234.5". Returns null if it can't be one.
  */

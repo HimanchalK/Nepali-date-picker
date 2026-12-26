@@ -22,6 +22,7 @@ import {
   parseBSDate,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
+import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
 import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
@@ -77,7 +78,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
-  const { disabled } = calendarProps
+  const { disabled, startMonth, endMonth } = calendarProps
   const pickLabel = locale === "ne" ? "मिति छान्नुहोस्" : "Select date"
   const [open, setOpen] = React.useState(false)
   const [internal, setInternal] = React.useState(defaultValue)
@@ -112,9 +113,12 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   /** The date in the text, if it is one that can be picked. */
   function read(text: string) {
     const typed = parseBSDate(text)
-    if (typed && !(disabled && dateMatchModifiers(typed, disabled))) {
-      return typed
-    }
+    if (!typed) return
+    // Nor could the calendar go to a month before or after these.
+    if (startMonth && typed < nepaliDateLib.startOfMonth!(startMonth)) return
+    if (endMonth && typed > nepaliDateLib.endOfMonth!(endMonth)) return
+    if (disabled && dateMatchModifiers(typed, disabled)) return
+    return typed
   }
 
   const shown =

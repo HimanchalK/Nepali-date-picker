@@ -102,7 +102,7 @@ export function transliterate(word: string): string {
  * Reduces a romanized word to what people agree on, so that "khatiwada" and
  * "khaativaDaa" are the same.
  */
-const fold = (word: string) =>
+export const foldRoman = (word: string) =>
   word
     .toLowerCase()
     .replace(/aa+/g, "a")
@@ -158,21 +158,40 @@ function spellings(word: string): string[] {
               isShort || endsInCluster ? ["a", ""] : [""]
             : // The first is always heard: कमला is "kamala" or "kamla".
               /[aeiou*]/.test(roman.slice(0, i)) ? ["a", ""] : ["a"]
-    forms = forms.flatMap((form) => options.map((option) => form + option))
+    // They double with every such vowel. A very long word has enough of them.
+    const kept = forms.length < 128 ? options : options.slice(0, 1)
+    forms = forms.flatMap((form) => kept.map((option) => form + option))
   }
-  return forms.map(fold)
+  return forms.map(foldRoman)
 }
 
 let dictionary: Map<string, string[]> | undefined
 
 function addWord(to: Map<string, string[]>, entry: string) {
   const [word, listed] = entry.split(":")
-  const keys = [...(listed?.split(",").map(fold) ?? []), ...spellings(word)]
+  const keys = [...(listed?.split(",").map(foldRoman) ?? []), ...spellings(word)]
   for (const key of new Set(keys)) {
     const known = to.get(key)
     if (!known) to.set(key, [word])
     else if (!known.includes(word)) known.push(word)
   }
+}
+
+let listed: Map<string, string> | undefined
+
+/**
+ * Every way a Nepali word may be written in English letters, as `foldRoman`
+ * leaves them. For finding श्रेष्ठ by "shrestha".
+ */
+export function romanSpellings(word: string): string[] {
+  listed ??= new Map(
+    WORDS.trim()
+      .split(/\s+/)
+      .filter((entry) => entry.includes(":"))
+      .map((entry) => entry.split(":") as [string, string])
+  )
+  const known = listed.get(word)?.split(",").map(foldRoman) ?? []
+  return [...new Set([...known, ...spellings(word)])]
 }
 
 /** Built on first use, in a few milliseconds. */
@@ -181,7 +200,7 @@ function lookUp(word: string, extra?: Map<string, string[]>) {
     dictionary = new Map()
     for (const entry of WORDS.trim().split(/\s+/)) addWord(dictionary, entry)
   }
-  const key = fold(word)
+  const key = foldRoman(word)
   return [...(extra?.get(key) ?? []), ...(dictionary.get(key) ?? [])]
 }
 
@@ -202,7 +221,7 @@ const ENDINGS = Object.entries({
 function withEnding(word: string, extra?: Map<string, string[]>) {
   for (const [roman, ending] of ENDINGS) {
     const stem = word.slice(0, -roman.length)
-    if (stem.length < 2 || fold(word.slice(stem.length)) !== fold(roman)) continue
+    if (stem.length < 2 || foldRoman(word.slice(stem.length)) !== foldRoman(roman)) continue
     const stems = lookUp(stem, extra)
     if (stems.length > 0) return stems.map((found) => found + ending)
   }

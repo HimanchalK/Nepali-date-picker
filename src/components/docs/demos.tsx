@@ -21,7 +21,12 @@ import {
   NepaliDateRangePicker,
 } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
+import {
+  NepaliNameInput,
+  type NepaliName,
+} from "@/registry/nepali/ui/nepali-name-input"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
+import { NepaliSearch } from "@/registry/nepali/ui/nepali-search"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
 // These pages are prerendered, so an inline calendar would highlight the day
@@ -64,6 +69,12 @@ export function DatePickerDemo() {
 export function RangeDemo() {
   const [range, setRange] = React.useState<DateRange>()
   return <NepaliDateRangePicker value={range} onValueChange={setRange} />
+}
+
+export function ShortcutsDemo() {
+  return (
+    <NepaliDateRangePicker shortcuts disabled={(date) => date > new Date()} />
+  )
 }
 
 export function FiscalYearDemo() {
@@ -241,5 +252,84 @@ export function LimitsDemo() {
         { dayOfWeek: [6] },
       ]}
     />
+  )
+}
+
+const STUDENTS = [
+  { value: "101", label: "सीता श्रेष्ठ", description: "कक्षा ५, रोल नं. १" },
+  { value: "102", label: "राम बहादुर थापा", description: "कक्षा ५, रोल नं. २" },
+  { value: "103", label: "अनिता श्रेष्ठ", description: "कक्षा ६, रोल नं. ४" },
+  { value: "104", label: "दीपक लिम्बू", description: "कक्षा ६, रोल नं. ७" },
+  { value: "105", label: "पूजा पौडेल", description: "कक्षा ७, रोल नं. ३" },
+  { value: "106", label: "कृष्ण खतिवडा", description: "कक्षा ७, रोल नं. ९" },
+  { value: "107", label: "फूलमाया तामाङ", description: "कक्षा ८, रोल नं. ५" },
+  { value: "108", label: "विष्णु क्षेत्री", description: "कक्षा ८, रोल नं. ६" },
+]
+
+export function SearchDemo() {
+  const [student, setStudent] = React.useState<string>()
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="student">Student</FieldLabel>
+      <NepaliSearch
+        id="student"
+        options={STUDENTS}
+        value={student}
+        onValueChange={setStudent}
+        placeholder="Try “shrestha” or “pooja”"
+      />
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {student ? `Your code gets "${student}".` : "No student picked yet."}
+      </p>
+    </Field>
+  )
+}
+
+const PRODUCTS = [
+  { value: "rice", label: "चामल", description: "रु. २,१५० प्रति बोरा", keywords: ["rice"] },
+  { value: "lentils", label: "मुसुरो दाल", description: "रु. १८५ प्रति के.जी.", keywords: ["lentils", "daal"] },
+  { value: "oil", label: "तोरीको तेल", description: "रु. ३२० प्रति लिटर", keywords: ["mustard oil"] },
+  { value: "salt", label: "नुन", description: "रु. ३० प्रति पाकेट", keywords: ["salt"] },
+  { value: "tea", label: "चियापत्ती", description: "सकियो", keywords: ["tea"], disabled: true },
+]
+
+export function ProductSearchDemo() {
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="product">सामान</FieldLabel>
+      <NepaliSearch id="product" locale="ne" options={PRODUCTS} />
+    </Field>
+  )
+}
+
+export function NameDemo() {
+  const [name, setName] = React.useState<NepaliName>({ en: "", ne: "" })
+  return (
+    <div className="w-full max-w-lg space-y-14">
+      <NepaliNameInput
+        value={name}
+        onValueChange={setName}
+        placeholders={{ en: "Sita Shrestha", ne: "सीता श्रेष्ठ" }}
+        autoComplete="off"
+      />
+      <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
+        {name.en || name.ne
+          ? `Your code gets { en: "${name.en}", ne: "${name.ne}" }.`
+          : "No name yet."}
+      </p>
+    </div>
+  )
+}
+
+export function FatherNameDemo() {
+  return (
+    <div className="w-full max-w-lg">
+      <NepaliNameInput
+        locale="ne"
+        name="father"
+        labels={{ en: "बुबाको नाम (अङ्ग्रेजीमा)", ne: "बुबाको नाम (नेपालीमा)" }}
+        autoComplete="off"
+      />
+    </div>
   )
 }

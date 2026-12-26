@@ -52,6 +52,8 @@
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
@@ -82,6 +84,8 @@
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
@@ -172,6 +176,52 @@
       ]
     },
     {
+      "name": "nepali-name-input",
+      "type": "registry:ui",
+      "title": "Nepali Name Input",
+      "description": "A name in English and Nepali. Type it in English and the Nepali is written beside it.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["input", "input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-name-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-search",
+      "type": "registry:ui",
+      "title": "Nepali Search",
+      "description": "Searchable dropdown that finds Nepali names by their English spelling, and the other way round.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-search.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-display",
+      "type": "registry:ui",
+      "title": "Nepali Display",
+      "description": "Shows BS dates, relative times and rupee amounts with lakh and crore, in English or Nepali.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",
@@ -180,6 +230,7 @@
       "registryDependencies": ["button", "field", "input", "input-group", "native-select", "popover"],
       "files": [
         { "path": "src/registry/nepali/blocks/nepali-application-form.tsx", "type": "registry:component" },
+        { "path": "src/registry/nepali/ui/nepali-name-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
@@ -191,6 +242,8 @@
         { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },

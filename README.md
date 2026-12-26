@@ -25,6 +25,9 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-amount-input` | `NepaliAmountInput` for rupees, with lakh and crore commas, and functions for formatting and words |
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
+| `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
+| `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
+| `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
@@ -48,6 +51,7 @@ const [date, setDate] = React.useState<Date>()
 <NepaliDatePicker value={date} onValueChange={setDate} />
 <NepaliDatePicker locale="ne" captionLayout="dropdown" />
 <NepaliDatePicker disabled={(date) => date > new Date()} />
+<NepaliDateRangePicker shortcuts /> // this month, last 30 days, this fiscal year
 ```
 
 These go in a client component (`"use client"`). For limits based on today, pass a function as above: `disabled={{ after: new Date() }}` reads the clock while the page is prerendered, which stops `next build` in projects with `cacheComponents` on, the default for new Next.js apps.
@@ -113,6 +117,23 @@ const [text, setText] = React.useState("")
 
 toNepaliText("mero naam sita ho") // "मेरो नाम सीता हो"
 suggestWords("thulo")             // ["ठूलो", "थुलो", "ठुलो"]
+```
+
+```tsx
+import { NepaliNameInput } from "@/components/ui/nepali-name-input"
+import { NepaliSearch } from "@/components/ui/nepali-search"
+
+<NepaliNameInput name="father" /> // sends father-en and father-ne
+<NepaliSearch options={["सीता श्रेष्ठ", "राम थापा"]} /> // "shrestha" finds the first
+```
+
+```tsx
+import { NepaliAmount, NepaliDate } from "@/components/ui/nepali-display"
+import { NepaliRelativeTime } from "@/components/ui/nepali-relative-time"
+
+<NepaliDate value="2024-04-27" locale="ne" />    // २०८१ वैशाख १५
+<NepaliRelativeTime value={paidAt} locale="ne" /> // ३ दिन अघि
+<NepaliAmount value={1234567} compact />         // Rs. 12.35 lakh
 ```
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.

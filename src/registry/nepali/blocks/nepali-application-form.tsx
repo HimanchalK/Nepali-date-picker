@@ -13,17 +13,16 @@ import {
   formatShortAddress,
   type NepaliAddress,
 } from "@/registry/nepali/lib/nepali-address"
-import { followText } from "@/registry/nepali/lib/nepali-text"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
+import { NepaliNameInput } from "@/registry/nepali/ui/nepali-name-input"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
 const TEXT = {
   en: {
-    nameEn: "Full name in English",
-    nameNe: "Full name in Nepali",
+    name: { en: "Full name in English", ne: "Full name in Nepali" },
     birthDate: "Date of birth (BS)",
     phone: "Mobile number",
     address: "Permanent address",
@@ -33,8 +32,7 @@ const TEXT = {
     reset: "Clear",
   },
   ne: {
-    nameEn: "पूरा नाम (अङ्ग्रेजीमा)",
-    nameNe: "पूरा नाम (नेपालीमा)",
+    name: { en: "पूरा नाम (अङ्ग्रेजीमा)", ne: "पूरा नाम (नेपालीमा)" },
     birthDate: "जन्म मिति (वि.सं.)",
     phone: "मोबाइल नम्बर",
     address: "स्थायी ठेगाना",
@@ -98,33 +96,16 @@ export function NepaliApplicationForm({
   return (
     <form lang={locale} onReset={handleReset} {...props}>
       <FieldGroup>
+        <NepaliNameInput
+          name="name"
+          labels={text.name}
+          placeholders={{ ne: "hari bahadur thapa" }}
+          locale={locale}
+          value={name}
+          onValueChange={setName}
+          required
+        />
         <div className="grid gap-x-4 gap-y-7 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor={`${id}-name-en`}>{text.nameEn}</FieldLabel>
-            <Input
-              id={`${id}-name-en`}
-              name="name-en"
-              autoComplete="name"
-              value={name.en}
-              onChange={(event) => {
-                const en = event.target.value
-                setName({ en, ne: followText(name.ne, name.en, en) })
-              }}
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={`${id}-name-ne`}>{text.nameNe}</FieldLabel>
-            <NepaliTextInput
-              id={`${id}-name-ne`}
-              name="name-ne"
-              locale={locale}
-              value={name.ne}
-              onValueChange={(ne) => setName((name) => ({ ...name, ne }))}
-              placeholder="hari bahadur thapa"
-              required
-            />
-          </Field>
           <Field>
             <FieldLabel htmlFor={`${id}-birth-date`}>
               {text.birthDate}

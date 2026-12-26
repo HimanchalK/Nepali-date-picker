@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
+import { DisplayDemo } from "@/components/docs/display-demo"
 import { Value, dateCode as code } from "@/components/home/value"
 import { CopyButton } from "@/components/site/copy-button"
 import { addCommand } from "@/lib/site"
@@ -21,7 +22,12 @@ import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import { NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
+import {
+  NepaliNameInput,
+  type NepaliName,
+} from "@/registry/nepali/ui/nepali-name-input"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
+import { NepaliSearch } from "@/registry/nepali/ui/nepali-search"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
 type Locale = "en" | "ne"
@@ -43,6 +49,16 @@ const LEAVE = {
 }
 const FISCAL_YEAR = getFiscalPeriod("year", 2083)!
 const POKHARA = { province: 4, district: 38, municipality: 414, ward: 6 }
+
+const STUDENTS = [
+  "सीता श्रेष्ठ",
+  "राम बहादुर थापा",
+  "अनिता श्रेष्ठ",
+  "दीपक लिम्बू",
+  "पूजा पौडेल",
+  "कृष्ण खतिवडा",
+  "फूलमाया तामाङ",
+]
 
 const Settings = React.createContext<{
   locale: Locale
@@ -130,11 +146,11 @@ function FieldCard({
   return (
     <section
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card",
+        "flex min-w-0 flex-col rounded-xl border bg-card",
         className
       )}
     >
-      <div className="squared flex flex-1 flex-col justify-center border-b p-4 sm:p-6 [&_[data-slot=input-group]]:bg-card [&_[data-slot=native-select]]:bg-card">
+      <div className="squared flex flex-1 flex-col justify-center rounded-t-[inherit] border-b p-4 sm:p-6 [&_[data-slot=input-group]]:bg-card [&_[data-slot=native-select]]:bg-card">
         {children}
         {value && <Value>{value}</Value>}
       </div>
@@ -175,6 +191,11 @@ export function FieldGrid() {
   )
   const [address, setAddress] = React.useState<NepaliAddress>(POKHARA)
   const [amount, setAmount] = React.useState<number | undefined>(150000)
+  const [fullName, setFullName] = React.useState<NepaliName>({
+    en: "Sita Shrestha",
+    ne: "सीता श्रेष्ठ",
+  })
+  const [student, setStudent] = React.useState<string>()
   const [phone, setPhone] = React.useState<string | undefined>("+9779841234567")
 
   return (
@@ -318,6 +339,48 @@ export function FieldGrid() {
           onValueChange={setPhone}
           className="h-11"
         />
+      </FieldCard>
+      <FieldCard
+        title="Search"
+        className="lg:col-span-3"
+        href="search"
+        text="Type “shrestha” or “pooja” to find a Nepali name in your list."
+        value={student ? `"${student}"` : "undefined"}
+      >
+        <Label htmlFor="home-search" lang={locale}>
+          {ne ? "विद्यार्थी" : "Student"}
+        </Label>
+        <NepaliSearch
+          id="home-search"
+          locale={locale}
+          options={STUDENTS}
+          value={student}
+          onValueChange={setStudent}
+          className="[&_[data-slot=input-group]]:h-11"
+        />
+      </FieldCard>
+      <FieldCard
+        title="Name"
+        className="lg:col-span-3"
+        href="name-input"
+        text="Type the English name and the Nepali is written beside it."
+        value={`{ en: "${fullName.en}", ne: "${fullName.ne}" }`}
+      >
+        <NepaliNameInput
+          locale={locale}
+          value={fullName}
+          onValueChange={setFullName}
+          autoComplete="off"
+          className="[&_[data-slot=input-group]]:h-11 [&_[data-slot=input]]:h-11 [&_[data-slot=input]]:bg-card"
+        />
+      </FieldCard>
+      <FieldCard
+        title="Display"
+        className="md:col-span-2 lg:col-span-6"
+        href="display"
+        text="BS dates, times that keep up with the clock, and lakh and crore, for tables."
+      >
+        <DisplayDemo locale={locale} />
       </FieldCard>
     </div>
   )

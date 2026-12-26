@@ -22,6 +22,7 @@ import {
   BS_MIN_YEAR,
   convertBSToAD,
   formatBSDate,
+  inTimeZone,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
@@ -266,9 +267,14 @@ function Calendar({
   components,
   formatters,
   labels,
+  timeZone,
   ...props
 }: NepaliCalendarProps) {
   const isNepali = locale === "ne"
+  // Only today depends on the time zone. DayPicker would also move the chosen
+  // day, a local midnight, to the day it is in that zone.
+  const [now] = React.useState(() => new Date())
+  const today = timeZone ? inTimeZone(now, timeZone) : undefined
   // With a year dropdown, DayPicker picks its own default (the last 100 years).
   const hasYearDropdown =
     props.captionLayout === "dropdown" ||
@@ -279,6 +285,7 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays
+      today={today}
       startMonth={hasYearDropdown ? undefined : FIRST_MONTH}
       endMonth={hasYearDropdown ? undefined : LAST_MONTH}
       {...(props as DayPickerProps)}

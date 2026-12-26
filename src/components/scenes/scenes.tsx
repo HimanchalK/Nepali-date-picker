@@ -10,13 +10,20 @@ import {
   DISTRICTS,
   PROVINCES,
 } from "@/registry/nepali/lib/nepali-address"
-import { amountInWords, groupDigits } from "@/registry/nepali/lib/nepali-amount"
+import {
+  amountInWords,
+  formatAmount,
+  formatCompactAmount,
+  groupDigits,
+} from "@/registry/nepali/lib/nepali-amount"
 import {
   convertBSToAD,
   formatBSDate,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
+import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
+import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
 
 /*
@@ -394,6 +401,105 @@ function PhoneScene({ step }: SceneProps) {
   )
 }
 
+const FULL_NAME = "Sita Shrestha"
+
+function NameScene({ step }: SceneProps) {
+  const typed = FULL_NAME.slice(0, step)
+  return (
+    <Hang>
+      <div className="flex w-[17em] flex-col gap-[0.9em]">
+        <div className={cn(PAPER, "px-[1.2em] pt-[1em] pb-[0.7em]")}>
+          <p className="text-[0.85em] text-muted-foreground">English</p>
+          <p className="h-[1.2em] text-[1.9em] leading-tight font-semibold whitespace-pre">
+            {typed}
+            <Caret />
+          </p>
+        </div>
+        <div className="rounded-[0.6em] bg-card px-[1.2em] pt-[0.8em] pb-[0.6em] text-card-foreground">
+          <p lang="ne" className="text-[0.85em] text-muted-foreground">
+            नेपाली
+          </p>
+          <p lang="ne" className="h-[1.3em] text-[2.1em] leading-tight font-bold">
+            {typed.trim() && toNepaliText(typed.trim().toLowerCase())}
+          </p>
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
+const LOOKED_FOR = "shrestha"
+const NAMES = ["सीता श्रेष्ठ", "राम थापा", "अनिता श्रेष्ठ", "दीपक राई"]
+
+function SearchScene({ step }: SceneProps) {
+  const query = LOOKED_FOR.slice(0, step)
+  const found = searchNepali(
+    NAMES.map((label) => ({ value: label, label })),
+    query
+  ).map(({ label }) => label)
+  return (
+    <Hang>
+      <div className={cn(PAPER, "w-[16em] overflow-hidden")}>
+        <p className="border-b px-[0.9em] pt-[0.75em] pb-[0.5em] text-[1.4em] leading-none font-medium">
+          {query}
+          <Caret />
+        </p>
+        <div lang="ne" className="px-[0.5em] py-[0.4em]">
+          {NAMES.map((name) => (
+            <p
+              key={name}
+              className={cn(
+                "grid text-[1.25em] leading-none transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+                found.includes(name)
+                  ? "grid-rows-[1fr]"
+                  : "grid-rows-[0fr] opacity-0"
+              )}
+            >
+              <span className="overflow-hidden">
+                <span
+                  className={cn(
+                    "block rounded-[0.3em] px-[0.6em] pt-[0.45em] pb-[0.25em]",
+                    query && name === found[0] && "bg-accent font-medium"
+                  )}
+                >
+                  {name}
+                </span>
+              </span>
+            </p>
+          ))}
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
+const SHOWN: [label: string, text: string][] = [
+  ["मिति", formatBSDate(convertBSToAD({ year: 2083, month: 8, day: 8 }), "PPP", "ne")],
+  ["तिरेको", formatRelativeTime("2026-12-23", { now: "2026-12-26", locale: "ne" })],
+  ["रकम", `रु. ${formatAmount(1234567, "ne")}`],
+  ["जम्मा", `रु. ${formatCompactAmount(1234567, "ne")}`],
+]
+
+function DisplayScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "w-[17em] px-[1.2em] pt-[0.7em] pb-[0.5em]")}>
+        {SHOWN.map(([label, text], i) => (
+          <div
+            key={label}
+            className="flex h-[2.15em] items-center justify-between not-first:border-t"
+          >
+            <span className="text-muted-foreground">{label}</span>
+            <Appear when={i < step} className="text-[1.3em] leading-none font-semibold">
+              {text}
+            </Appear>
+          </div>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -480,6 +586,9 @@ export const SCENES = {
   "fiscal-year-picker": scene(FiscalScene, 14, 150),
   "date-input": scene(DateInputScene, TYPED_DATE.length + 2, 260),
   "phone-input": scene(PhoneScene, NUMBER.length + 2, 200),
+  "name-input": scene(NameScene, FULL_NAME.length + 1, 200),
+  search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
+  display: scene(DisplayScene, SHOWN.length + 1, 600),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

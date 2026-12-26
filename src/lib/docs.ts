@@ -87,6 +87,21 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Text input",
         "Type romanized Nepali on any keyboard and get Devanagari, with spellings to choose from."
       ),
+      component(
+        "name-input",
+        "Name input",
+        "A name in English and Nepali side by side. Type the English, and the Nepali is written for you."
+      ),
+      component(
+        "search",
+        "Search",
+        "A dropdown that finds श्रेष्ठ when you type “shrestha”, in any list you give it."
+      ),
+      component(
+        "display",
+        "Display",
+        "Show BS dates, “३ दिन अघि” and lakh and crore amounts in tables, cards and text."
+      ),
     ],
   },
   {

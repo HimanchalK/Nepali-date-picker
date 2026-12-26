@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 import { isSameDay } from "date-fns"
 import { ChevronDownIcon } from "lucide-react"
-import type { DateRange } from "react-day-picker"
+import { dateMatchModifiers, type DateRange } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -12,7 +12,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import { formatBSDate, inTimeZone } from "@/registry/nepali/lib/nepali-date"
+import {
+  RANGE_PRESETS,
+  getPresetRange,
+  trimRange,
+  type NepaliDateRange,
+  type RangePreset,
+} from "@/registry/nepali/lib/nepali-date-ranges"
 import {
   NepaliCalendar,
   type NepaliCalendarProps,
@@ -55,7 +62,20 @@ type PickerProps<T> = Omit<
 }
 
 export type NepaliDatePickerProps = PickerProps<Date>
-export type NepaliDateRangePickerProps = PickerProps<DateRange>
+
+/** A range of your own, worked out when the calendar opens. */
+export interface RangeShortcut {
+  label: string
+  range: (today: Date) => NepaliDateRange | null
+}
+
+export type NepaliDateRangePickerProps = PickerProps<DateRange> & {
+  /**
+   * Ranges to choose with one click. `true` offers this month, the last 30 days
+   * and this fiscal year. Or list presets, and ranges of your own.
+   */
+  shortcuts?: boolean | readonly (RangePreset | RangeShortcut)[]
+}
 
 export function NepaliDatePicker(props: NepaliDatePickerProps) {
   const {
@@ -164,6 +184,70 @@ function useIsNarrow() {
   )
 }
 
+const DEFAULT_SHORTCUTS: RangePreset[] = [
+  "this-month",
+  "last-30-days",
+  "this-fiscal-year",
+]
+
+/** Beside the calendar, or above it on a narrow screen. Only rendered in an open popover. */
+function Shortcuts({
+  shortcuts,
+  range,
+  onSelect,
+  calendarProps: { locale = "en", disabled, today: givenToday, timeZone },
+}: {
+  shortcuts: readonly (RangePreset | RangeShortcut)[]
+  range?: DateRange
+  onSelect: (range: NepaliDateRange) => void
+  calendarProps: Pick<
+    NepaliCalendarProps,
+    "locale" | "disabled" | "today" | "timeZone"
+  >
+}) {
+  const [now] = React.useState(() => new Date())
+  const today = givenToday ?? (timeZone ? inTimeZone(now, timeZone) : now)
+  return (
+    <div
+      role="group"
+      aria-label={locale === "ne" ? "छोटो बाटो" : "Shortcuts"}
+      className="flex flex-wrap gap-1 border-b p-1.5 lg:w-40 lg:flex-col lg:flex-nowrap lg:border-r lg:border-b-0"
+    >
+      {shortcuts.map((shortcut) => {
+        const isPreset = typeof shortcut === "string"
+        const label = isPreset ? RANGE_PRESETS[shortcut][locale] : shortcut.label
+        const whole = isPreset
+          ? getPresetRange(shortcut, today)
+          : shortcut.range(today)
+        const days =
+          whole &&
+          trimRange(whole, (date) =>
+            Boolean(disabled && dateMatchModifiers(date, disabled))
+          )
+        const isChosen =
+          range?.from && range.to && days
+            ? isSameDay(range.from, days.from) && isSameDay(range.to, days.to)
+            : false
+        return (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={isChosen}
+            disabled={!days}
+            onClick={() => days && onSelect(days)}
+            className={cn(
+              buttonVariants({ variant: isChosen ? "secondary" : "ghost" }),
+              "h-9 justify-start px-2.5 font-normal"
+            )}
+          >
+            {label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
   const isNarrow = useIsNarrow()
   const {
@@ -177,6 +261,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
     placeholder = locale === "ne" ? "मिति छान्नुहोस्" : "Pick a date",
     dateFormat = "LLL dd, y",
     className,
+    shortcuts = false,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledby,
     "aria-describedby": ariaDescribedby,
@@ -240,17 +325,30 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
         className={POPOVER_CLASS}
         align="start"
       >
-        <NepaliCalendar
-          defaultMonth={range?.from}
-          {...calendarProps}
-          // Phones have room for one month; the arrows still reach the rest.
-          numberOfMonths={isNarrow ? 1 : (calendarProps.numberOfMonths ?? 2)}
-          locale={locale}
-          mode="range"
-          required
-          selected={range}
-          onSelect={setRange}
-        />
+        <div className="flex flex-col lg:flex-row">
+          {shortcuts && (
+            <Shortcuts
+              shortcuts={shortcuts === true ? DEFAULT_SHORTCUTS : shortcuts}
+              range={range}
+              onSelect={(next) => {
+                setRange(next)
+                setOpen(false)
+              }}
+              calendarProps={{ ...calendarProps, locale }}
+            />
+          )}
+          <NepaliCalendar
+            defaultMonth={range?.from}
+            {...calendarProps}
+            // Phones have room for one month; the arrows still reach the rest.
+            numberOfMonths={isNarrow ? 1 : (calendarProps.numberOfMonths ?? 2)}
+            locale={locale}
+            mode="range"
+            required
+            selected={range}
+            onSelect={setRange}
+          />
+        </div>
         {range?.from && !required && (
           <ClearButton
             locale={locale}

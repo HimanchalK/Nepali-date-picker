@@ -1,4 +1,4 @@
-import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, TimeDemo } from "@/components/docs/demos"
+import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, ShortcutsDemo, TimeDemo } from "@/components/docs/demos"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -45,6 +45,21 @@ const [range, setRange] = React.useState<DateRange>()
 <NepaliDateRangePicker value={range} onValueChange={setRange} />`}>
 <RangeDemo />
 </Example>
+<Heading>Range shortcuts</Heading>
+<Text>For reports. <code>shortcuts</code> offers this month, the last 30 days and this fiscal year, all in BS. Days that are <code>disabled</code> are left off, so here “this month” ends today.</Text>
+<Example code={`<NepaliDateRangePicker
+  shortcuts
+  disabled={(date) => date > new Date()}
+/>`}>
+<ShortcutsDemo />
+</Example>
+<Text>Or list the ones you want: <code>today</code>, <code>yesterday</code>, <code>last-7-days</code>, <code>last-30-days</code>, <code>this-month</code>, <code>last-month</code>, <code>this-fiscal-year</code>, <code>last-fiscal-year</code>, and your own.</Text>
+<CodeBlock code={`const TERM = {
+  label: "First term",
+  range: () => ({ from: parseBSDate("2083-01-05")!, to: parseBSDate("2083-04-30")! }),
+}
+
+<NepaliDateRangePicker shortcuts={["last-month", "last-fiscal-year", TERM]} />`} />
 <Heading>Date of birth</Heading>
 <Text>Use dropdowns to jump to a month and year.</Text>
 <Example code={`<Field>
@@ -115,6 +130,11 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
               "dateFormat",
               "string",
               'date-fns tokens for the button text, shown in BS. Defaults to "PPP" ("LLL dd, y" for ranges).',
+            ],
+            [
+              "shortcuts",
+              "boolean | (preset | { label, range })[]",
+              "NepaliDateRangePicker only: ranges to choose with one click.",
             ],
             ["placeholder", "string", "Button text when there is no date."],
             ["className", "string", "Classes for the button."],

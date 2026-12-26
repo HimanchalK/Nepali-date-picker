@@ -88,6 +88,30 @@ export function convertBSToAD({ year, month, day }: BSDate): Date | null {
   return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate())
 }
 
+/**
+ * The date and time on a clock in that time zone, as a local Date: what
+ * `formatBSDate` needs to show a moment as people there would write it.
+ */
+export function inTimeZone(moment: Date, timeZone: string): Date {
+  const parts: Record<string, number> = {}
+  for (const { type, value } of new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    calendar: "gregory",
+    numberingSystem: "latn",
+    hourCycle: "h23",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+  }).formatToParts(moment)) {
+    parts[type] = Number(value)
+  }
+  const { year, month, day, hour, minute, second } = parts
+  return new Date(year, month - 1, day, hour, minute, second)
+}
+
 /** Number of days in a BS month, or null for an unknown year or month. */
 export function getDaysInBSMonth(year: number, month: number): number | null {
   return BS_MONTH_DAYS[year - BS_MIN_YEAR]?.[month] ?? null
