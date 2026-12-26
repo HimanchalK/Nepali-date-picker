@@ -22,6 +22,7 @@ import {
 } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
+import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -130,6 +131,38 @@ export function PhoneDemo() {
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {phone ? `Your code gets ${phone}.` : "No complete number yet."}
       </p>
+    </Field>
+  )
+}
+
+export function AddressSearchDemo() {
+  return (
+    <div className="w-full max-w-lg">
+      <NepaliAddressPicker search />
+    </div>
+  )
+}
+
+export function TextDemo() {
+  const [name, setName] = React.useState("")
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="full-name">Full name in Nepali</FieldLabel>
+      <NepaliTextInput
+        id="full-name"
+        value={name}
+        onValueChange={setName}
+        placeholder="sita kumari shrestha"
+      />
+    </Field>
+  )
+}
+
+export function TextAreaDemo() {
+  return (
+    <Field className="max-w-md">
+      <FieldLabel htmlFor="message">सन्देश</FieldLabel>
+      <NepaliTextInput id="message" locale="ne" rows={4} />
     </Field>
   )
 }

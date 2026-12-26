@@ -17,12 +17,18 @@ const ITEMS = (
     ["address-picker", "Address picker", "nepali-address-picker", "Province, district, municipality and ward, and their names in both languages."],
     ["amount-input", "Amount input", "nepali-amount-input", "Rupee input, and functions for commas and amounts in words."],
     ["phone-input", "Phone input", "nepali-phone-input", "Mobile and landline numbers, and functions to read and format them."],
+    ["text-input", "Text input", "nepali-text-input", "Romanized Nepali to Devanagari as you type, and functions for it."],
   ] as const
 ).map(([slug, title, item, contents]): [React.ReactNode, string, string] => [
   <Link key={slug} href={`/docs/components/${slug}`} className="rounded-sm font-sans text-[0.9375rem] underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">{title}</Link>,
   item,
   contents,
 ]).concat([
+  [
+    <Link key="application-form" href="/docs/blocks/application-form" className="rounded-sm font-sans text-[0.9375rem] underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">Application form</Link>,
+    "nepali-application-form",
+    "A whole form, with six of the fields in it.",
+  ],
   [
     <Link key="date-functions" href="/docs/date-functions" className="rounded-sm font-sans text-[0.9375rem] underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">Date functions</Link>,
     "nepali-date",

@@ -40,7 +40,7 @@ type PickerProps<T> = Omit<
   /** Stops a form from submitting without a date, and removes "Clear". */
   required?: boolean
   /** Controls the picker. Pass undefined for "no date". */
-  value?: T
+  value?: T | null
   defaultValue?: T
   onValueChange?: (value: T | undefined) => void
   placeholder?: string
@@ -48,6 +48,9 @@ type PickerProps<T> = Omit<
   dateFormat?: string
   /** Classes for the trigger button. */
   className?: string
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-describedby"?: string
   "aria-invalid"?: boolean
 }
 
@@ -66,16 +69,21 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
     placeholder = locale === "ne" ? "मिति छान्नुहोस्" : "Pick a date",
     dateFormat = "PPP",
     className,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
+  const valueId = React.useId()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = useValue(
     "value" in props,
     value,
     defaultValue,
-    onValueChange
+    onValueChange,
+    triggerRef
   )
 
   return (
@@ -83,6 +91,10 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        // A label replaces the text of a button, so read the date after it.
+        aria-describedby={cn(valueId, ariaDescribedby)}
         aria-invalid={ariaInvalid}
         disabled={calendarProps.disabled === true}
         data-empty={!date}
@@ -93,7 +105,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
         )}
       >
         <DateLeaf date={date} locale={locale} />
-        <span className="truncate">
+        <span id={valueId} className="truncate">
           {date ? formatBSDate(date, dateFormat, locale) : placeholder}
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />
@@ -137,7 +149,23 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
   )
 }
 
+const NARROW = "(max-width: 767px)"
+
+/** Whether the window is a phone's. Hiding a month in CSS would trap the arrow keys. */
+function useIsNarrow() {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia?.(NARROW)
+      query?.addEventListener("change", onChange)
+      return () => query?.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia?.(NARROW).matches ?? false,
+    () => false
+  )
+}
+
 export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
+  const isNarrow = useIsNarrow()
   const {
     id,
     name,
@@ -149,16 +177,21 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
     placeholder = locale === "ne" ? "मिति छान्नुहोस्" : "Pick a date",
     dateFormat = "LLL dd, y",
     className,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
+  const valueId = React.useId()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const [open, setOpen] = React.useState(false)
   const [range, setRange] = useValue(
     "value" in props,
     value,
     defaultValue,
-    onValueChange
+    onValueChange,
+    triggerRef
   )
 
   return (
@@ -166,6 +199,10 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        // A label replaces the text of a button, so read the date after it.
+        aria-describedby={cn(valueId, ariaDescribedby)}
         aria-invalid={ariaInvalid}
         disabled={calendarProps.disabled === true}
         data-empty={!range?.from}
@@ -176,7 +213,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
         )}
       >
         <DateLeaf date={range?.from} locale={locale} />
-        <span className="truncate">
+        <span id={valueId} className="truncate">
           {range?.from
             ? [range.from, range.to]
                 .filter((date) => date !== undefined)
@@ -205,13 +242,9 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
       >
         <NepaliCalendar
           defaultMonth={range?.from}
-          numberOfMonths={2}
           {...calendarProps}
-          classNames={{
-            // Phones have room for one month; the arrows still reach the rest.
-            month: "flex flex-col gap-3 max-md:not-first-of-type:hidden",
-            ...calendarProps.classNames,
-          }}
+          // Phones have room for one month; the arrows still reach the rest.
+          numberOfMonths={isNarrow ? 1 : (calendarProps.numberOfMonths ?? 2)}
           locale={locale}
           mode="range"
           required

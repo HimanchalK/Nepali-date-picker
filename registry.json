@@ -53,7 +53,8 @@
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ],
       "cssVars": {
         "theme": {
@@ -82,7 +83,8 @@
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ],
       "cssVars": {
         "theme": {
@@ -108,21 +110,25 @@
         { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
     },
     {
       "name": "nepali-address-picker",
       "type": "registry:ui",
       "title": "Nepali Address Picker",
-      "description": "Province, district, municipality and ward of Nepal, in English and Nepali.",
-      "dependencies": ["cn"],
-      "registryDependencies": ["native-select"],
+      "description": "Province, district, municipality and ward of Nepal, in English and Nepali, with a search by name.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["input-group", "native-select"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-address-search.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-address-search.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -134,7 +140,8 @@
       "registryDependencies": ["input-group"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -145,8 +152,68 @@
       "registryDependencies": ["input-group"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" }
+        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
+    },
+    {
+      "name": "nepali-text-input",
+      "type": "registry:ui",
+      "title": "Nepali Text Input",
+      "description": "Text field that turns romanized Nepali into Devanagari as you type.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-application-form",
+      "type": "registry:block",
+      "title": "Nepali Application Form",
+      "description": "Job application form with names in both scripts, date of birth, phone, address and salary.",
+      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
+      "registryDependencies": ["button", "field", "input", "input-group", "native-select", "popover"],
+      "files": [
+        { "path": "src/registry/nepali/blocks/nepali-application-form.tsx", "type": "registry:component" },
+        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-date-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-address-search.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-address-search.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
     }
   ]
 }

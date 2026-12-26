@@ -1,4 +1,4 @@
-import { AddressDemo, DistrictDemo } from "@/components/docs/demos"
+import { AddressDemo, AddressSearchDemo, DistrictDemo } from "@/components/docs/demos"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -11,13 +11,15 @@ const addressCode = `import {
   MUNICIPALITIES,
   PROVINCES,
   formatNepaliAddress,
+  formatShortAddress,
 } from "@/lib/nepali-address"
 
 const pokhara = MUNICIPALITIES.find(({ name }) => name.en === "Pokhara")
 // { id, district, wards: 33, name: { en, ne }, fullName: { en, ne } }
 
 formatNepaliAddress(address)       // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
-formatNepaliAddress(address, "ne") // "पोखरा महानगरपालिका-६, कास्की, गण्डकी प्रदेश"`
+formatNepaliAddress(address, "ne") // "पोखरा महानगरपालिका-६, कास्की, गण्डकी प्रदेश"
+formatShortAddress(address)        // "Pokhara-6, Kaski"`
 
 export default function Page() {
   return (
@@ -51,6 +53,11 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
           title: "Examples",
           content: (
             <>
+<Heading>Search</Heading>
+<Text>Finds a place by its name, in either script, and fills in the province and district. Add a number for the ward: try <code>birtamod 5</code> or <code>पोखरा ६</code>. Common spellings and small typing mistakes are forgiven.</Text>
+<Example code={`<NepaliAddressPicker search />`}>
+<AddressSearchDemo />
+</Example>
 <Heading>Stop at the district</Heading>
 <Text><code>smallest</code> can be a province, district, municipality or ward.</Text>
 <Example code={`<NepaliAddressPicker smallest="district" locale="ne" />`}>
@@ -75,6 +82,7 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
               "(value) => void",
               "Called on every choice, so the address is incomplete at first.",
             ],
+            ["search", "boolean", "Adds a field that finds a place by name."],
             [
               "smallest",
               '"province" | "district" | "municipality" | "ward"',

@@ -45,7 +45,7 @@ export interface NepaliFiscalYearPickerProps {
   /** Stops a form from submitting without a period, and removes "Clear". */
   required?: boolean
   /** Controls the picker. Pass undefined for "no period". */
-  value?: FiscalPeriod
+  value?: FiscalPeriod | null
   defaultValue?: FiscalPeriod
   onValueChange?: (value: FiscalPeriod | undefined) => void
   /** Smallest period on offer: "year" lists only fiscal years. */
@@ -84,7 +84,8 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
     "value" in props,
     value,
     defaultValue,
-    onValueChange
+    onValueChange,
+    triggerRef
   )
 
   const Panel = smallest === "year" ? YearList : YearSheet

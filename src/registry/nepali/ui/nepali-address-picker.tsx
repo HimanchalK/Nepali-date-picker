@@ -16,6 +16,8 @@ import {
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-address"
 import { openOnClick } from "@/registry/nepali/lib/open-on-click"
+import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
+import { NepaliAddressSearch } from "@/registry/nepali/ui/nepali-address-search"
 
 const LEVELS = ["province", "district", "municipality", "ward"] as const
 
@@ -49,10 +51,12 @@ const TEXT: Record<
 
 export interface NepaliAddressPickerProps {
   /** Controls the picker. Pass `{}` or undefined for "no address". */
-  value?: NepaliAddress
+  value?: NepaliAddress | null
   defaultValue?: NepaliAddress
   /** Called on every choice, so the address is incomplete at first. */
   onValueChange?: (value: NepaliAddress) => void
+  /** Adds a search field that finds a place by name and fills in the rest. */
+  search?: boolean
   /** The last field to show. "district" asks for a province and district. */
   smallest?: Level
   /**
@@ -69,6 +73,7 @@ export interface NepaliAddressPickerProps {
   className?: string
   "aria-label"?: string
   "aria-labelledby"?: string
+  "aria-describedby"?: string
   "aria-invalid"?: boolean
 }
 
@@ -105,6 +110,7 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
     value,
     defaultValue,
     onValueChange,
+    search,
     smallest = "ward",
     name,
     required,
@@ -114,12 +120,21 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
     className,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
   } = props
   const fieldId = React.useId()
   const [internal, setInternal] = React.useState(defaultValue)
   const address = ("value" in props ? value : internal) ?? {}
   const text = TEXT[locale]
+
+  // A reset empties the selects behind React's back, so render new ones.
+  const [resets, setResets] = React.useState(0)
+  const firstRef = React.useRef<HTMLSelectElement>(null)
+  useFormReset(firstRef, () => {
+    setInternal(defaultValue)
+    setResets((count) => count + 1)
+  })
 
   /** Keeps the choices above a field and drops those below it. */
   function choose(level: Level, choice: string) {
@@ -132,18 +147,43 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
     onValueChange?.(next)
   }
 
+  /** Takes a found address. If its ward is still to choose, goes there next. */
+  function fill(found: NepaliAddress) {
+    setInternal(found)
+    onValueChange?.(found)
+    if (smallest === "ward" && !found.ward) setGoToWard(true)
+  }
+
+  // Once the field is enabled, which takes the new address to be rendered.
+  const [goToWard, setGoToWard] = React.useState(false)
+  React.useEffect(() => {
+    if (!goToWard) return
+    document.getElementById(`${fieldId}-ward`)?.focus()
+    setGoToWard(false)
+  }, [goToWard, fieldId])
+
   return (
     <div
       id={id}
       role="group"
       aria-label={ariaLabelledby ? undefined : (ariaLabel ?? text.group)}
       aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       data-slot="address-picker"
       className={cn(
         "grid w-full gap-4 sm:grid-cols-2 [&_[data-slot=native-select-wrapper]]:w-full",
         className
       )}
     >
+      {search && smallest !== "province" && (
+        <NepaliAddressSearch
+          onSelect={fill}
+          smallest={smallest}
+          locale={locale}
+          disabled={disabled}
+          className="sm:col-span-2"
+        />
+      )}
       {LEVELS.slice(0, LEVELS.indexOf(smallest) + 1).map((level) => {
         const options = getOptions(level, address, locale)
         return (
@@ -155,6 +195,8 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
               {text.labels[level]}
             </label>
             <NativeSelect
+              key={resets}
+              ref={level === "province" ? firstRef : undefined}
               id={`${fieldId}-${level}`}
               name={name && `${name}-${level}`}
               value={address[level] ?? ""}

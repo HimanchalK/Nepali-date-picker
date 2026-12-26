@@ -68,6 +68,21 @@ export function formatWard(ward: number, locale: NepaliLocale = "en") {
     : String(ward)
 }
 
+const find = <T extends Place>(places: readonly T[], id?: number) =>
+  places.find((place) => place.id === id)
+
+/** The way people write it: "Birtamod-5, Jhapa", or "बिर्तामोड-५, झापा". */
+export function formatShortAddress(
+  { district, municipality, ward }: NepaliAddress,
+  locale: NepaliLocale = "en"
+): string {
+  let local = find(MUNICIPALITIES, municipality)?.name[locale]
+  if (local && ward) local += `-${formatWard(ward, locale)}`
+  return [local, find(DISTRICTS, district)?.name[locale]]
+    .filter(Boolean)
+    .join(", ")
+}
+
 /**
  * "Pokhara Metropolitan City-6, Kaski, Gandaki Province", or in Nepali
  * "पोखरा महानगरपालिका-६, कास्की, गण्डकी प्रदेश". Missing parts are left out.
@@ -76,9 +91,6 @@ export function formatNepaliAddress(
   { province, district, municipality, ward }: NepaliAddress,
   locale: NepaliLocale = "en"
 ): string {
-  const find = <T extends Place>(places: readonly T[], id?: number) =>
-    places.find((place) => place.id === id)
-
   let local = find(MUNICIPALITIES, municipality)?.fullName[locale]
   if (local && ward) local += `-${formatWard(ward, locale)}`
   const region = find(PROVINCES, province)?.name[locale]

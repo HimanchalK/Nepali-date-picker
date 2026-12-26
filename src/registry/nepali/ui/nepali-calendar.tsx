@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import {
   DayPicker,
+  useDayPicker,
   type CustomComponents,
   type DayPickerProps,
   type Labels,
@@ -121,6 +122,39 @@ function PenRing() {
   )
 }
 
+/**
+ * In a range, the days before and after a month are only there to be read. The
+ * month beside it usually has the same days, and those can be picked.
+ */
+function useIsReadOnly(outside: boolean) {
+  const { dayPickerProps } = useDayPicker()
+  return outside && dayPickerProps.mode === "range"
+}
+
+const Day: CustomComponents["Day"] = ({
+  day,
+  modifiers,
+  className,
+  ...props
+}) => {
+  const { classNames } = useDayPicker()
+  if (!useIsReadOnly(day.outside) || modifiers.hidden) {
+    return <td className={className} {...props} />
+  }
+  return (
+    <td
+      {...props}
+      className={cn(classNames.day, classNames.outside)}
+      aria-selected={undefined}
+      aria-disabled
+      data-selected={undefined}
+    />
+  )
+}
+
+const DAY_CLASS =
+  "relative flex h-(--cell-height) w-full items-center justify-center pb-1 text-lg leading-none group-data-[gregorian=false]/calendar:pb-0"
+
 const DayButton: CustomComponents["DayButton"] = ({
   day,
   modifiers,
@@ -133,12 +167,31 @@ const DayButton: CustomComponents["DayButton"] = ({
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
+  const gregorianDay = (
+    <span
+      aria-hidden
+      data-slot="gregorian-day"
+      className="absolute right-1 bottom-0.5 text-[0.625rem] font-normal text-muted-foreground group-data-[gregorian=false]/calendar:hidden"
+    >
+      {day.date.getDate()}
+    </span>
+  )
+  if (useIsReadOnly(modifiers.outside)) {
+    return (
+      <span className={cn(DAY_CLASS, "cursor-default text-muted-foreground")}>
+        {children}
+        {gregorianDay}
+      </span>
+    )
+  }
+
   const muted = modifiers.outside || modifiers.disabled
   return (
     <button
       ref={ref}
       className={cn(
-        "relative flex h-(--cell-height) w-full items-center justify-center pb-1 text-lg leading-none outline-none group-data-[gregorian=false]/calendar:pb-0 hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none",
+        DAY_CLASS,
+        "outline-none hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none",
         muted
           ? "text-muted-foreground"
           : day.date.getDay() === 6
@@ -152,13 +205,7 @@ const DayButton: CustomComponents["DayButton"] = ({
     >
       {modifiers.selected && !modifiers.range_middle && <PenRing />}
       {children}
-      <span
-        aria-hidden
-        data-slot="gregorian-day"
-        className="absolute right-1 bottom-0.5 text-[0.625rem] font-normal text-muted-foreground group-data-[gregorian=false]/calendar:hidden"
-      >
-        {day.date.getDate()}
-      </span>
+      {gregorianDay}
     </button>
   )
 }
@@ -195,7 +242,7 @@ const Select: CustomComponents["Select"] = (props) => (
   <select {...props} {...openOnClick} />
 )
 
-const COMPONENTS = { DayButton, MonthCaption, Chevron, Select }
+const COMPONENTS = { Day, DayButton, MonthCaption, Chevron, Select }
 
 /**
  * A Bikram Sambat calendar styled after the Nepali wall patro. Takes React

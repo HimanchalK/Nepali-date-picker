@@ -142,7 +142,7 @@ export const MUNICIPALITY_ROWS: [
   [32, 4, 3, 11, "Arjundhara", "अर्जुनधारा"],
   [39, 4, 4, 7, "Barhadashi", "बाह्रदशी"],
   [30, 4, 3, 10, "Bhadrapur", "भद्रपुर"],
-  [28, 4, 3, 10, "Birtamod", "विर्तामोड"],
+  [28, 4, 3, 10, "Birtamod", "बिर्तामोड"],
   [36, 4, 4, 7, "Buddha Shanti", "बुद्धशान्ति"],
   [29, 4, 3, 10, "Damak", "दमक"],
   [33, 4, 3, 9, "Gauradaha", "गौरादह"],

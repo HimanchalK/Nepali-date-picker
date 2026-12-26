@@ -22,6 +22,7 @@ import {
   parseBSDate,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
+import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
 import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
 import {
@@ -70,6 +71,9 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     locale = "en",
     placeholder = locale === "ne" ? "साल-महिना-गते" : "YYYY-MM-DD",
     className,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
@@ -80,11 +84,16 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   // Typed text, kept after blur only if it is not a date. Null shows the date.
   const [draft, setDraft] = React.useState<string | null>(null)
   const [typing, setTyping] = React.useState(false)
-  const date = "value" in props ? value : internal
+  const date = ("value" in props ? value : internal) ?? undefined
   const invalid = draft !== null && !typing && !date
 
   // Stops a plain form from submitting the text, as with a native date input.
   const inputRef = React.useRef<HTMLInputElement>(null)
+  useFormReset(inputRef, () => {
+    setInternal(defaultValue)
+    setDraft(null)
+    setTyping(false)
+  })
   React.useEffect(() => {
     inputRef.current?.setCustomValidity(
       !invalid
@@ -158,6 +167,9 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         required={required}
         autoComplete="off"
         placeholder={placeholder}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         aria-invalid={invalid || ariaInvalid}
         disabled={disabled === true}
         // The dashes are added, so a phone's number pad is enough.
@@ -203,6 +215,9 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
             align="end"
             alignOffset={-8}
             sideOffset={10}
+            // The addon focuses the text field when it is clicked, and hears of
+            // clicks in here too. The popover would lose the focus and close.
+            onClick={(event) => event.stopPropagation()}
           >
             <NepaliCalendar
               defaultMonth={date}

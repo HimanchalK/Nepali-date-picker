@@ -20,6 +20,7 @@ import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import { NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliFiscalYearPicker } from "@/registry/nepali/ui/nepali-fiscal-year-picker"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
+import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
 type Locale = "en" | "ne"
 
@@ -45,6 +46,8 @@ const Settings = React.createContext<{
   locale: Locale
   setLocale: (locale: Locale) => void
 }>({ locale: "ne", setLocale: () => {} })
+
+export const useLocale = () => React.use(Settings).locale
 
 export function Playground({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = React.useState<Locale>("ne")
@@ -207,6 +210,7 @@ function FieldCard({
 }
 
 export type FieldName =
+  | "text"
   | "input"
   | "range"
   | "fiscal"
@@ -222,6 +226,7 @@ export function FieldGrid({
 }) {
   const { locale } = React.use(Settings)
   const ne = locale === "ne"
+  const [name, setName] = React.useState("नमस्ते ")
   const [date, setDate] = React.useState<Date | undefined>(BIRTH_DATE)
   const [range, setRange] = React.useState<DateRange | undefined>(LEAVE)
   const [period, setPeriod] = React.useState<FiscalPeriod | undefined>(
@@ -233,6 +238,25 @@ export function FieldGrid({
 
   return (
     <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+      <FieldCard
+        title="Nepali text"
+        href="text-input"
+        text="Type “mero naam” on any keyboard. No special capitals."
+        value={`"${name}"`}
+        source={sources.text}
+        tone="rose"
+      >
+        <Label htmlFor="home-text" lang={locale}>
+          {ne ? "सन्देश" : "Message"}
+        </Label>
+        <NepaliTextInput
+          id="home-text"
+          locale={locale}
+          value={name}
+          onValueChange={setName}
+          className="h-11"
+        />
+      </FieldCard>
       <FieldCard
         title="Typed date"
         href="date-input"
@@ -319,7 +343,7 @@ export function FieldGrid({
       <FieldCard
         title="Address"
         href="address-picker"
-        text="7 provinces, 77 districts, 753 local levels, 6,743 wards."
+        text="Search 753 local levels by name, or choose step by step."
         value={`{ ${Object.entries(address)
           .map(([level, id]) => `${level}: ${id}`)
           .join(", ")} }`}
@@ -330,7 +354,8 @@ export function FieldGrid({
           locale={locale}
           value={address}
           onValueChange={setAddress}
-          className="[&_select]:h-11"
+          search
+          className="[&_[data-slot=input-group]]:h-11 [&_select]:h-11"
         />
       </FieldCard>
       <FieldCard

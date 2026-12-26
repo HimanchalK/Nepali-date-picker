@@ -1,6 +1,6 @@
 # Nepali UI
 
-Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker, and rupee and phone inputs.
+Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): a Nepali text input for any keyboard, Bikram Sambat (BS) date pickers, a fiscal year picker, a searchable address picker, and rupee and phone inputs.
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app).
 
@@ -24,6 +24,8 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-address-picker` | `NepaliAddressPicker` for province, district, municipality and ward, and the lists behind it |
 | `nepali-amount-input` | `NepaliAmountInput` for rupees, with lakh and crore commas, and functions for formatting and words |
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
+| `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
+| `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 
@@ -65,14 +67,16 @@ const [period, setPeriod] = React.useState<FiscalPeriod>() // { from: Date, to: 
 
 ```tsx
 import { NepaliAddressPicker } from "@/components/ui/nepali-address-picker"
-import { formatNepaliAddress } from "@/lib/nepali-address"
+import { formatNepaliAddress, formatShortAddress } from "@/lib/nepali-address"
 
 const [address, setAddress] = React.useState<NepaliAddress>({}) // ids
 
 <NepaliAddressPicker value={address} onValueChange={setAddress} />
+<NepaliAddressPicker search /> // "birtamod 5" fills in all four
 <NepaliAddressPicker smallest="district" locale="ne" />
 
 formatNepaliAddress(address) // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
+formatShortAddress(address)  // "Pokhara-6, Kaski"
 ```
 
 ```tsx
@@ -95,6 +99,20 @@ const [phone, setPhone] = React.useState<string>() // "+9779841234567"
 
 <NepaliPhoneInput value={phone} onValueChange={setPhone} />
 <NepaliPhoneInput landline />
+```
+
+```tsx
+import { NepaliTextInput } from "@/components/ui/nepali-text-input"
+import { suggestWords, toNepaliText } from "@/lib/nepali-text"
+
+const [text, setText] = React.useState("")
+
+<NepaliTextInput value={text} onValueChange={setText} />
+<NepaliTextInput rows={4} />
+<NepaliTextInput defaultScript="layout" /> // Romanized Unicode keyboard layout
+
+toNepaliText("mero naam sita ho") // "मेरो नाम सीता हो"
+suggestWords("thulo")             // ["ठूलो", "थुलो", "ठुलो"]
 ```
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.

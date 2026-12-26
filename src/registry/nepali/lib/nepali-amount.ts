@@ -40,7 +40,7 @@ export function formatAmount(
 export function cleanAmount(text: string): string | null {
   const plain = text
     .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
-    .replace(/^\s*(rs|npr|रु|रू)\.?/i, "")
+    .replace(/^\s*(nrs|rs|npr|₨|रु|रू)\.?/i, "")
     .replace(/\/[-=]\s*$/, "") // the "/-" written after an amount on a bill
     .replace(/[,\s]/g, "")
   if (!/^\d*(\.\d{0,2})?$/.test(plain)) return null

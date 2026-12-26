@@ -241,7 +241,36 @@ describe("NepaliDateRangePicker", () => {
   })
 })
 
+describe("days outside the month", () => {
+  const outside = () => document.querySelector<HTMLElement>('[data-outside][data-day="2081-02-01"]')!
+
+  it("are only shown in a range", () => {
+    const onSelect = jest.fn()
+    render(<NepaliCalendar mode="range" numberOfMonths={2} defaultMonth={bs(2081, 1, 1)} selected={{ from: bs(2081, 1, 30), to: bs(2081, 2, 3) }} onSelect={onSelect} />)
+    expect(outside()).toHaveTextContent("1")
+    expect(within(outside()).queryByRole("button")).toBeNull()
+    expect(outside()).not.toHaveAttribute("aria-selected")
+    fireEvent.click(outside().firstElementChild!)
+    expect(onSelect).not.toHaveBeenCalled()
+    fireEvent.click(day(/Jestha 1st, 2081/))
+    expect(onSelect).toHaveBeenCalledTimes(1)
+  })
+
+  it("can be picked as a single date", () => {
+    render(<NepaliCalendar mode="single" defaultMonth={bs(2081, 1, 1)} />)
+    expect(within(outside()).getByRole("button")).toBeEnabled()
+  })
+})
+
 describe("NepaliDateInput", () => {
+  it("keeps the calendar open when its month list is clicked", () => {
+    render(<NepaliDateInput captionLayout="dropdown" />)
+    fireEvent.click(screen.getByRole("button", { name: "Select date" }))
+    fireEvent.click(screen.getAllByRole("combobox")[0])
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+    expect(document.querySelector("[data-slot=input-group-control]")).not.toHaveFocus()
+  })
+
   it.each([
     ["2082", "2082-"],
     ["20820", "2082-0"],

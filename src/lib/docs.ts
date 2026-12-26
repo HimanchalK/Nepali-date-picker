@@ -60,7 +60,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component(
         "address-picker",
         "Address picker",
-        "Province, district, municipality and ward, where each choice narrows the next."
+        "Province, district, municipality and ward, step by step or found by name."
       ),
       component(
         "amount-input",
@@ -72,6 +72,23 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Phone input",
         "Nepali mobile and landline numbers, typed any way people write them."
       ),
+      component(
+        "text-input",
+        "Text input",
+        "Type romanized Nepali on any keyboard and get Devanagari, with spellings to choose from."
+      ),
+    ],
+  },
+  {
+    title: "Blocks",
+    pages: [
+      {
+        href: "/docs/blocks/application-form",
+        title: "Application form",
+        description:
+          "A job application with names in both scripts, date of birth, phone, address and salary.",
+        source: "src/registry/nepali/blocks/nepali-application-form.tsx",
+      },
     ],
   },
   {

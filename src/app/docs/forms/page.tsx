@@ -29,6 +29,11 @@ const form = `<Controller
   )}
 />`
 
+const defaults = `<NepaliPhoneInput
+  value={field.value}
+  onValueChange={(phone) => field.onChange(phone ?? null)}
+/>`
+
 const api = `import { format } from "date-fns"
 
 format(date, "yyyy-MM-dd")       // "2024-04-13", AD
@@ -45,6 +50,7 @@ export default function Page() {
             <>
 <Text>Give a field a <code>name</code> and the form receives its value. Dates are sent as AD. With <code>required</code>, the browser won&apos;t submit without one.</Text>
 <CodeBlock code={plainForm} />
+<Text>Resetting the form returns each field to its <code>defaultValue</code>. If you control a field with <code>value</code>, reset your own state.</Text>
             </>
           ),
         },
@@ -54,6 +60,15 @@ export default function Page() {
             <>
 <Text>The value is a <code>Date</code>, so a schema like <code>z.date()</code> works as usual.</Text>
 <CodeBlock code={form} />
+            </>
+          ),
+        },
+        {
+          title: "Default values",
+          content: (
+            <>
+<Text>An empty field gives <code>undefined</code>, which React Hook Form replaces with the default value, so a field with one could never be emptied. Store <code>null</code> instead. Every field takes it as empty, and in Zod it is <code>.nullable()</code>.</Text>
+<CodeBlock code={defaults} />
             </>
           ),
         },

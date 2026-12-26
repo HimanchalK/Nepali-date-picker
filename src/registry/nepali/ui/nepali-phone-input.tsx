@@ -13,6 +13,7 @@ import {
   parsePhone,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-phone"
+import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 export interface NepaliPhoneInputProps {
   /** Id of the text field, for a label's `htmlFor`. */
@@ -20,7 +21,7 @@ export interface NepaliPhoneInputProps {
   /** Name in a form, which receives the value and not the text as typed. */
   name?: string
   /** Controls the input: "+9779841234567", or undefined for "no number". */
-  value?: string
+  value?: string | null
   defaultValue?: string
   /** Called with undefined while the text is empty or not a whole number. */
   onValueChange?: (value: string | undefined) => void
@@ -32,6 +33,7 @@ export interface NepaliPhoneInputProps {
   required?: boolean
   disabled?: boolean
   className?: string
+  "aria-describedby"?: string
   "aria-invalid"?: boolean
 }
 
@@ -51,10 +53,13 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
     required,
     disabled,
     className,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
   } = props
   const [internal, setInternal] = React.useState(defaultValue)
-  const value = "value" in props ? props.value : internal
+  const given = "value" in props ? props.value : internal
+  // Stored numbers may lack the +977. An empty string is no number.
+  const value = parsePhone(given ?? "", { landline: true }) ?? undefined
   // Text as typed. Kept after blur only if it can't be read.
   const [draft, setDraft] = React.useState<string | null>(null)
   const [typing, setTyping] = React.useState(false)
@@ -69,6 +74,11 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
       : `Enter a valid Nepali ${landline ? "phone" : "mobile"} number.`
 
   const inputRef = React.useRef<HTMLInputElement>(null)
+  useFormReset(inputRef, () => {
+    setInternal(defaultValue)
+    setDraft(null)
+    setTyping(false)
+  })
   React.useEffect(() => {
     inputRef.current?.setCustomValidity(invalid ? message : "")
   }, [invalid, message])
@@ -80,7 +90,12 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
 
   return (
     <InputGroup className={className}>
-      <InputGroupAddon>{localizeDigits("+977", locale)}</InputGroupAddon>
+      <InputGroupAddon>
+        {/* Outlined, to show that it is fixed and not part of the text. */}
+        <span className="rounded-sm border bg-muted px-1.5 py-0.5 text-xs tabular-nums">
+          {localizeDigits("+977", locale)}
+        </span>
+      </InputGroupAddon>
       <InputGroupInput
         ref={inputRef}
         id={id}
@@ -90,6 +105,7 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
         placeholder={placeholder}
         required={required}
         disabled={disabled}
+        aria-describedby={ariaDescribedby}
         aria-invalid={invalid || ariaInvalid}
         value={
           isCurrent

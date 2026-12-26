@@ -1,6 +1,6 @@
 # Revamp Progress
 
-Handoff notes. Last updated: 2026-12-24.
+Handoff notes. Last updated: 2026-12-26.
 
 **Workflow:** work happens on `main`. Push only when the owner says so. No AI attribution in commits or PRs.
 
@@ -35,8 +35,23 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Amounts are numbers in rupees, up to 99 kharab. Text that is not an amount is refused while typing, never reinterpreted: a pasted "-500" must not become 500.
 - Phone numbers are checked by shape, not against a list of operator prefixes, because new ones keep appearing and installed copies don't update. Landline area codes are from Google's libphonenumber.
 - No PAN field (owner's choice, 2026-12-24): with no published checksum, all it could do was count nine digits.
+- `NepaliDateInput` stops clicks in its popover from bubbling. React passes them through the portal to `InputGroupAddon`, which focuses the text field, and the popover closed whenever its month or year list was clicked.
+- In a range, days outside a month are only shown. The same day could be picked in two places.
 - Native lists open through `open-on-click.ts`. Chromium on Linux drops a long list under the pointer when it fits neither above nor below, and the release of the opening click then picks an entry. In the calendar that changed the month and led to the popover closing.
 - No width axis on Anek Devanagari: it nearly tripled the font files.
+
+## Typing, search and forms (2026-12-26)
+
+- `nepali-text-input`: a word stays in English letters until it ends, then the first suggestion is written with `execCommand("insertText")`, the only way that keeps Ctrl+Z. Known words are matched by a folded spelling worked out from the Nepali one, so `nepali-words.ts` is a plain word list. No model, no network.
+- `NepaliAddressPicker search` finds places by name (`nepali-address-search.ts`). Typing mistakes are only considered when nothing matches as typed.
+- `nepali-layout.ts` is the Romanized Unicode layout as on sajilotyping.com, the third state of the text input's button.
+- Birtamod is बिर्तामोड in the address data, at the owner's choice. The source had विर्तामोड.
+- `nepali-application-form` is the first block, and the home page's demo.
+- Fields take `null` as empty, because React Hook Form replaces `undefined` with the default value. They still emit `undefined`.
+- `use-form-reset.ts`: uncontrolled fields return to `defaultValue` when their form is reset. It waits with `setTimeout`: the event fires before the browser resets, which emptied the address again. jsdom with `act` hides this.
+- The range picker renders one month on phones. Hiding the second with CSS trapped the arrow keys.
+- No holiday list: the official one covers a single year, leaves some dates open and is added to during the year.
+- Another project, `sandeshthapa07/nepali-ui-kit` (`@nepali-ui/*` on npm, since 2026-11-30), has the same name and similar fields.
 
 ## Data corrections (2026-12-22)
 
@@ -91,6 +106,10 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - Once it is merged, `npx shadcn add @nepali/...` works without any setup, and can become the main command in `addCommand`.
 
 ## Left to do
+
+- [ ] Have a Nepali speaker read `nepali-words.ts`.
+- [ ] Try the text input on a real Android phone and an iPhone.
+- [ ] Known: the year dropdown ends at the current year unless `endMonth` is set; `timeZone` can ring the wrong day for visitors east of Nepal; `NepaliDateInput` ignores `startMonth` and `endMonth` for typed dates.
 
 - [ ] Directory entry submitted 2026-12-24: https://github.com/shadcn-ui/ui/pull/13359. Once merged, make `@nepali/...` the main install command.
 

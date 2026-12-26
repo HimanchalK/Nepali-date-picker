@@ -36,7 +36,8 @@ export function parsePhone(
   text: string,
   { landline = false }: { landline?: boolean } = {}
 ): string | null {
-  const plain = toPlainDigits(text).replace(/[\s().-]/g, "")
+  // Copied contacts bring long dashes and invisible direction marks.
+  const plain = toPlainDigits(text).replace(/^\s*tel:|[\s().\u200e\u200f\u2010-\u2015\u202a-\u202e-]/gi, "")
   // Without a plus, 977 is only the country code if a whole number follows:
   // 977 could also start a mobile number.
   const number = plain

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
 import { CodeBlock } from "@/components/docs/code-block"
+import { FormDemo } from "@/components/home/form-demo"
 import {
   FieldGrid,
   HeroCalendar,
@@ -15,16 +16,19 @@ import { InstallCommand } from "@/components/site/install-command"
 import { Wordmark } from "@/components/site/logo"
 
 const SOURCES: Record<FieldName, string> = {
+  text: "<NepaliTextInput value={text} onValueChange={setText} />",
   input: "<NepaliDateInput value={date} onValueChange={setDate} />",
   range: "<NepaliDateRangePicker value={range} onValueChange={setRange} />",
   fiscal: "<NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />",
   amount:
     "<NepaliAmountInput value={amount} onValueChange={setAmount} words />",
-  address: "<NepaliAddressPicker value={address} onValueChange={setAddress} />",
+  address:
+    "<NepaliAddressPicker value={address} onValueChange={setAddress} search />",
   phone: "<NepaliPhoneInput value={phone} onValueChange={setPhone} />",
 }
 
 const ITEMS: Record<FieldName, string> = {
+  text: "nepali-text-input",
   input: "nepali-date-input",
   range: "nepali-date-picker",
   fiscal: "nepali-fiscal-year-picker",
@@ -63,7 +67,7 @@ export default function HomePage() {
                 Form fields for Nepal
               </h1>
               <p className="mt-3 mb-7 max-w-[31rem] text-lg leading-normal text-muted-foreground">
-                React components for Bikram Sambat dates, fiscal years,
+                React components for Nepali typing, Bikram Sambat dates,
                 addresses, rupees and phone numbers. Install one and it uses
                 your shadcn theme.
               </p>
@@ -78,12 +82,29 @@ export default function HomePage() {
           </div>
         </div>
 
+        <section aria-labelledby="form" className={`${wrap} pt-20 sm:pt-24`}>
+          <h2
+            id="form"
+            className="text-3xl leading-tight font-semibold tracking-tight"
+          >
+            One form, start to finish
+          </h2>
+          <p className="mt-2 mb-8 max-w-prose text-lg leading-snug text-muted-foreground">
+            Type your name in English and it is written in Nepali too. Search for “birtamod
+            5” and the address fills itself in.
+          </p>
+          <FormDemo />
+          <div className="mt-8 max-w-2xl">
+            <InstallCommand item="nepali-application-form" />
+          </div>
+        </section>
+
         <section aria-labelledby="fields" className={`${wrap} pt-20 sm:pt-24`}>
           <h2
             id="fields"
             className="mb-8 text-3xl leading-tight font-semibold tracking-tight"
           >
-            Try the rest
+            Every field
           </h2>
           <FieldGrid sources={sources} />
           <Link

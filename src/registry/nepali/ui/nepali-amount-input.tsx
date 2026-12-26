@@ -17,6 +17,7 @@ import {
   parseAmount,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-amount"
+import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 export interface NepaliAmountInputProps {
   /** Id of the text field, for a label's `htmlFor`. */
@@ -24,7 +25,7 @@ export interface NepaliAmountInputProps {
   /** Name in a form, which receives a plain number such as "123456.5". */
   name?: string
   /** Controls the input, in rupees. Pass undefined for "no amount". */
-  value?: number
+  value?: number | null
   defaultValue?: number
   onValueChange?: (value: number | undefined) => void
   /** Accept paisa, as two decimals. */
@@ -37,6 +38,7 @@ export interface NepaliAmountInputProps {
   required?: boolean
   disabled?: boolean
   className?: string
+  "aria-describedby"?: string
   "aria-invalid"?: boolean
 }
 
@@ -58,14 +60,20 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
     required,
     disabled,
     className,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
   } = props
   const wordsId = React.useId()
   const [internal, setInternal] = React.useState(defaultValue)
-  const amount = "value" in props ? value : internal
+  const amount = ("value" in props ? value : internal) ?? undefined
   // Digits as typed, such as "12." or "12.50". Dropped once they are out of
   // date, and on blur.
   const [draft, setDraft] = React.useState<string | null>(null)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  useFormReset(inputRef, () => {
+    setInternal(defaultValue)
+    setDraft(null)
+  })
   const text =
     draft !== null && (parseAmount(draft) ?? undefined) === amount
       ? groupDigits(draft, locale)
@@ -74,12 +82,20 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
   // True after letters are typed into an empty field, as in "Rs. 500".
   const afterLetters = React.useRef(false)
 
-  function handleChange(input: HTMLInputElement) {
+  function handleChange(input: HTMLInputElement, inputType = "") {
     // The letters of "Rs." are dropped one by one. Drop its period with them,
     // or "Rs. 500" would be read as 0.50.
-    const typed =
-      afterLetters.current && input.value === "." ? "" : input.value
-    const caret = input.selectionStart ?? typed.length
+    let typed = afterLetters.current && input.value === "." ? "" : input.value
+    let caret = input.selectionStart ?? typed.length
+    // Only a comma was deleted, and it would come straight back. Take the digit
+    // beside it instead.
+    if (
+      text[caret] === "," &&
+      typed === text.slice(0, caret) + text.slice(caret + 1)
+    ) {
+      if (inputType === "deleteContentBackward") caret--
+      typed = typed.slice(0, caret) + typed.slice(caret + 1)
+    }
     const digits = cleanAmount(typed)
     afterLetters.current = typed !== "" && !digits && text === ""
 
@@ -117,6 +133,7 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
       <InputGroup>
         <InputGroupAddon>{RUPEE_SIGN[locale]}</InputGroupAddon>
         <InputGroupInput
+          ref={inputRef}
           id={id}
           inputMode={paisa ? "decimal" : "numeric"}
           autoComplete="off"
@@ -125,9 +142,14 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
           required={required}
           disabled={disabled}
           aria-invalid={ariaInvalid}
-          aria-describedby={words ? wordsId : undefined}
+          aria-describedby={cn(words && wordsId, ariaDescribedby) || undefined}
           value={text}
-          onChange={(e) => handleChange(e.currentTarget)}
+          onChange={(e) =>
+            handleChange(
+              e.currentTarget,
+              (e.nativeEvent as InputEvent).inputType
+            )
+          }
           onBlur={() => {
             afterLetters.current = false
             setDraft(null)

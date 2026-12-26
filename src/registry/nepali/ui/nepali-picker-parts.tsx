@@ -9,6 +9,7 @@ import {
   formatBSDate,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
+import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 /** A leaf of a tear-off calendar showing the chosen day. */
 export function DateLeaf({
@@ -33,20 +34,23 @@ export function DateLeaf({
 
 /**
  * Controlled when the `value` prop is present at all: with `useState<Date>()`
- * it is undefined until a date is picked, and again after a reset.
+ * it is undefined until a date is picked, and again after a reset. Null counts
+ * as undefined, for React Hook Form, which can't store undefined.
  */
 export function useValue<T>(
   isControlled: boolean,
-  value: T | undefined,
+  value: T | null | undefined,
   defaultValue: T | undefined,
-  onValueChange?: (value: T | undefined) => void
+  onValueChange: ((value: T | undefined) => void) | undefined,
+  triggerRef: React.RefObject<HTMLButtonElement | null>
 ) {
   const [internal, setInternal] = React.useState(defaultValue)
+  useFormReset(triggerRef, () => setInternal(defaultValue))
   const setValue = (next: T | undefined) => {
     setInternal(next)
     onValueChange?.(next)
   }
-  return [isControlled ? value : internal, setValue] as const
+  return [isControlled ? (value ?? undefined) : internal, setValue] as const
 }
 
 /**
