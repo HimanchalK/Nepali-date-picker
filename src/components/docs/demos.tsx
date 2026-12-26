@@ -49,10 +49,13 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { useOpened } from "@/components/docs/use-opened"
+import { printReceipt } from "@/registry/nepali/lib/nepali-receipt-print"
 import { NepaliReceipt } from "@/registry/nepali/ui/nepali-receipt"
 import {
   AwardIcon,
   GraduationCapIcon,
+  PrinterIcon,
+  RotateCcwIcon,
   UserPlusIcon,
 } from "lucide-react"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
@@ -494,41 +497,117 @@ export function WheelPopoverDemo() {
   )
 }
 
-export function ReceiptDemo() {
-  const [printed, setPrinted] = React.useState(0)
+const SELLER = {
+  name: "श्री गणेश स्टोर्स",
+  address: "सूर्यविनायक, भक्तपुर",
+  phone: "01-6610000",
+  pan: "300000000",
+}
+
+function PrintButton({ paper }: { paper?: string }) {
   return (
-    <div className="flex w-full flex-col items-center gap-5">
-      <button
-        type="button"
-        onClick={() => setPrinted(printed + 1)}
-        className={buttonVariants({ variant: "outline" })}
-      >
-        Print again
-      </button>
+    <button
+      type="button"
+      onClick={(event) =>
+        printReceipt(
+          event.currentTarget
+            .closest("[data-receipt-demo]")!
+            .querySelector("[data-slot=nepali-receipt]"),
+          paper
+        )
+      }
+      className={buttonVariants({ variant: "outline" })}
+    >
+      <PrinterIcon aria-hidden />
+      Print
+    </button>
+  )
+}
+
+export function ReceiptDemo() {
+  const [played, setPlayed] = React.useState(0)
+  return (
+    <div data-receipt-demo className="flex w-full flex-col items-center gap-5">
+      <div className="flex gap-2">
+        <PrintButton />
+        <button
+          type="button"
+          onClick={() => setPlayed(played + 1)}
+          className={buttonVariants({ variant: "outline" })}
+        >
+          <RotateCcwIcon aria-hidden />
+          Play Again
+        </button>
+      </div>
       <NepaliReceipt
-        key={printed}
+        key={played}
         animated
         locale="ne"
-        seller={{
-          name: "श्री गणेश स्टोर्स",
-          address: "सूर्यविनायक, भक्तपुर",
-          phone: "01-6610000",
-          pan: "300000000",
-        }}
+        seller={SELLER}
         number={1024}
         date="2026-12-26"
         customer="सीता श्रेष्ठ"
         items={[
-          { name: "बासमती चामल", rate: 1850, quantity: 2, unit: "बोरा" },
-          { name: "चिनी", rate: 95, quantity: 1.5, unit: "केजी" },
-          { name: "इलाम चिया", rate: 420 },
+          { name: "बासमती चामल", rate: 1850, quantity: 2, unit: "बोरा", exempt: true },
+          { name: "नुहाउने साबुन", rate: 65, quantity: 4, unit: "थान" },
+          { name: "प्रेसर कुकर", detail: "५ लिटर", rate: 2400 },
         ]}
-        discount={62.5}
+        discount="5%"
         vatPercent={13}
         paidBy="नगद"
+        received={7000}
         note="धन्यवाद, फेरि भेटौंला।"
       />
     </div>
+  )
+}
+
+export function TaxInvoiceDemo() {
+  return (
+    <div data-receipt-demo className="flex w-full flex-col items-center gap-5">
+      <PrintButton paper="A4" />
+      <NepaliReceipt
+        layout="sheet"
+        title="कर बीजक"
+        locale="ne"
+        seller={{ ...SELLER, name: "हिमाल इलेक्ट्रोनिक्स", address: "न्युरोड, काठमाडौँ" }}
+        number="०८३/८४-५१२"
+        date="2026-12-25"
+        issueDate="2026-12-26"
+        customer={{
+          name: "सगरमाथा माध्यमिक विद्यालय",
+          address: "बिर्तामोड-५, झापा",
+          pan: "300000001",
+        }}
+        items={[
+          { name: "ल्यापटप", detail: "१४ इन्च, १६ जीबी", hsCode: "8471", rate: 98000, quantity: 5, unit: "थान" },
+          { name: "प्रोजेक्टर", detail: "३६०० लुमेन", hsCode: "8528", rate: 62500, quantity: 2, unit: "थान" },
+          { name: "जडान र तालिम", rate: 15000 },
+        ]}
+        discount={10000}
+        vatPercent={13}
+        paidBy="चेक"
+        signature
+      />
+    </div>
+  )
+}
+
+export function VatIncludedDemo() {
+  return (
+    <NepaliReceipt
+      seller={{ name: "Himal Café", address: "Lakeside, Pokhara", pan: "300000000" }}
+      number={88}
+      date="2026-12-26"
+      items={[
+        { name: "Chicken momo", rate: 250, quantity: 2 },
+        { name: "Milk tea", rate: 60, quantity: 3 },
+      ]}
+      vatPercent={13}
+      ratesIncludeVat
+      paidBy="eSewa"
+      copy={1}
+    />
   )
 }
 

@@ -24,10 +24,10 @@ export function ExampleTabs({
     >
       <Tabs.List aria-label="Example" className="flex border-b px-2">
         <Tabs.Trigger value="preview" className={TAB}>
-          <span className="nudge leading-none">Preview</span>
+          <span className="leading-none">Preview</span>
         </Tabs.Trigger>
         <Tabs.Trigger value="code" className={TAB}>
-          <span className="nudge leading-none">Code</span>
+          <span className="leading-none">Code</span>
         </Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content

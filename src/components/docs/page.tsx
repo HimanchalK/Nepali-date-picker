@@ -54,7 +54,7 @@ export function DocsPage({
                 href={`${GITHUB_URL}/blob/main/${source}`}
                 className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-lg border bg-card px-3.5 font-medium outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="nudge leading-none">Source on GitHub</span>
+                <span className="leading-none">Source on GitHub</span>
                 <ArrowUpRightIcon
                   aria-hidden
                   className="size-4 text-muted-foreground"

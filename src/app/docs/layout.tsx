@@ -14,10 +14,7 @@ export default function DocsLayout({
 }) {
   return (
     <SidebarProvider className="flex-col">
-      <Header
-        start={<SidebarTrigger className="-ml-2 size-11" />}
-        className="px-4 sm:px-6"
-      />
+      <Header menu={<SidebarTrigger className="size-11" />} />
       <div className="flex flex-1">
         <DocsSidebar />
         <SidebarInset id="content" tabIndex={-1} className="min-w-0 outline-none">

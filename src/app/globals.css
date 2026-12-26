@@ -4,8 +4,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-anek);
+  --font-sans: var(--font-figtree), var(--font-noto-devanagari), sans-serif;
   --font-mono: var(--font-geist-mono);
+  /* One step lighter than usual, everywhere. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -29,6 +32,8 @@
   --color-code: var(--code);
   --color-stage: var(--stage);
   --color-stage-ink: var(--stage-ink);
+  --color-sky: var(--sky);
+  --color-tint: var(--tint);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -43,107 +48,123 @@
   --radius-xl: calc(var(--radius) + 6px);
 }
 
-/* Navy ink on white, and one red line. */
+/* Dark blue ink under a morning sky, and one red line. */
 :root {
   color-scheme: light;
   --radius: 0.5rem;
-  --header: 4rem;
-  --background: #fdfdfe;
-  --foreground: #1b2140;
+  --header: 4.5rem;
+  --background: #ffffff;
+  --foreground: #16243f;
   --card: #ffffff;
-  --card-foreground: #1b2140;
+  --card-foreground: #16243f;
   --popover: #ffffff;
-  --popover-foreground: #1b2140;
-  --primary: #2b4fc4;
+  --popover-foreground: #16243f;
+  --primary: #1a5cb0;
   --primary-foreground: #ffffff;
-  --secondary: #eef0f6;
-  --secondary-foreground: #1b2140;
+  --secondary: #edf3fa;
+  --secondary-foreground: #16243f;
   --muted: color-mix(in oklab, var(--primary) 7%, #ffffff);
-  --muted-foreground: #555d78;
+  --muted-foreground: #4c5a75;
   --accent: color-mix(in oklab, var(--primary) 10%, #ffffff);
-  --accent-foreground: #1b2140;
+  --accent-foreground: #16243f;
   --destructive: #b3261e;
-  --border: #dadeea;
-  --input: #868ea9;
+  --border: #dae3ee;
+  --input: #7888a5;
   --ring: var(--primary);
-  --saturday: #c4183c;
-  --brand: #c4183c;
-  --code: #f6f7fb;
-  --sidebar: #fdfdfe;
-  --sidebar-foreground: #464e69;
-  --sidebar-primary: #1b2140;
+  --saturday: #c23c29;
+  --brand: #c23c29;
+  --code: #f5f9fd;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #4c5a75;
+  --sidebar-primary: #16243f;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: #1b2140;
-  --sidebar-border: #dadeea;
+  --sidebar-accent-foreground: #16243f;
+  --sidebar-border: #dae3ee;
   --sidebar-ring: var(--primary);
-  --deep: #2b4fc4;
-  --stage: var(--deep);
-  --stage-ink: #ffffff;
+  --stage: #dcebfb;
+  --stage-ink: #16243f;
+  --sky: #b9dcf8;
+  --sky-middle: #dcebfb;
+  --sky-low: #fce9e3;
+  --tint: #e9f3fd;
 }
 
+/* The same sky in the evening. */
 .dark {
   color-scheme: dark;
-  --background: #0f1428;
-  --foreground: #e9edfb;
-  --card: #151b33;
-  --card-foreground: #e9edfb;
-  --popover: #1a2140;
-  --popover-foreground: #e9edfb;
-  --primary: #9db5ff;
-  --primary-foreground: #0f1428;
-  --secondary: #1f2747;
-  --secondary-foreground: #e9edfb;
-  --muted: color-mix(in oklab, var(--primary) 14%, #151b33);
-  --muted-foreground: #a9b1cc;
-  --accent: color-mix(in oklab, var(--primary) 20%, #151b33);
-  --accent-foreground: #e9edfb;
+  --background: #10152b;
+  --foreground: #ebf0fc;
+  --card: #181e38;
+  --card-foreground: #ebf0fc;
+  --popover: #1d2442;
+  --popover-foreground: #ebf0fc;
+  --primary: #9cc8ff;
+  --primary-foreground: #10152b;
+  --secondary: #222a4a;
+  --secondary-foreground: #ebf0fc;
+  --muted: color-mix(in oklab, var(--primary) 14%, #181e38);
+  --muted-foreground: #b0bad3;
+  --accent: color-mix(in oklab, var(--primary) 20%, #181e38);
+  --accent-foreground: #ebf0fc;
   --destructive: #ff9c94;
-  --border: #2a3150;
-  --input: #6f789b;
+  --border: #2b3352;
+  --input: #7a86a8;
   --ring: var(--primary);
-  --saturday: #ff8096;
-  --brand: #ff8096;
-  --code: #141a31;
-  --sidebar: #0f1428;
-  --sidebar-foreground: #b9c0d9;
-  --sidebar-primary: #e9edfb;
-  --sidebar-primary-foreground: #0f1428;
+  --saturday: #ff9d85;
+  --brand: #ff9d85;
+  --code: #151b33;
+  --sidebar: #10152b;
+  --sidebar-foreground: #b9c2da;
+  --sidebar-primary: #ebf0fc;
+  --sidebar-primary-foreground: #10152b;
   --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: #e9edfb;
-  --sidebar-border: #2a3150;
+  --sidebar-accent-foreground: #ebf0fc;
+  --sidebar-border: #2b3352;
   --sidebar-ring: var(--primary);
-  --stage: color-mix(in oklab, var(--deep) 62%, #0f1428);
-  --stage-ink: #ffffff;
+  --stage: #3a2f5c;
+  --stage-ink: #ebf0fc;
+  --sky: #0a0f26;
+  --sky-middle: #1c1d47;
+  --sky-low: #4a3158;
+  --tint: #1c2747;
 }
 
-/* The themes in the header. Also in `lib/themes.ts`. Flag is the default. */
+/*
+ * The themes in the header. Also in `lib/themes.ts`. Without one it is Sky,
+ * the only one whose line on top is not in the colour of the components.
+ */
+[data-accent="forest"] {
+  --primary: #1b7049;
+  --brand: #1b7049;
+}
+.dark[data-accent="forest"] {
+  --primary: #7fd6a6;
+  --brand: #7fd6a6;
+}
 [data-accent="rhododendron"] {
-  --primary: #b3246b;
-  --deep: #b3246b;
-  --brand: #1d7a4e;
+  --primary: #b4235a;
+  --brand: #b4235a;
 }
 .dark[data-accent="rhododendron"] {
   --primary: #ff9ac6;
-  --brand: #7fd6a6;
+  --brand: #ff9ac6;
 }
-[data-accent="terai"] {
-  --primary: #1d7a4e;
-  --deep: #1d7a4e;
-  --brand: #b4500b;
+[data-accent="marigold"] {
+  --primary: #a8480a;
+  --brand: #a8480a;
 }
-.dark[data-accent="terai"] {
-  --primary: #7fd6a6;
+.dark[data-accent="marigold"] {
+  --primary: #ffb27a;
   --brand: #ffb27a;
 }
-[data-accent="tihar"] {
-  --primary: #b4500b;
-  --deep: #b4500b;
-  --brand: #8b3a9c;
+[data-accent="ink"] {
+  --primary: #1f2433;
+  --brand: #1f2433;
 }
-.dark[data-accent="tihar"] {
-  --primary: #ffb27a;
-  --brand: #dfa3ec;
+.dark[data-accent="ink"] {
+  --primary: #eef1f8;
+  --brand: #eef1f8;
 }
 
 @layer base {
@@ -151,6 +172,8 @@
     @apply border-border outline-ring/50;
   }
   html {
+    /* The Nepali shapes of झ, ५ and ८, also where the text has no lang. */
+    font-language-override: "NEP";
     -webkit-tap-highlight-color: transparent;
     scroll-padding-top: calc(var(--header) + 1.5rem);
   }
@@ -171,14 +194,6 @@
   input,
   summary {
     touch-action: manipulation;
-  }
-  /* Anek sits high in its line box; nudge it to the middle of controls. */
-  .nudge,
-  [data-slot="popover-trigger"] > .truncate,
-  [data-slot="input-group-control"],
-  [data-slot="native-select"],
-  [data-slot="sidebar-menu-button"] > span {
-    padding-top: 0.16em;
   }
   /* The pickers are buttons, but belong beside inputs: same border. */
   [data-slot="popover-trigger"][class*="border"]:not([data-slot="input-group"] *) {
@@ -214,18 +229,31 @@
   --square: color-mix(in oklab, var(--primary) 8%, transparent);
 }
 
-/* A section hangs its heading from the bar, as letters do. */
-.hang {
-  position: relative;
-  padding-top: 1.5rem;
+/* Continues the colour of the header down the first screen. */
+.sky {
+  background: linear-gradient(
+    var(--sky),
+    var(--sky-middle) 38%,
+    var(--sky-low) 78%,
+    var(--background)
+  );
 }
-.hang::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 0.375rem;
-  background: var(--brand);
-  transform-origin: left;
+
+/* The films play in front of the same sky. */
+.stage {
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--sky) 70%, var(--stage)),
+    var(--stage)
+  );
+}
+.dark .stage {
+  background-image: linear-gradient(var(--sky-middle), var(--sky-low));
+}
+
+/* The field the pointer of the self-filling form is in. It has no real focus. */
+.self-filling [data-acting] {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
 }
 
 /* The headline bar is drawn across the page, on load or as it scrolls in. */
@@ -235,42 +263,36 @@
     transform-origin: left;
     animation: draw-line 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
   }
-  @supports (animation-timeline: view()) {
-    .hang::before {
-      animation: draw-line linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-  }
   .stage[data-playing="true"] .scene-caret {
     animation: scene-caret 1s steps(1) infinite;
-  }
-  .payload-new {
-    animation: payload-new 1.2s ease-out;
   }
   @keyframes scene-caret {
     50% {
       opacity: 0;
     }
   }
-  @keyframes payload-new {
+  .form-caret {
+    animation: form-caret 1s steps(1) infinite;
+  }
+  @keyframes form-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  /* Lists drop out of their field instead of being there all at once. */
+  .self-filling [role="listbox"] {
+    transform-origin: top;
+    animation: list-open 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes list-open {
     from {
-      background: color-mix(in oklab, var(--primary) 22%, transparent);
+      opacity: 0;
+      transform: scaleY(0.94) translateY(-0.25rem);
     }
   }
   @keyframes draw-line {
     from {
       transform: scaleX(0);
     }
-  }
-}
-
-/* How long a scene of the film has to go. It is information, so it stays. */
-.scene-progress {
-  animation: scene-progress linear both;
-}
-@keyframes scene-progress {
-  from {
-    transform: scaleX(0);
   }
 }

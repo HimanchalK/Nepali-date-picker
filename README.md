@@ -8,7 +8,7 @@ The calendar is styled after the printed Nepali wall calendar. Saturdays are red
 
 Everything is distributed as a shadcn registry, works in English and Nepali, uses your theme colours, and gives you ordinary values such as `Date`.
 
-![The Nepali UI home page, with its Bikram Sambat calendar](public/og-image.png)
+![The Nepali UI home page, with a Nepali membership form beside a morning sky](public/og-image.png)
 
 ## Install
 
@@ -35,7 +35,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
-| `nepali-receipt` | `NepaliReceipt`, a paper bill with a BS date, VAT and the amount in words |
+| `nepali-receipt` | `NepaliReceipt`, a paper bill or tax invoice with a BS date, VAT and the amount in words, and `printReceipt` |
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
 | `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
 | `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |

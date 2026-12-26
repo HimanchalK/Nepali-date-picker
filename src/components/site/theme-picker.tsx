@@ -46,14 +46,9 @@ function Swatch({ theme }: { theme: (typeof THEMES)[number] }) {
   return (
     <span
       aria-hidden
-      className="relative size-6 shrink-0 overflow-hidden rounded-full"
-      style={{ background: theme.primary[0] }}
-    >
-      <span
-        className="absolute inset-x-0 top-0 h-2"
-        style={{ background: theme.brand }}
-      />
-    </span>
+      style={{ background: `light-dark(${theme.primary.join(", ")})` }}
+      className="size-5 shrink-0 rounded-full"
+    />
   )
 }
 
@@ -68,7 +63,7 @@ export function ThemeSwatches({
   const current = useSiteTheme()
   return (
     <fieldset className={className}>
-      <legend className="sr-only">Theme of the site and its fields</legend>
+      <legend className="sr-only">Colour of the components</legend>
       <div className="flex flex-wrap gap-1">
         {THEMES.map((theme) => (
           <label
@@ -84,7 +79,7 @@ export function ThemeSwatches({
               className="sr-only"
             />
             <Swatch theme={theme} />
-            <span className="nudge leading-none">{theme.name}</span>
+            <span className="leading-none">{theme.name}</span>
           </label>
         ))}
       </div>
@@ -114,21 +109,25 @@ export function ThemeCode({ className }: { className?: string }) {
   )
 }
 
-export function ThemePicker() {
+/** Changes the colour of every component on the site. */
+export function ThemePicker({ className }: { className?: string }) {
   const current = useSiteTheme()
   return (
     <Popover>
       <PopoverTrigger
-        aria-label={`Theme: ${current.name}`}
-        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label={`Component colour: ${current.name}`}
+        title="Component colour"
+        className={cn(
+          "inline-flex size-11 cursor-pointer items-center justify-center rounded-md outline-none hover:bg-card/60 focus-visible:ring-2 focus-visible:ring-ring",
+          className
+        )}
       >
         <Swatch theme={current} />
-        <span className="nudge leading-none max-sm:hidden">Theme</span>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        aria-label="Theme"
-        className="w-[19rem] max-w-[calc(100vw-1.5rem)] overscroll-contain p-3"
+        aria-label="Component colour"
+        className="w-[21rem] max-w-[calc(100vw-1.5rem)] overscroll-contain p-3"
       >
         <ThemeSwatches
           name="header-theme"

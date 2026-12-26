@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Geist_Mono } from "next/font/google";
+import { Figtree, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/themes";
 import "./globals.css";
 
-// One family for Latin and Devanagari. Adding the width axis nearly triples it.
-const anek = Anek_Devanagari({
-  variable: "--font-anek",
-  subsets: ["latin", "devanagari"],
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+// Takes over for the letters Figtree does not have.
+const notoDevanagari = Noto_Sans_Devanagari({
+  variable: "--font-noto-devanagari",
+  subsets: ["devanagari"],
 });
 
 const geistMono = Geist_Mono({
@@ -47,8 +52,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfdfe" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1428" },
+    { media: "(prefers-color-scheme: light)", color: "#b9dcf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0f26" },
   ],
 };
 
@@ -60,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anek.variable} ${geistMono.variable}`}
+      className={`${figtree.variable} ${notoDevanagari.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">

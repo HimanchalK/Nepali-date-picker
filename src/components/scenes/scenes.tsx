@@ -39,7 +39,7 @@ import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
 /*
  * Short films of the fields, drawn with the functions of the library itself.
  * Sizes are in em, which a stage ties to its own width, so a scene looks the
- * same on a card and across the page. Keep them within 21em by 12em.
+ * same at any size. Keep them within 21em by 12em.
  */
 
 interface Timing {
@@ -61,7 +61,7 @@ function Hang({
 }) {
   return (
     <>
-      <div className="absolute inset-x-0 top-[1.5em] z-10 h-[0.4em] bg-current" />
+      <div className="absolute inset-x-0 top-[1.5em] z-10 h-[0.4em] bg-brand" />
       <div
         className={cn(
           "absolute inset-x-0 top-[1.9em] bottom-0 flex flex-col items-center overflow-hidden",
@@ -230,7 +230,7 @@ function Month({ rings, tint }: { rings: number[]; tint?: [number, number] }) {
               className={cn(
                 "relative flex h-[1.65em] items-center justify-center border-r border-b pt-[0.15em] leading-none transition-colors duration-200 motion-reduce:transition-none",
                 i % 7 === 6 && "text-saturday",
-                tint && day >= tint[0] && day <= tint[1] && "bg-primary/15"
+                tint && day >= tint[0] && day <= tint[1] && "bg-primary/8"
               )}
             >
               {isShown && toDevanagariDigits(String(day))}
@@ -550,7 +550,7 @@ function MapScene({ step }: SceneProps) {
             strokeWidth={8}
             className={cn(
               "stroke-stage transition-[fill] duration-500 motion-reduce:transition-none",
-              province === id ? "fill-card" : "fill-current/30"
+              province === id ? "fill-primary" : "fill-current/30"
             )}
           />
         ))}
@@ -616,7 +616,7 @@ function SceneWheel({ items, at }: { items: readonly string[]; at: number }) {
             key={item}
             className={cn(
               "flex h-[2.05em] items-center justify-center transition-opacity duration-700 motion-reduce:transition-none",
-              i === at ? "font-bold" : "opacity-45"
+              i === at ? "font-bold" : "opacity-75"
             )}
           >
             <span className={i === at ? "text-[1.25em]" : ""}>{item}</span>
@@ -914,7 +914,7 @@ function CountdownScene({ step }: SceneProps) {
             <span
               key={day}
               className={cn(
-                "absolute inset-0 flex items-center justify-center pt-[0.8em] transition-[translate] duration-500 ease-in-out motion-reduce:transition-none",
+                "absolute inset-0 flex items-center justify-center pt-[0.15em] transition-[translate] duration-500 ease-in-out motion-reduce:transition-none",
                 i === 0 ? "translate-y-full" : "starting:-translate-y-full"
               )}
             >
@@ -1076,13 +1076,8 @@ export type SceneName = keyof typeof SCENES
 export const isScene = (name: string): name is SceneName =>
   Object.hasOwn(SCENES, name)
 
-export const duration = (name: SceneName) => {
-  const { steps, ms, hold } = SCENES[name].timing
-  return (steps - 1) * ms + hold
-}
-
 /**
- * One film on its coloured stage. Decoration: whatever it shows is also said in
+ * One film in front of the sky. Decoration: whatever it shows is also said in
  * words next to it. Change its key to start it over.
  */
 export function Scene({
@@ -1090,15 +1085,12 @@ export function Scene({
   playing,
   from,
   onEnd,
-  wide,
   className,
 }: {
   name: SceneName
   playing: boolean
   from?: number
   onEnd?: () => void
-  /** Across the page instead of on a card. */
-  wide?: boolean
   className?: string
 }) {
   const { Picture, timing } = SCENES[name]
@@ -1109,16 +1101,11 @@ export function Scene({
       data-playing={playing}
       className={cn(
         "stage @container relative overflow-hidden bg-stage text-stage-ink select-none",
-        wide ? "aspect-[16/11] sm:aspect-[16/7]" : "aspect-[16/10]",
+        "aspect-[16/10]",
         className
       )}
     >
-      <div
-        className={cn(
-          "absolute inset-0 text-[4.2cqi]",
-          wide && "sm:text-[3cqi]"
-        )}
-      >
+      <div className="absolute inset-0 text-[4.2cqi]">
         <Picture step={step} />
       </div>
     </div>

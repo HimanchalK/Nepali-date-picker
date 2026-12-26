@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { GITHUB_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -23,6 +25,10 @@ export function Footer({ className }: { className?: string }) {
         <a href={GITHUB_URL} className={link}>
           Source on GitHub
         </a>
+        {", "}
+        <Link href="/docs/sources" className={link}>
+          sources of the data
+        </Link>
         {", "}
         <a href={`${GITHUB_URL}/issues`} className={link}>
           report a mistake

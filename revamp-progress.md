@@ -6,7 +6,7 @@ Handoff notes. Last updated: 2026-12-26.
 
 ## Start here (2026-12-26)
 
-- The 18 new pieces from `search-and-display` are finished, tested and merged into `main`. Start new work from `main`.
+- The 18 new pieces and the Sky redesign with the new receipt are finished, tested and merged into `main`. Start new work from `main`.
 - What was added and why is under "More components". What is open is under "Left to do", and what could come next under "Ideas not started".
 
 How each component is done: its files in `src/registry/nepali/`, an entry in `registry.json`, tests in `__tests__/`, a page in `src/app/docs/components/` listed in `src/lib/docs.ts`, a scene, and a row in the README. Test it before starting the next one.
@@ -30,7 +30,7 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - Each registry item lists all its files instead of depending on sibling items, so it installs from GitHub, a URL or a local file.
 - Popover triggers use `buttonVariants` rather than `asChild`, so the same source works on Radix and Base UI.
 - The picker no longer copies shadcn's look (owner's choice, 2026-12-22, replacing the earlier "exactly like shadcn"). It still takes its colours from the user's theme, plus `--saturday`, which the registry adds.
-- Site design (2026-12-24, replacing the paper objects): calm navy on white, dark mode, and one red line. The line is the top stroke of नेपाली running across the page, and the calendar hangs from it. The logo is ने cut from the same stroke, with no tile. The owner loves the calendar itself, so leave it alone, and wants the rest calm: “it’s just a UI library”. Follow Vercel’s Web Interface Guidelines, except Title Case headings and `Intl` for Nepali digits. Anek Devanagari for text, Geist Mono for code.
+- Site design: see "Sky (2026-12-26)". The owner loves the calendar itself, so leave it alone. Follow Vercel's Web Interface Guidelines, with Title Case headings and `Intl` never used for Nepali digits. Anek Devanagari for text, Geist Mono for code.
 - Docs: a shadcn sidebar with one page per component under `/docs/components/`. Old URLs redirect in `next.config.ts`.
 
 - Forms (2026-12-24): `name` submits the AD date (`yyyy-MM-dd`), never BS text. `NepaliDateInput` used to submit its text. Clicking the chosen day again keeps it; clearing is a button.
@@ -45,7 +45,7 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - `NepaliDateInput` stops clicks in its popover from bubbling. React passes them through the portal to `InputGroupAddon`, which focuses the text field, and the popover closed whenever its month or year list was clicked.
 - In a range, days outside a month are only shown. The same day could be picked in two places.
 - Native lists open through `open-on-click.ts`. Chromium on Linux drops a long list under the pointer when it fits neither above nor below, and the release of the opening click then picks an entry. In the calendar that changed the month and led to the popover closing.
-- No width axis on Anek Devanagari: it nearly tripled the font files.
+- Fonts (2026-12-26): Figtree for English, Noto Sans Devanagari for Nepali, in `layout.tsx`. `globals.css` makes semibold 500 and bold 600, so everything is a step lighter, and `font-language-override: "NEP"` gives the Nepali shapes of झ, ५ and ८ (Safari needs `lang="ne"` for them). Hind and Poppins draw Nepali digits as 1, 2, 3.
 
 ## Typing, search and forms (2026-12-26)
 
@@ -53,20 +53,30 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - `NepaliAddressPicker search` finds places by name (`nepali-address-search.ts`). Typing mistakes are only considered when nothing matches as typed.
 - `nepali-layout.ts` is the Romanized Unicode layout as on sajilotyping.com, the third state of the text input's button.
 - Birtamod is बिर्तामोड in the address data, at the owner's choice. The source had विर्तामोड.
-- `nepali-application-form` is the first block, and the home page's demo.
+- `nepali-application-form` is the first block.
 - Fields take `null` as empty, because React Hook Form replaces `undefined` with the default value. They still emit `undefined`.
 - `use-form-reset.ts`: uncontrolled fields return to `defaultValue` when their form is reset. It waits with `setTimeout`: the event fires before the browser resets, which emptied the address again. jsdom with `act` hides this.
 - The range picker renders one month on phones. Hiding the second with CSS trapped the arrow keys.
 - No holiday list: the official one covers a single year, leaves some dates open and is added to during the year.
 - Another project, `sandeshthapa07/nepali-ui-kit` (`@nepali-ui/*` on npm, since 2026-11-30), has the same name and similar fields.
 
-## Site design (2026-12-26, branch `site-motion`)
+## Sky (2026-12-26, merged from `sky-home`)
 
-- Everything moves the way Devanagari is written: things hang from the headline bar. No video files and no motion library. `src/components/scenes/scenes.tsx` draws each film from a step number with the library's own functions, in em tied to the width of the stage.
-- The film on the home page plays by itself and has a pause button. Cards play under the pointer or focus. A docs page plays its scene once. With reduced motion they all show the last frame.
-- Themes are in `lib/themes.ts` and again in `globals.css`. Each is a pair: `--primary` for the fields, `--brand` for the bar. `--deep` is the stage in both modes.
-- Headings and buttons are in Title Case, after Vercel's Web Interface Guidelines. The docs do it with `titleCase`.
-- Nothing in `src/registry` changed.
+Replaces the blue and crimson design. The owner rejected flat, saturated colour and chose this from the mockups in `.claude/mockups/` (ignored by git).
+
+- A morning sky behind the header and first screen, an evening sky in dark mode (`--sky`, `--sky-middle`, `--sky-low`). The header has the colour the gradient starts with, so there is no seam.
+- The line on top of ने runs across the page in the header, and the form on the home page hangs from a bar a little wider than itself. The logo sits at the same place on every page, at the left edge, with the docs menu button after it (at the right end on a phone).
+- `self-filling-form.tsx` is the film of the home page: a pointer fills in real fields once, when they come into view. `play-form.ts` moves the pointer and sends the fields real input events, so their own lists open and their own code writes the Nepali name. The fields are inert while it plays. It stops, filled in, as soon as someone presses a field, and that press is passed on to the field. With reduced motion it only plays when asked, and the pointer jumps.
+- `comparison.tsx` works out both columns with real code, so it cannot claim what is not so.
+- `/docs/sources` lists what the facts are based on, from `src/lib/sources.ts`. Every new component or tool that states a rate, a rule or a list adds its sources there. Finance tools and others are planned.
+- The facts under "Checked Against Published Sources" are written by hand in `page.tsx`. Correct them when the data changes.
+- Search (`site/search.tsx`, Ctrl K or ⌘K, and the list on the home page) is the library's own `nepali-search.ts` over `lib/docs.ts`. Each page has `keywords` in Nepali and in English letters, and a `sample`. Give a new component both.
+- The docs are grouped by what a component is for: dates, people, places, money, lists, forms, functions.
+- Themes (`lib/themes.ts`, and again in `globals.css`) set `--primary` and `--brand` (ने, the line on top, the bar of the form). Only the default Sky has two colours, blue and red. The sky itself stays.
+- `src/components/scenes/scenes.tsx` still draws a small film for each component, in em tied to the width of the stage. Cards play under the pointer or focus, a docs page plays its scene once, and with reduced motion they show the last frame.
+- Nothing in `src/registry` changed, except the receipt.
+- Checked with axe on every page in light and dark, and with every theme on the home page. What it still reports is in the registry: the calendar's day buttons, whose names are dates in words and leave out the small AD number, and the ने button of the text input.
+- Not checked on a real phone.
 
 ## Data corrections (2026-12-22)
 
@@ -129,6 +139,7 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - The event calendar has no holidays of its own; people pass theirs with `holiday: true`.
 - The countdown rounds down, so that nobody counts on time that isn't there.
 - The receipt is a drawing of a bill, not billing software approved by the Inland Revenue Department. The docs say so.
+- Receipt (2026-12-26): the `sheet` layout follows अनुसूची ५ in the department's notice on the 26th amendment of the VAT Rules (2081). Rice is exempt from VAT, so examples must not tax it. The paper is white with black ink in every theme, because dark mode printed pale text. `printReceipt` hides the rest of the page with `:has()`.
 - `nepali-preeti.ts` is our own, because the `preeti` package is non-commercial. It reads back 1,589 words written by an independent MIT encoder without a mistake.
 - `nepali-slug.ts`: the rules for silent vowels were measured on the place names of the address data. About 82% come out as they are written, apart from v/w and the like.
 - Fixed on the way: `timeZone` marked the wrong day as today, and typed dates ignored `startMonth` and `endMonth`.

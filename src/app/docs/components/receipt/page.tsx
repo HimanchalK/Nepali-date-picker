@@ -1,4 +1,8 @@
-import { ReceiptDemo } from "@/components/docs/demos"
+import {
+  ReceiptDemo,
+  TaxInvoiceDemo,
+  VatIncludedDemo,
+} from "@/components/docs/demos"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
@@ -29,18 +33,20 @@ export default function Page() {
   date="2026-12-26"
   customer="सीता श्रेष्ठ"
   items={[
-    { name: "बासमती चामल", rate: 1850, quantity: 2, unit: "बोरा" },
-    { name: "चिनी", rate: 95, quantity: 1.5, unit: "केजी" },
-    { name: "इलाम चिया", rate: 420 },
+    { name: "बासमती चामल", rate: 1850, quantity: 2, unit: "बोरा", exempt: true },
+    { name: "नुहाउने साबुन", rate: 65, quantity: 4, unit: "थान" },
+    { name: "प्रेसर कुकर", detail: "५ लिटर", rate: 2400 },
   ]}
-  discount={62.5}
+  discount="5%"
   vatPercent={13}
   paidBy="नगद"
+  received={7000}
   note="धन्यवाद, फेरि भेटौंला।"
 />`}>
 <ReceiptDemo />
 </Example>
-<Text>It adds up the bill for you, in whole paisa, so that the lines always come to the total. It has no state, so it works in a server component too.</Text>
+<Text>Give it what was sold, and it adds up the bill in whole paisa, so the lines always come to the total. Rice has no VAT in Nepal, so it is marked <code>exempt</code>: the discount is shared out, and only the rest is taxed.</Text>
+<Text>The paper is white in a dark theme too, as it will be when it is printed. It has no state, so it works in a server component.</Text>
             </>
           ),
         },
@@ -53,21 +59,78 @@ export default function Page() {
           ),
         },
         {
-          title: "Props",
+          title: "Tax invoice",
           content: (
             <>
-<PropsTable label="NepaliReceipt props" rows={[
-            ["seller", "{ name, address?, phone?, pan? }", "Who gives the bill."],
-            ["items", "{ name, rate, quantity?, unit? }[]", "What was bought. The rate is for one, in rupees."],
-            ["date", "Date | string", "Shown in BS, with the AD date in small print."],
-            ["number, customer, paidBy", "string", "Lines that are left out if you don’t give them."],
-            ["discount", "number", "In rupees, taken off before VAT."],
-            ["vatPercent", "number", "Such as 13. Without it there is no line for VAT."],
-            ["note", "ReactNode", "The last line."],
-            ["animated", "boolean", "Comes out of a printer when it appears. Not for people who asked for less motion."],
-            ["locale", '"en" | "ne"', "Language of the bill. Defaults to English."],
-          ]}
-        />
+<Example code={`<NepaliReceipt
+  layout="sheet"
+  title="कर बीजक"
+  locale="ne"
+  seller={{
+    name: "हिमाल इलेक्ट्रोनिक्स",
+    address: "न्युरोड, काठमाडौँ",
+    phone: "01-6610000",
+    pan: "300000000",
+  }}
+  number="०८३/८४-५१२"
+  date="2026-12-25"
+  issueDate="2026-12-26"
+  customer={{
+    name: "सगरमाथा माध्यमिक विद्यालय",
+    address: "बिर्तामोड-५, झापा",
+    pan: "300000001",
+  }}
+  items={[
+    {
+      name: "ल्यापटप",
+      detail: "१४ इन्च, १६ जीबी",
+      hsCode: "8471",
+      rate: 98000,
+      quantity: 5,
+      unit: "थान",
+    },
+    {
+      name: "प्रोजेक्टर",
+      detail: "३६०० लुमेन",
+      hsCode: "8528",
+      rate: 62500,
+      quantity: 2,
+      unit: "थान",
+    },
+    { name: "जडान र तालिम", rate: 15000 },
+  ]}
+  discount={10000}
+  vatPercent={13}
+  paidBy="चेक"
+  signature
+/>`}>
+<TaxInvoiceDemo />
+</Example>
+<Text>The sheet has a place for everything in the form of a tax invoice (कर बीजक, अनुसूची ५) that the Inland Revenue Department published in 2081: both PAN numbers, the day of the sale and of the bill, HS codes, how it was paid and a signature. Imported goods need at least the first four digits of their HS code.</Text>
+<Text>This draws a bill. It does not make your software one that the department has approved for tax invoices. Ask an accountant before you send one. The form and the rules are listed under <a href="/docs/sources#bills-and-tax">Sources</a>.</Text>
+            </>
+          ),
+        },
+        {
+          title: "Rates with VAT in them",
+          content: (
+            <>
+<Example code={`<NepaliReceipt
+  seller={{ name: "Himal Café", address: "Lakeside, Pokhara", pan: "300000000" }}
+  number={88}
+  date="2026-12-26"
+  items={[
+    { name: "Chicken momo", rate: 250, quantity: 2 },
+    { name: "Milk tea", rate: 60, quantity: 3 },
+  ]}
+  vatPercent={13}
+  ratesIncludeVat
+  paidBy="eSewa"
+  copy={1}
+/>`}>
+<VatIncludedDemo />
+</Example>
+<Text>A price on a packet or a menu often has VAT in it already. With <code>ratesIncludeVat</code> nothing is added, and the bill tells how much of the total is VAT. <code>copy</code> marks a bill that is printed again.</Text>
             </>
           ),
         },
@@ -75,15 +138,57 @@ export default function Page() {
           title: "Print on paper",
           content: (
             <>
-<Example code={`<div className="print:hidden">…the rest of the page…</div>
+<Example code={`import { printReceipt } from "@/lib/nepali-receipt-print"
 
-<NepaliReceipt {...bill} className="mx-auto" />
+const bill = React.useRef<HTMLElement>(null)
 
-<button className="print:hidden" onClick={() => window.print()}>
-  Print
-</button>`}>
-<p>Hide the rest of the page with <code>print:hidden</code>, and call <code>window.print()</code>.</p>
+<NepaliReceipt ref={bill} {...props} />
+
+<button onClick={() => printReceipt(bill.current)}>Print</button>
+
+// Or choose the paper.
+printReceipt(bill.current, "A5")
+printReceipt(bill.current, "80mm 200mm")`}>
+<p>Press Print above a bill on this page.</p>
 </Example>
+<Text>Only the bill is printed, not the page around it. The second value is the size of the paper. Without it, the printer decides.</Text>
+            </>
+          ),
+        },
+        {
+          title: "Props",
+          content: (
+            <>
+<PropsTable label="NepaliReceipt props" rows={[
+            ["seller", "{ name, address?, phone?, pan? }", "Who gives the bill."],
+            ["items", "ReceiptItem[]", "What was sold."],
+            ["date", "Date | string", "Day of the sale. Shown in BS, with the AD date in small print."],
+            ["issueDate", "Date | string", "Day the bill was made, if that was another day."],
+            ["layout", '"roll" | "sheet"', "A roll of a till, or a sheet with a column for everything. Defaults to a roll."],
+            ["title", "string", "What kind of bill it is, such as “Tax Invoice”."],
+            ["number", "string | number", "Bill number."],
+            ["customer", "string | { name, address?, phone?, pan? }", "Who gets the bill."],
+            ["discount", 'number | "5%"', "In rupees, or a part of the bill. Taken off before VAT."],
+            ["vatPercent", "number", "Such as 13. Without it there is no line for VAT."],
+            ["ratesIncludeVat", "boolean", "The rates have VAT in them already."],
+            ["paidBy", "string", "Such as “Cash” or “eSewa”."],
+            ["received", "number", "Cash handed over. The change is worked out."],
+            ["copy", "number", "Which copy of the original this is."],
+            ["signature", "boolean", "A line for the seller to sign on."],
+            ["note", "ReactNode", "Below everything: a thank you, or a QR code."],
+            ["animated", "boolean", "Comes out of a printer when it appears. Not for people who asked for less motion."],
+            ["locale", '"en" | "ne"', "Language of the bill. Defaults to English."],
+          ]}
+        />
+<PropsTable label="ReceiptItem" rows={[
+            ["name", "string", "What it is."],
+            ["rate", "number", "For one, in rupees."],
+            ["quantity, unit", "number, string", "Such as 1.5 and “kg”. The quantity is 1 by default."],
+            ["detail", "string", "Size, model or brand, under the name."],
+            ["hsCode", "string", "Harmonized System code."],
+            ["exempt", "boolean", "No VAT is charged on it."],
+          ]}
+        />
             </>
           ),
         },
@@ -93,12 +198,17 @@ export default function Page() {
             <>
 <Example code={`import { getReceiptTotals } from "@/lib/nepali-receipt"
 
-getReceiptTotals(items, { discount: 62.5, vatPercent: 13 })
-// { amounts: [3700, 142.5, 420], subtotal: 4262.5, discount: 62.5,
-//   taxable: 4200, vat: 546, total: 4746 }`}>
-<p className="font-mono text-sm">4262.5 − 62.5 + 13% = 4746</p>
+getReceiptTotals(
+  [
+    { name: "Rice", rate: 3000, exempt: true },
+    { name: "Soap", rate: 1000 },
+  ],
+  { discount: "10%", vatPercent: 13 }
+)
+// { amounts: [3000, 1000], subtotal: 4000, discount: 400,
+//   exempt: 2700, taxable: 900, vat: 117, total: 3717 }`}>
+<p className="font-mono text-sm">2700 + 900 + 13% = 3717</p>
 </Example>
-<Text>This draws a bill. It does not make your software one that the Inland Revenue Department has approved for tax invoices.</Text>
             </>
           ),
         },

@@ -1,11 +1,16 @@
 import { SceneCard } from "@/components/scenes/scene-card"
-import { DOCS_PAGES, docsMetadata } from "@/lib/docs"
+import { DOCS, DOCS_PAGES, docsMetadata, slugify } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
 
 const { title, description } = DOCS_PAGES.find(
   ({ href }) => href === "/docs/components"
 )!
+
+const GROUPS = DOCS.map((group) => ({
+  ...group,
+  pages: group.pages.filter((page) => page.scene),
+})).filter(({ pages }) => pages.length > 0)
 
 export default function Page() {
   return (
@@ -16,16 +21,27 @@ export default function Page() {
       <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
         {description}
       </p>
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {DOCS_PAGES.map(
-          (page) =>
-            page.scene && (
+      {GROUPS.map((group) => (
+        <section
+          key={group.title}
+          aria-labelledby={slugify(group.title)}
+          className="mt-12"
+        >
+          <h2
+            id={slugify(group.title)}
+            className="text-2xl leading-snug font-semibold tracking-tight"
+          >
+            {group.title}
+          </h2>
+          <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {group.pages.map((page) => (
               <li key={page.href} className="grid">
-                <SceneCard page={page} scene={page.scene} />
+                <SceneCard page={page} scene={page.scene!} />
               </li>
-            )
-        )}
-      </ul>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }

@@ -1,134 +1,152 @@
 import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
 
-import { FormDemo } from "@/components/home/form-demo"
-import {
-  FieldGrid,
-  LanguageSwitch,
-  Playground,
-} from "@/components/home/playground"
-import { Film } from "@/components/scenes/film"
+import { Comparison } from "@/components/home/comparison"
+import { Finder } from "@/components/home/finder"
+import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { InstallCommand } from "@/components/site/install-command"
-import { Wordmark } from "@/components/site/logo"
 import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8"
 
 const button =
-  "inline-flex h-12 items-center gap-2.5 rounded-lg px-5 text-lg font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+  "inline-flex h-12 items-center rounded-lg px-4 font-medium sm:px-5 sm:text-lg outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
-/** A heading that hangs from the bar, and something to use beside it. */
+const CHECKS = [
+  [
+    "126 years",
+    "BS 1975 to 2100, compared with four published datasets. Five years were corrected.",
+  ],
+  [
+    "753 places",
+    "Every local level, with its wards. The total of 6,743 wards is the official one.",
+  ],
+  [
+    "Six time zones",
+    "The date tests run from Pago Pago to Kiritimati, so a birthday stays on its day.",
+  ],
+  [
+    "Still open",
+    "BS 2084 onwards is not official until it is published. Spellings of places have not been checked against a government list.",
+  ],
+]
+
 function SectionHeading({
   id,
   title,
-  text,
   children,
 }: {
   id: string
   title: string
-  text: string
-  children?: React.ReactNode
+  children: string
 }) {
   return (
-    <div className="hang mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div className="min-w-0">
-        <h2
-          id={id}
-          className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
-        >
-          {title}
-        </h2>
-        <p className="mt-2 max-w-prose text-lg leading-snug text-muted-foreground">
-          {text}
-        </p>
-      </div>
-      {children}
+    <div>
+      <h2
+        id={id}
+        className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+      >
+        {title}
+      </h2>
+      <p className="mt-2 max-w-prose text-lg leading-normal text-muted-foreground">
+        {children}
+      </p>
     </div>
   )
 }
 
 export default function HomePage() {
   return (
-    <Playground>
-      <Header className={wrap} />
+    <>
+      <Header />
       <main id="content" tabIndex={-1} className="outline-none">
-        <div className="overflow-x-clip pt-6 [--word:clamp(13rem,58vw,17rem)] sm:pt-8 lg:[--word:20rem]">
-          <div className={wrap}>
-            <Wordmark className="block w-(--word)" />
-            <div className="mt-8 grid items-end gap-x-14 gap-y-7 lg:grid-cols-2">
-              <div>
-                <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-                  Form Fields for Nepal
-                </h1>
-                <p className="mt-3 max-w-[33rem] text-lg leading-normal text-muted-foreground">
-                  React components for Nepali typing, Bikram Sambat dates,
-                  addresses, rupees and phone numbers. Install one and it uses
-                  your shadcn theme.
-                </p>
+        <div className="sky">
+          <div
+            className={`${wrap} grid items-center gap-x-16 gap-y-12 pt-10 pb-16 sm:pt-12 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)]`}
+          >
+            <div>
+              <h1 className="text-[2.6rem] leading-[1.06] font-semibold tracking-tight sm:text-6xl">
+                React Components for Nepal
+              </h1>
+              <p className="mt-4 max-w-[33rem] text-lg leading-normal text-muted-foreground sm:text-xl sm:leading-normal">
+                Bikram Sambat dates, Nepali typing, addresses down to the ward,
+                lakh and crore. Copy them into your project, and the code is
+                yours.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="/docs/components"
+                  className={`${button} bg-primary text-primary-foreground`}
+                >
+                  <span className="leading-none">Browse Components</span>
+                </Link>
+                <Link
+                  href="/docs"
+                  className={`${button} border-[1.5px] border-foreground`}
+                >
+                  <span className="leading-none">Read the Docs</span>
+                </Link>
               </div>
-              <div className="min-w-0">
+              <div className="mt-7 max-w-[33rem]">
                 <InstallCommand item="nepali-date-picker" />
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/docs/components"
-                className={`${button} bg-primary text-primary-foreground hover:bg-primary/88`}
-              >
-                <span className="nudge leading-none">Browse Components</span>
-                <ArrowRightIcon aria-hidden className="size-4.5" />
-              </Link>
-              <Link
-                href="/docs"
-                className={`${button} border bg-card hover:border-input hover:bg-accent`}
-              >
-                <span className="nudge leading-none">Read the Docs</span>
-              </Link>
-            </div>
-            <div className="mt-10">
-              <Film />
-            </div>
+            <SelfFillingForm />
           </div>
         </div>
 
-        <section aria-labelledby="fields" className={`${wrap} pt-24 sm:pt-32`}>
-          <SectionHeading
-            id="fields"
-            title="Try Every Field"
-            text="These are the real components. Type, pick and see what your code receives."
-          >
-            <LanguageSwitch />
+        <section aria-labelledby="compare" className={`${wrap} pt-14 sm:pt-20`}>
+          <SectionHeading id="compare" title="What a Normal Input Gets Wrong">
+            Small things, but people in Nepal meet them on every form.
           </SectionHeading>
-          <FieldGrid />
+          <div className="mt-8">
+            <Comparison />
+          </div>
         </section>
 
-        <section aria-labelledby="form" className={`${wrap} pt-24 sm:pt-32`}>
-          <SectionHeading
-            id="form"
-            title="One Form, Start to Finish"
-            text="Type your name in English and it is written in Nepali too. Search for “birtamod 5” and the address fills itself in."
-          />
-          <FormDemo />
-          <div className="mt-6 max-w-2xl">
-            <InstallCommand item="nepali-application-form" />
+        <section aria-labelledby="find" className={`${wrap} pt-20 sm:pt-28`}>
+          <SectionHeading id="find" title="Find What You Need">
+            Search in English, in Nepali, or in Nepali with English letters.
+          </SectionHeading>
+          <div className="mt-6">
+            <Finder />
           </div>
         </section>
 
         <section
-          aria-labelledby="theme"
-          className={`${wrap} pt-24 pb-24 sm:pt-32`}
+          aria-labelledby="checked"
+          className={`${wrap} grid gap-x-16 gap-y-8 pt-16 sm:pt-24 lg:grid-cols-[1fr_1.5fr]`}
         >
-          <SectionHeading
-            id="theme"
-            title="Wears Your Colours"
-            text="The fields read your shadcn theme. Choose one here, the whole site follows, and copy it if you like it."
-          />
-          <div className="grid items-start gap-6 lg:grid-cols-2">
+          <SectionHeading id="checked" title="Checked Against Published Sources">
+            BS month lengths follow no formula, so a wrong table means a wrong
+            birthday. Here is what was checked, and what is still open.
+          </SectionHeading>
+          <dl>
+            {CHECKS.map(([title, text]) => (
+              <div
+                key={title}
+                className="grid gap-x-6 gap-y-1 border-t pt-5 pb-4 sm:grid-cols-[11rem_1fr]"
+              >
+                <dt className="text-2xl leading-tight font-semibold">{title}</dt>
+                <dd className="max-w-prose leading-normal">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section
+          aria-labelledby="theme"
+          className={`${wrap} grid gap-x-16 gap-y-8 pt-20 pb-24 sm:pt-28 lg:grid-cols-[1fr_1.5fr]`}
+        >
+          <SectionHeading id="theme" title="It Takes Your Theme">
+            The components read the shadcn colours your project already has. Try
+            one here, and every component on the site follows.
+          </SectionHeading>
+          <div className="min-w-0 space-y-4">
             <ThemeSwatches
               name="page-theme"
-              className="[&_label]:h-14 [&_label]:w-[calc(50%-0.125rem)] [&_label]:text-base"
+              className="[&_label]:h-12 [&_label]:border-border [&_label]:px-4 [&_label]:text-base [&>div]:gap-2"
             />
             <ThemeCode />
           </div>
@@ -137,6 +155,6 @@ export default function HomePage() {
       <div className={wrap}>
         <Footer />
       </div>
-    </Playground>
+    </>
   )
 }
