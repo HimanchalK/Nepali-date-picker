@@ -283,6 +283,22 @@
       ]
     },
     {
+      "name": "nepali-receipt",
+      "type": "registry:ui",
+      "title": "Nepali Receipt",
+      "description": "Paper bill with a Bikram Sambat date, lakh commas, VAT and the amount in words.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-receipt.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-receipt.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",

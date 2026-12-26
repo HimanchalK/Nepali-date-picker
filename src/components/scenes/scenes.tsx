@@ -645,6 +645,40 @@ function WheelScene({ step }: SceneProps) {
   )
 }
 
+const BOUGHT = [
+  ["चामल", 3700],
+  ["चिनी", 142.5],
+  ["चिया", 420],
+] as const
+
+function ReceiptScene({ step }: SceneProps) {
+  const total = BOUGHT.reduce((sum, [, amount]) => sum + amount, 0)
+  const lines = [
+    <p key="date" className="text-center">२०८३ पौष ११</p>,
+    ...BOUGHT.map(([name, amount]) => (
+      <p key={name} className="flex justify-between">
+        <span>{name}</span>
+        <span>{formatAmount(amount, "ne")}</span>
+      </p>
+    )),
+    <p key="total" className="flex justify-between border-t border-dashed border-current/40 pt-[0.3em] text-[1.2em] font-bold">
+      <span>जम्मा</span>
+      <span>{formatAmount(total, "ne")}</span>
+    </p>,
+  ]
+  return (
+    <Hang>
+      <div
+        lang="ne"
+        style={{ transform: `translateY(${Math.min(0, step * 1.6 - 9)}em)` }}
+        className="h-[9em] w-[14em] space-y-[0.35em] bg-card px-[1em] pt-[0.8em] leading-[1.15] font-medium text-card-foreground transition-transform duration-300 ease-[steps(5)] [mask:conic-gradient(from_-45deg_at_bottom,#0000,#000_1deg_89deg,#0000_90deg)_50%/0.7em_100%] motion-reduce:transition-none"
+      >
+        {lines}
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -738,6 +772,7 @@ export const SCENES = {
   "map-picker": scene(MapScene, JOURNEY.length, 650),
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),
+  receipt: scene(ReceiptScene, 7, 420),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

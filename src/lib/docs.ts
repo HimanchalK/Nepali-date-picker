@@ -127,6 +127,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Data table",
         "Sorts क to ज्ञ, finds names typed in English letters, and shows BS dates and lakh and crore."
       ),
+      component(
+        "receipt",
+        "Receipt",
+        "A paper bill with a BS date, lakh commas, VAT and the amount in words. It can print itself."
+      ),
       // more
     ],
   },

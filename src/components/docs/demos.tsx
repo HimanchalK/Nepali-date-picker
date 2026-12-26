@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { useOpened } from "@/components/docs/use-opened"
+import { NepaliReceipt } from "@/registry/nepali/ui/nepali-receipt"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -468,5 +469,43 @@ export function WheelPopoverDemo() {
         />
       </PopoverContent>
     </Popover>
+  )
+}
+
+export function ReceiptDemo() {
+  const [printed, setPrinted] = React.useState(0)
+  return (
+    <div className="flex w-full flex-col items-center gap-5">
+      <button
+        type="button"
+        onClick={() => setPrinted(printed + 1)}
+        className={buttonVariants({ variant: "outline" })}
+      >
+        Print again
+      </button>
+      <NepaliReceipt
+        key={printed}
+        animated
+        locale="ne"
+        seller={{
+          name: "श्री गणेश स्टोर्स",
+          address: "सूर्यविनायक, भक्तपुर",
+          phone: "01-6610000",
+          pan: "300000000",
+        }}
+        number={1024}
+        date="2026-12-26"
+        customer="सीता श्रेष्ठ"
+        items={[
+          { name: "बासमती चामल", rate: 1850, quantity: 2, unit: "बोरा" },
+          { name: "चिनी", rate: 95, quantity: 1.5, unit: "केजी" },
+          { name: "इलाम चिया", rate: 420 },
+        ]}
+        discount={62.5}
+        vatPercent={13}
+        paidBy="नगद"
+        note="धन्यवाद, फेरि भेटौंला।"
+      />
+    </div>
   )
 }
