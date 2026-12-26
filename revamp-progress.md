@@ -6,8 +6,7 @@ Handoff notes. Last updated: 2026-12-26.
 
 ## Start here (2026-12-26)
 
-- The branch `search-and-display` holds 18 new pieces, finished and tested. It is ahead of `main`, not pushed and not merged: the owner checks it, merges and pushes.
-- Until it is merged, start new work from `search-and-display`, not from `main`.
+- The 18 new pieces from `search-and-display` are finished, tested and merged into `main`. Start new work from `main`.
 - What was added and why is under "More components". What is open is under "Left to do", and what could come next under "Ideas not started".
 
 How each component is done: its files in `src/registry/nepali/`, an entry in `registry.json`, tests in `__tests__/`, a page in `src/app/docs/components/` listed in `src/lib/docs.ts`, a scene, and a row in the README. Test it before starting the next one.
@@ -150,7 +149,6 @@ From the owner's list. None is decided or designed.
 
 ## Left to do
 
-- [ ] Owner: check `search-and-display`, merge and push.
 - [ ] Have a Nepali speaker read the Nepali words in the new components (`TEXT` at the top of each file).
 - [ ] Try the wheel picker, code input and map on a real Android phone and an iPhone.
 
