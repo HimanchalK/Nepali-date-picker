@@ -834,6 +834,105 @@ function FilterScene({ step }: SceneProps) {
   )
 }
 
+const STEP_NAMES = ["विद्यार्थी", "अभिभावक", "ठेगाना", "कागजात"]
+
+function StepsScene({ step }: SceneProps) {
+  const at = Math.min(step, STEP_NAMES.length)
+  return (
+    <Hang className="justify-center">
+      <div lang="ne" className="relative mt-[-1.4em] flex w-[18em] justify-between">
+        <div className="absolute inset-x-[1.5em] top-[1.35em] h-[0.3em] bg-current/25">
+          <div
+            style={{ transform: `scaleX(${Math.min(1, at / (STEP_NAMES.length - 1))})` }}
+            className="h-full origin-left bg-current transition-transform duration-700 ease-out motion-reduce:transition-none"
+          />
+        </div>
+        {STEP_NAMES.map((name, i) => (
+          <div key={name} className="relative flex w-[4em] flex-col items-center">
+            <span
+              className={cn(
+                "flex size-[3em] items-center justify-center rounded-full border-[0.25em] border-current transition-colors duration-300 motion-reduce:transition-none",
+                i < at ? "bg-card" : "bg-stage"
+              )}
+            >
+              <span
+                className={cn(
+                  "text-[1.5em] leading-none font-bold",
+                  i < at && "text-card-foreground"
+                )}
+              >
+                {i < at ? "✓" : toDevanagariDigits(i + 1)}
+              </span>
+            </span>
+            <span
+              className={cn(
+                "mt-[0.7em] leading-none font-medium whitespace-nowrap transition-opacity duration-300 motion-reduce:transition-none",
+                i > at && "opacity-60"
+              )}
+            >
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
+const SENT_CODE = "482913"
+
+function CodeScene({ step }: SceneProps) {
+  return (
+    <Hang className="justify-center">
+      <div className="mt-[-1.4em] flex gap-[0.4em]">
+        {[...SENT_CODE].map((digit, i) => (
+          <span
+            key={i}
+            className={cn(
+              "flex h-[3.4em] w-[2.6em] items-center justify-center rounded-[0.5em] transition-colors duration-200 motion-reduce:transition-none",
+              i < step ? "bg-card text-card-foreground" : "bg-current/25"
+            )}
+          >
+            <span className="text-[1.9em] leading-none font-bold">
+              {i < step ? toDevanagariDigits(digit) : i === step && <Caret />}
+            </span>
+          </span>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
+function CountdownScene({ step }: SceneProps) {
+  const days = 12 - step
+  return (
+    <Hang className="justify-center">
+      <div lang="ne" className="mt-[-1.4em] flex items-center gap-[1.2em]">
+        <div className={cn("relative h-[5.6em] w-[6.4em] overflow-hidden rounded-[0.7em] bg-card text-card-foreground")}>
+          {[days + 1, days].map((day, i) => (
+            <span
+              key={day}
+              className={cn(
+                "absolute inset-0 flex items-center justify-center pt-[0.8em] transition-[translate] duration-500 ease-in-out motion-reduce:transition-none",
+                i === 0 ? "translate-y-full" : "starting:-translate-y-full"
+              )}
+            >
+              <span className="text-[3.6em] leading-none font-bold tabular-nums">
+                {toDevanagariDigits(day)}
+              </span>
+            </span>
+          ))}
+        </div>
+        <p className="text-[1.6em] leading-[1.35] font-semibold">
+          दिन
+          <br />
+          बाँकी
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -932,6 +1031,9 @@ export const SCENES = {
   timeline: scene(TimelineScene, 6, 800),
   "activity-graph": scene(ActivityScene, 17, 160),
   "date-filter": scene(FilterScene, 5, 1200),
+  "form-steps": scene(StepsScene, 6, 850),
+  "code-input": scene(CodeScene, 7, 380),
+  countdown: scene(CountdownScene, 6, 1000),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

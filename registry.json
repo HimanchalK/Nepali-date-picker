@@ -390,6 +390,47 @@
       }
     },
     {
+      "name": "nepali-form-steps",
+      "type": "registry:ui",
+      "title": "Nepali Form Steps",
+      "description": "A long form in steps with Nepali numbers, where each step is checked before the next.",
+      "dependencies": ["cn", "date-fns", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-form-steps.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-code-input",
+      "type": "registry:ui",
+      "title": "Nepali Code Input",
+      "description": "Field for a code from a text message in English or Nepali digits, with a countdown to send it again.",
+      "dependencies": ["cn", "date-fns"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-code-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-countdown",
+      "type": "registry:ui",
+      "title": "Nepali Countdown",
+      "description": "Days, hours, minutes and seconds left, in English or Nepali.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-countdown.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",

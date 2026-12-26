@@ -29,6 +29,8 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
+| `nepali-code-input` | `NepaliCodeInput`, a code from a text message in either kind of digits, with "send again" |
+| `nepali-form-steps` | `NepaliStepForm` and `NepaliSteps`, a long form in steps, १, २, ३ |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
@@ -37,6 +39,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
 | `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
 | `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |
+| `nepali-countdown` | `NepaliCountdown`, "SEE सुरु हुन १२ दिन बाँकी" |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |

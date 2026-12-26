@@ -60,6 +60,12 @@ import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
 import { NepaliTimeline } from "@/registry/nepali/ui/nepali-timeline"
 import { NepaliActivityGraph } from "@/registry/nepali/ui/nepali-activity-graph"
 import { NepaliDateFilter } from "@/registry/nepali/ui/nepali-date-filter"
+import {
+  NepaliStepForm,
+  NepaliSteps,
+} from "@/registry/nepali/ui/nepali-form-steps"
+import { NepaliCodeInput } from "@/registry/nepali/ui/nepali-code-input"
+import { NepaliCountdown } from "@/registry/nepali/ui/nepali-countdown"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -651,6 +657,127 @@ export function DateFilterDemo() {
         emptyText="यो अवधिमा कोही भर्ना भएनन्।"
         locale="ne"
       />
+    </div>
+  )
+}
+
+export function StepFormDemo() {
+  const [sent, setSent] = React.useState<string>()
+  return (
+    <div className="w-full max-w-lg">
+      <NepaliStepForm
+        locale="ne"
+        steps={[
+          {
+            label: "विद्यार्थी",
+            content: (
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="step-name">नाम</FieldLabel>
+                  <NepaliTextInput id="step-name" name="student" required />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="step-dob">जन्म मिति</FieldLabel>
+                  <NepaliDateInput id="step-dob" name="dob" locale="ne" required />
+                </Field>
+              </FieldGroup>
+            ),
+          },
+          {
+            label: "अभिभावक",
+            content: (
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="step-parent">अभिभावकको नाम</FieldLabel>
+                  <NepaliTextInput id="step-parent" name="parent" required />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="step-phone">फोन</FieldLabel>
+                  <NepaliPhoneInput id="step-phone" name="phone" locale="ne" />
+                </Field>
+              </FieldGroup>
+            ),
+          },
+          {
+            label: "ठेगाना",
+            content: <NepaliAddressPicker name="address" smallest="district" locale="ne" />,
+          },
+        ]}
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSent(String(new FormData(event.currentTarget).get("student")).trim())
+        }}
+      />
+      <p role="status" className="mt-4 min-h-6 text-center">
+        {sent && `${sent}को फारम पेस भयो।`}
+      </p>
+    </div>
+  )
+}
+
+export function StepsDemo() {
+  const [step, setStep] = React.useState(1)
+  return (
+    <NepaliSteps
+      current={step}
+      onStepChange={setStep}
+      steps={[{ label: "Apply" }, { label: "Upload" }, { label: "Pay" }, { label: "Done" }]}
+    />
+  )
+}
+
+export function CodeDemo() {
+  const [code, setCode] = React.useState("")
+  const isWrong = code.length === 6 && code !== "123456"
+  return (
+    <div className="space-y-3">
+      <NepaliCodeInput
+        value={code}
+        onValueChange={setCode}
+        onResend={() => {}}
+        resendAfter={30}
+        aria-invalid={isWrong}
+        aria-describedby="code-help"
+        locale="ne"
+      />
+      <p id="code-help" role="status" className="text-sm">
+        {isWrong
+          ? "कोड मिलेन। १२३४५६ प्रयास गर्नुहोस्।"
+          : code.length === 6
+            ? "धन्यवाद, कोड मिल्यो।"
+            : "९८XXXXXX१२ मा पठाइएको कोड लेख्नुहोस्।"}
+      </p>
+    </div>
+  )
+}
+
+/** The day that comes after some days, on the clock of the visitor. */
+function useInDays(days: number) {
+  const opened = useOpened()
+  return opened ? format(addDays(new Date(opened), days), "yyyy-MM-dd") : null
+}
+
+export function CountdownDemo() {
+  const day = useInDays(12)
+  return (
+    <p className="min-h-8 text-xl">
+      {day && <NepaliCountdown until={day} label="SEE सुरु हुन" locale="ne" />}
+    </p>
+  )
+}
+
+export function CountdownBoxesDemo() {
+  const day = useInDays(5)
+  return (
+    <div className="min-h-32">
+      {day && (
+        <NepaliCountdown
+          variant="boxes"
+          until={day}
+          label="भर्ना बन्द हुन"
+          locale="ne"
+        />
+      )}
     </div>
   )
 }

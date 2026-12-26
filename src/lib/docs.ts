@@ -112,6 +112,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Search",
         "A dropdown that finds श्रेष्ठ when you type “shrestha”, in any list you give it."
       ),
+      component(
+        "code-input",
+        "Code input",
+        "The code of a text message, in English or Nepali digits, with “send again” that counts down."
+      ),
+      component(
+        "form-steps",
+        "Form steps",
+        "A long form in steps, १, २, ३. Each step is checked before the next, and nothing is lost."
+      ),
     ],
   },
   {
@@ -151,6 +161,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "activity-graph",
         "Activity graph",
         "A square for each day, by Nepali month. For attendance, habits, sales or study."
+      ),
+      component(
+        "countdown",
+        "Countdown",
+        "“SEE सुरु हुन १२ दिन बाँकी”, or boxes that count days, hours, minutes and seconds."
       ),
       // more
     ],
