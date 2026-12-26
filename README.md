@@ -30,6 +30,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
+| `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |

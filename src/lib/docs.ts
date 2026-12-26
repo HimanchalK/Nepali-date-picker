@@ -117,6 +117,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Avatar",
         "A photo or initials that respect Nepali letters: श्रेष्ठ becomes श्रे, not श."
       ),
+      component(
+        "data-table",
+        "Data table",
+        "Sorts क to ज्ञ, finds names typed in English letters, and shows BS dates and lakh and crore."
+      ),
       // more
     ],
   },

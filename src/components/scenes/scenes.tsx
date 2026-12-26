@@ -32,6 +32,7 @@ import {
   MAP_WIDTH,
   PROVINCE_SHAPES,
 } from "@/registry/nepali/lib/nepali-map-data"
+import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 
 /*
  * Short films of the fields, drawn with the functions of the library itself.
@@ -559,6 +560,41 @@ function MapScene({ step }: SceneProps) {
   )
 }
 
+const ROLL = ["सीता", "ज्ञानु", "कमल", "राम", "अनिता"]
+const ROLL_IN_ORDER = sortNepali(ROLL)
+
+function TableScene({ step }: SceneProps) {
+  const isSorted = step > 1
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "relative h-[9.6em] w-[11em] text-[1.02em]")}>
+        <p className="flex items-center gap-[0.4em] px-[0.9em] pt-[0.75em] leading-none opacity-70">
+          नाम
+          <span
+            className={cn(
+              "transition-transform duration-500 motion-reduce:transition-none",
+              isSorted && "rotate-180"
+            )}
+          >
+            ↑
+          </span>
+        </p>
+        {ROLL.map((name, i) => (
+          <p
+            key={name}
+            style={{
+              transform: `translateY(${(isSorted ? ROLL_IN_ORDER.indexOf(name) : i) * 1.5}em)`,
+            }}
+            className="absolute inset-x-0 top-[1.95em] h-[1.5em] border-t px-[0.9em] pt-[0.32em] leading-none font-semibold transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+          >
+            {name}
+          </p>
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -650,6 +686,7 @@ export const SCENES = {
   display: scene(DisplayScene, SHOWN.length + 1, 600),
   avatar: scene(AvatarScene, FACES.length * 2, 800),
   "map-picker": scene(MapScene, JOURNEY.length, 650),
+  "data-table": scene(TableScene, 4, 900),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

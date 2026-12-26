@@ -30,6 +30,10 @@ import { NepaliSearch } from "@/registry/nepali/ui/nepali-search"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
 import { NepaliMapPicker } from "@/registry/nepali/ui/nepali-map-picker"
+import {
+  NepaliDataTable,
+  type NepaliColumn,
+} from "@/registry/nepali/ui/nepali-data-table"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -379,4 +383,44 @@ export function MapDemo() {
 
 export function ProvinceMapDemo() {
   return <NepaliMapPicker smallest="province" locale="ne" />
+}
+
+interface Student {
+  id: number
+  name: string
+  joined: string
+  village: string
+  fee: number | null
+}
+
+const ROLL: Student[] = [
+  { id: 1, name: "सीता श्रेष्ठ", joined: "2026-04-14", village: "भक्तपुर", fee: 12500 },
+  { id: 2, name: "ज्ञानु राई", joined: "2025-04-20", village: "धरान", fee: 8750.5 },
+  { id: 3, name: "राम बहादुर थापा", joined: "2024-05-02", village: "पोखरा", fee: 125000 },
+  { id: 4, name: "क्षितिज अधिकारी", joined: "2026-04-16", village: "बुटवल", fee: null },
+  { id: 5, name: "अनिता गुरुङ", joined: "2025-12-01", village: "लमजुङ", fee: 9800 },
+  { id: 6, name: "पूजा पौडेल", joined: "2023-04-18", village: "चितवन", fee: 1234567 },
+  { id: 7, name: "त्रिलोचन जोशी", joined: "2026-07-17", village: "डोटी", fee: 15000 },
+  { id: 8, name: "कमला चौधरी", joined: "2024-04-15", village: "कैलाली", fee: 11200 },
+]
+
+const STUDENT_COLUMNS: NepaliColumn<Student>[] = [
+  { key: "name", header: "नाम" },
+  { key: "village", header: "ठेगाना" },
+  { key: "joined", header: "भर्ना मिति", type: "date" },
+  { key: "fee", header: "शुल्क (रु.)", type: "amount", total: true },
+]
+
+export function TableDemo() {
+  return (
+    <NepaliDataTable
+      caption="विद्यार्थीहरू"
+      columns={STUDENT_COLUMNS}
+      rows={ROLL}
+      search
+      pageSize={5}
+      defaultSort={{ key: "name", direction: "asc" }}
+      locale="ne"
+    />
+  )
 }

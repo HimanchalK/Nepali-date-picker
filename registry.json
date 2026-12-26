@@ -248,6 +248,27 @@
       ]
     },
     {
+      "name": "nepali-data-table",
+      "type": "registry:ui",
+      "title": "Nepali Data Table",
+      "description": "Table that sorts Nepali names in alphabetical order, finds them typed in either script, and shows BS dates and lakh and crore.",
+      "dependencies": ["cn", "date-fns", "lucide-react"],
+      "registryDependencies": ["button", "input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-data-table.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-sort.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",
