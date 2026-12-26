@@ -11,7 +11,11 @@ import {
   formatNepaliAddress,
   type NepaliAddress,
 } from "@/registry/nepali/lib/nepali-address"
-import { convertBSToAD } from "@/registry/nepali/lib/nepali-date"
+import {
+  convertBSToAD,
+  formatBSDate,
+  parseBSDate,
+} from "@/registry/nepali/lib/nepali-date"
 import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
@@ -34,6 +38,15 @@ import {
   NepaliDataTable,
   type NepaliColumn,
 } from "@/registry/nepali/ui/nepali-data-table"
+import { NepaliWheelPicker } from "@/registry/nepali/ui/nepali-wheel-picker"
+import { buttonVariants } from "@/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+import { useOpened } from "@/components/docs/use-opened"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -422,5 +435,38 @@ export function TableDemo() {
       defaultSort={{ key: "name", direction: "asc" }}
       locale="ne"
     />
+  )
+}
+
+/** Birth dates end today, which is only known in the browser. */
+export function WheelDemo({ locale = "ne" }: { locale?: "en" | "ne" }) {
+  const opened = useOpened()
+  return (
+    <NepaliWheelPicker
+      aria-label={locale === "ne" ? "जन्म मिति" : "Date of birth"}
+      startAt={parseBSDate("2060-01-01")!}
+      max={opened ? new Date(opened) : undefined}
+      locale={locale}
+    />
+  )
+}
+
+export function WheelPopoverDemo() {
+  const [date, setDate] = React.useState<Date>()
+  return (
+    <Popover>
+      <PopoverTrigger
+        className={cn(buttonVariants({ variant: "outline" }), "min-w-56")}
+      >
+        {date ? formatBSDate(date) : "Date of birth"}
+      </PopoverTrigger>
+      <PopoverContent aria-label="Date of birth" className="w-80 p-0">
+        <NepaliWheelPicker
+          value={date}
+          onValueChange={setDate}
+          className="border-0"
+        />
+      </PopoverContent>
+    </Popover>
   )
 }

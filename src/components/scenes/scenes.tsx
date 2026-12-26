@@ -17,6 +17,7 @@ import {
   groupDigits,
 } from "@/registry/nepali/lib/nepali-amount"
 import {
+  BS_MONTHS,
   convertBSToAD,
   formatBSDate,
   toDevanagariDigits,
@@ -595,6 +596,55 @@ function TableScene({ step }: SceneProps) {
   )
 }
 
+const TURNS = [
+  { year: 2052, month: 0, day: 1 },
+  { year: 2055, month: 0, day: 1 },
+  { year: 2055, month: 3, day: 1 },
+  { year: 2055, month: 3, day: 12 },
+]
+
+function SceneWheel({ items, at }: { items: readonly string[]; at: number }) {
+  return (
+    <div className="h-[9em] flex-1 overflow-hidden text-center">
+      <div
+        style={{ transform: `translateY(${(1.7 - at) * 2.05}em)` }}
+        className="transition-transform duration-1000 ease-in-out motion-reduce:transition-none"
+      >
+        {items.map((item, i) => (
+          <p
+            key={item}
+            className={cn(
+              "flex h-[2.05em] items-center justify-center transition-opacity duration-700 motion-reduce:transition-none",
+              i === at ? "font-bold" : "opacity-45"
+            )}
+          >
+            <span className={i === at ? "text-[1.25em]" : ""}>{item}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const NUMBERS = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => toDevanagariDigits(from + i))
+const WHEEL_YEARS = NUMBERS(2050, 2058)
+const WHEEL_DAYS = NUMBERS(1, 31)
+
+function WheelScene({ step }: SceneProps) {
+  const { year, month, day } = TURNS[Math.min(step, TURNS.length - 1)]
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "relative flex w-[16em] px-[0.6em]")}>
+        <div className="absolute inset-x-[0.6em] top-[3.4em] h-[2.2em] rounded-[0.4em] bg-primary/15" />
+        <SceneWheel items={WHEEL_YEARS} at={year - 2050} />
+        <SceneWheel items={BS_MONTHS.ne} at={month} />
+        <SceneWheel items={WHEEL_DAYS} at={day - 1} />
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -687,6 +737,7 @@ export const SCENES = {
   avatar: scene(AvatarScene, FACES.length * 2, 800),
   "map-picker": scene(MapScene, JOURNEY.length, 650),
   "data-table": scene(TableScene, 4, 900),
+  "wheel-picker": scene(WheelScene, 6, 1100),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

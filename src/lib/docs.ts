@@ -58,6 +58,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Type a Bikram Sambat date in English or Nepali digits, or pick it from a calendar."
       ),
       component(
+        "wheel-picker",
+        "Wheel picker",
+        "Turn three wheels for the year, month and day. Made for a date of birth on a phone."
+      ),
+      component(
         "calendar",
         "Calendar",
         "A Bikram Sambat calendar that stays open on the page, with AD dates in small print."

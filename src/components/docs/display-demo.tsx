@@ -1,7 +1,6 @@
 "use client"
 
-import * as React from "react"
-
+import { useOpened } from "@/components/docs/use-opened"
 import { NepaliAmount, NepaliDate } from "@/registry/nepali/ui/nepali-display"
 import { NepaliRelativeTime } from "@/registry/nepali/ui/nepali-relative-time"
 
@@ -16,16 +15,6 @@ const TEXT = {
   en: { caption: "Fees paid this month", name: "Student", due: "Due", paid: "Paid", amount: "Amount (Rs.)", total: "Total" },
   ne: { caption: "यस महिना तिरिएको शुल्क", name: "विद्यार्थी", due: "तिर्ने मिति", paid: "तिरेको", amount: "रकम (रु.)", total: "जम्मा" },
 }
-
-let opened = 0
-
-/** When the page was opened, which is only known in the browser. */
-const useOpened = () =>
-  React.useSyncExternalStore(
-    () => () => {},
-    () => (opened ||= Date.now()),
-    () => null
-  )
 
 export function DisplayDemo({ locale = "ne" }: { locale?: "en" | "ne" }) {
   const opened = useOpened()

@@ -269,6 +269,20 @@
       ]
     },
     {
+      "name": "nepali-wheel-picker",
+      "type": "registry:ui",
+      "title": "Nepali Wheel Picker",
+      "description": "Bikram Sambat date on three wheels for year, month and day, for dates of birth on a phone.",
+      "dependencies": ["cn", "date-fns"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-wheel-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",

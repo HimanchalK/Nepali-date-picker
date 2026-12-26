@@ -26,6 +26,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
+| `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
