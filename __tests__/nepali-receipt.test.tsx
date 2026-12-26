@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react"
 
 import { getReceiptTotals } from "@/registry/nepali/lib/nepali-receipt"
+import { printReceipt } from "@/registry/nepali/lib/nepali-receipt-print"
 import { NepaliReceipt } from "@/registry/nepali/ui/nepali-receipt"
 
 describe("getReceiptTotals", () => {
@@ -12,7 +13,7 @@ describe("getReceiptTotals", () => {
   })
   it("takes the discount off before VAT", () => {
     expect(getReceiptTotals([{ name: "a", rate: 500, quantity: 2 }, { name: "b", rate: 99.99 }], { discount: 100, vatPercent: 13 })).toEqual({
-      amounts: [1000, 99.99], subtotal: 1099.99, discount: 100, taxable: 999.99, vat: 130, total: 1129.99,
+      amounts: [1000, 99.99], subtotal: 1099.99, discount: 100, taxable: 999.99, exempt: 0, vat: 130, total: 1129.99,
     })
   })
   it("always comes to its parts", () => {
@@ -21,6 +22,27 @@ describe("getReceiptTotals", () => {
       const p = (n: number) => Math.round(n * 100)
       expect(p(t.amounts[0]) + p(t.amounts[1])).toBe(p(t.subtotal))
       expect(p(t.subtotal) - p(t.discount) + p(t.vat)).toBe(p(t.total))
+    }
+  })
+  it("takes a discount in percent", () => {
+    expect(getReceiptTotals([{ name: "a", rate: 1000 }], { discount: "5%", vatPercent: 13 })).toMatchObject({ discount: 50, taxable: 950, vat: 123.5, total: 1073.5 })
+    expect(getReceiptTotals([{ name: "a", rate: 50 }], { discount: "150%" }).total).toBe(0)
+    expect(getReceiptTotals([{ name: "a", rate: 50 }], { discount: "x%" as "5%" }).total).toBe(50)
+  })
+  it("charges no VAT on exempt items, which share the discount", () => {
+    expect(getReceiptTotals([{ name: "rice", rate: 3000, exempt: true }, { name: "soap", rate: 1000 }], { discount: 400, vatPercent: 13 }))
+      .toMatchObject({ exempt: 2700, taxable: 900, vat: 117, total: 3717 })
+    expect(getReceiptTotals([{ name: "rice", rate: 3000, exempt: true }], { vatPercent: 13 })).toMatchObject({ taxable: 0, vat: 0, total: 3000 })
+  })
+  it("finds the VAT in rates that have it", () => {
+    expect(getReceiptTotals([{ name: "a", rate: 113 }], { vatPercent: 13, ratesIncludeVat: true })).toMatchObject({ taxable: 100, vat: 13, total: 113 })
+  })
+  it("comes to its parts with exempt items and VAT in the rates too", () => {
+    const p = (n: number) => Math.round(n * 100)
+    for (let i = 1; i < 2000; i++) {
+      const t = getReceiptTotals([{ name: "a", rate: i * 1.37, exempt: true }, { name: "b", rate: i / 3 }], { discount: `${i % 13}%`, vatPercent: 13, ratesIncludeVat: i % 2 > 0 })
+      expect(p(t.taxable) + p(t.exempt) + p(t.vat)).toBe(p(t.total))
+      if (i % 2) expect(p(t.subtotal) - p(t.discount)).toBe(p(t.total))
     }
   })
   it("has limits", () => {
@@ -50,5 +72,44 @@ describe("NepaliReceipt", () => {
   it("keeps the line of VAT at 0%", () => {
     render(<NepaliReceipt {...props} vatPercent={0} />)
     expect(screen.getByRole("article")).toHaveTextContent("VAT 0%0.00")
+  })
+  it("shows what a tax invoice has to show", () => {
+    render(
+      <NepaliReceipt {...props} layout="sheet" title="कर बीजक" locale="ne" issueDate="2026-12-27" signature vatPercent={13} copy={2}
+        customer={{ name: "सगरमाथा विद्यालय", address: "झापा", pan: "300000001" }}
+        items={[{ name: "ल्यापटप", detail: "१४ इन्च", hsCode: "8471", rate: 98000, quantity: 5 }]} />
+    )
+    const bill = screen.getByRole("article", { name: "कर बीजक, बिल नं. १०२४" })
+    for (const text of ["सि.नं.", "८४७१", "१४ इन्च", "९८,०००.००", "४,९०,०००.००", "झापा", "३०००००००१", "२०८३ पौष १२", "बिक्रेताको सही", "प्रतिलिपि २", "रु. ५,५३,७००.००"])
+      expect(bill).toHaveTextContent(text)
+    expect(screen.getAllByRole("columnheader")).toHaveLength(6)
+  })
+  it("tells the VAT in the total, and does not add it", () => {
+    render(<NepaliReceipt {...props} items={[{ name: "Momo", rate: 226 }]} vatPercent={13} ratesIncludeVat />)
+    expect(screen.getByRole("article")).toHaveTextContent("226.00TotalRs. 226.00In this totalTaxable amount200.00VAT 13%26.00")
+  })
+  it("marks exempt items, and works out the change", () => {
+    render(<NepaliReceipt {...props} items={[{ name: "Rice", rate: 100, exempt: true }, { name: "Soap", rate: 100 }]} vatPercent={13} discount="10%" received={500} />)
+    const bill = screen.getByRole("article")
+    for (const text of ["No VAT", "Discount 10%-20.00", "Exempt amount90.00", "Taxable amount90.00", "Change308.30"]) expect(bill).toHaveTextContent(text)
+  })
+})
+
+describe("printReceipt", () => {
+  it("prints only the bill, and tidies up", () => {
+    render(<NepaliReceipt seller={{ name: "A" }} date="2026-12-26" items={[]} />)
+    const bill = screen.getByRole("article")
+    const print = jest.fn(() => {
+      expect(bill).toHaveAttribute("data-printing")
+      expect(document.head).toHaveTextContent("size: A5")
+    })
+    window.print = print
+    printReceipt(bill, "A5")
+    expect(print).toHaveBeenCalled()
+    window.dispatchEvent(new Event("afterprint"))
+    expect(bill).not.toHaveAttribute("data-printing")
+    expect(document.head).not.toHaveTextContent("size: A5")
+    printReceipt(null)
+    expect(print).toHaveBeenCalledTimes(1)
   })
 })

@@ -256,7 +256,7 @@
       "name": "nepali-receipt",
       "type": "registry:ui",
       "title": "Nepali Receipt",
-      "description": "Paper bill with a Bikram Sambat date, lakh commas, VAT and the amount in words.",
+      "description": "Paper bill or tax invoice with a Bikram Sambat date, lakh commas, VAT and the amount in words, which prints without the page around it.",
       "dependencies": ["cn", "date-fns"],
       "files": [
         { "path": "src/registry/nepali/ui/nepali-receipt.tsx", "type": "registry:ui" },
@@ -265,6 +265,7 @@
         { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-receipt.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-receipt-print.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" }
       ]
