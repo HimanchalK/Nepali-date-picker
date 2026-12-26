@@ -130,6 +130,11 @@ const [text, setText] = React.useState("")
 <NepaliTextInput rows={4} />
 <NepaliTextInput defaultScript="layout" /> // Romanized Unicode keyboard layout
 
+// A menu in the field explains the ways to type, and a hint shows until the
+// first word was written. Turn the hint off, or put both in Nepali:
+<NepaliTextInput hint={false} />
+<NepaliTextInput locale="ne" />
+
 toNepaliText("mero naam sita ho") // "मेरो नाम सीता हो"
 suggestWords("thulo")             // ["ठूलो", "थुलो", "ठुलो"]
 ```

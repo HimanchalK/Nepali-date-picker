@@ -1,5 +1,6 @@
 "use client"
 
+import { useLanguage } from "@/lib/language"
 import { useOpened } from "@/components/docs/use-opened"
 import { NepaliAmount, NepaliDate } from "@/registry/nepali/ui/nepali-display"
 import { NepaliRelativeTime } from "@/registry/nepali/ui/nepali-relative-time"
@@ -16,7 +17,8 @@ const TEXT = {
   ne: { caption: "यस महिना तिरिएको शुल्क", name: "विद्यार्थी", due: "तिर्ने मिति", paid: "तिरेको", amount: "रकम (रु.)", total: "जम्मा" },
 }
 
-export function DisplayDemo({ locale = "ne" }: { locale?: "en" | "ne" }) {
+export function DisplayDemo() {
+  const { locale } = useLanguage()
   const opened = useOpened()
   const text = TEXT[locale]
   return (

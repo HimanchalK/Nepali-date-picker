@@ -8,6 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { smoothly } from "@/lib/smoothly"
 import { THEME_KEY, THEMES, type ThemeId } from "@/lib/themes"
 import { cn } from "@/lib/utils"
 
@@ -29,17 +30,14 @@ export function useSiteTheme() {
 }
 
 function setSiteTheme(id: ThemeId) {
-  const apply = () => {
-    root().dataset.accent = id
-  }
   try {
     localStorage.setItem(THEME_KEY, id)
   } catch {
     // Private windows may refuse. The theme then lasts until the page closes.
   }
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-  if (still || !document.startViewTransition) apply()
-  else document.startViewTransition(apply)
+  smoothly(() => {
+    root().dataset.accent = id
+  })
 }
 
 function Swatch({ theme }: { theme: (typeof THEMES)[number] }) {
@@ -68,7 +66,7 @@ export function ThemeSwatches({
         {THEMES.map((theme) => (
           <label
             key={theme.id}
-            className="flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm hover:bg-accent has-checked:border-input has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            className="press flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm hover:bg-accent has-checked:border-input has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring"
           >
             <input
               type="radio"
@@ -118,7 +116,7 @@ export function ThemePicker({ className }: { className?: string }) {
         aria-label={`Component colour: ${current.name}`}
         title="Component colour"
         className={cn(
-          "inline-flex size-11 cursor-pointer items-center justify-center rounded-md outline-none hover:bg-card/60 focus-visible:ring-2 focus-visible:ring-ring",
+          "press inline-flex size-11 cursor-pointer items-center justify-center rounded-md outline-none hover:bg-card/60 focus-visible:ring-2 focus-visible:ring-ring",
           className
         )}
       >

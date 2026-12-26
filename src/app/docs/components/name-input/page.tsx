@@ -1,4 +1,4 @@
-import { FatherNameDemo, NameDemo } from "@/components/docs/demos"
+import { FatherNameDemo, NameDemo } from "@/components/docs/demos/name-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"

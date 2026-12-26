@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 
 import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Search } from "@/components/site/search"
+import { setLanguage } from "@/lib/language"
 
 const push = jest.fn()
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }))
@@ -66,6 +67,7 @@ describe("the form on the home page", () => {
   // The form loads its calendar on demand, which fake timers do not wait for.
   beforeAll(() => import("@/components/home/form-calendar"), 30000)
   beforeEach(() => {
+    document.documentElement.dataset.language = "ne"
     jest.useFakeTimers()
     window.IntersectionObserver = class {
       constructor(callback: (entries: object[]) => void) {
@@ -75,7 +77,11 @@ describe("the form on the home page", () => {
       disconnect() {}
     } as never
   })
-  afterEach(() => jest.useRealTimers())
+  afterEach(() => {
+    cleanup()
+    jest.useRealTimers()
+    delete document.documentElement.dataset.language
+  })
   const wait = (ms: number) =>
     act(async () => {
       await jest.advanceTimersByTimeAsync(ms)
@@ -106,6 +112,17 @@ describe("the form on the home page", () => {
     expect(button("पठाइयो")).toBeVisible()
     expect(button("Play Again")).toBeVisible()
   }, 30000) // every key is typed, which a busy computer takes its time for
+
+  test("is in English when that is chosen", async () => {
+    delete document.documentElement.dataset.language
+    await show()
+    expect(screen.getByLabelText("Full name")).toHaveValue("Sita Shrestha")
+    expect(screen.getByLabelText("Ward")).toHaveDisplayValue("6")
+    expect(screen.getByLabelText("Savings")).toHaveValue("1,50,000")
+    act(() => setLanguage("ne"))
+    await wait(0)
+    expect(screen.getByLabelText("बचत रकम")).toHaveValue("१,५०,०००")
+  })
 
   test("waits until it can be seen", async () => {
     render(<SelfFillingForm />)

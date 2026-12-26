@@ -2,7 +2,7 @@ import {
   ReceiptDemo,
   TaxInvoiceDemo,
   VatIncludedDemo,
-} from "@/components/docs/demos"
+} from "@/components/docs/demos/receipt"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

@@ -6,7 +6,7 @@ Handoff notes. Last updated: 2026-12-26.
 
 ## Start here (2026-12-26)
 
-- The 18 new pieces and the Sky redesign with the new receipt are finished, tested and merged into `main`. Start new work from `main`.
+- The 18 new pieces, the Sky redesign with the new receipt, and the language switch with motion are finished, tested and merged into `main`. Start new work from `main`.
 - What was added and why is under "More components". What is open is under "Left to do", and what could come next under "Ideas not started".
 
 How each component is done: its files in `src/registry/nepali/`, an entry in `registry.json`, tests in `__tests__/`, a page in `src/app/docs/components/` listed in `src/lib/docs.ts`, a scene, and a row in the README. Test it before starting the next one.
@@ -73,10 +73,23 @@ Replaces the blue and crimson design. The owner rejected flat, saturated colour 
 - Search (`site/search.tsx`, Ctrl K or ⌘K, and the list on the home page) is the library's own `nepali-search.ts` over `lib/docs.ts`. Each page has `keywords` in Nepali and in English letters, and a `sample`. Give a new component both.
 - The docs are grouped by what a component is for: dates, people, places, money, lists, forms, functions.
 - Themes (`lib/themes.ts`, and again in `globals.css`) set `--primary` and `--brand` (ने, the line on top, the bar of the form). Only the default Sky has two colours, blue and red. The sky itself stays.
-- `src/components/scenes/scenes.tsx` still draws a small film for each component, in em tied to the width of the stage. Cards play under the pointer or focus, a docs page plays its scene once, and with reduced motion they show the last frame.
+- `src/components/scenes/scenes.tsx` draws a small film for each component, in em tied to the width of the stage. Cards play under the pointer or focus, a docs page plays its scene once, and with reduced motion they show the last frame.
 - Nothing in `src/registry` changed, except the receipt.
-- Checked with axe on every page in light and dark, and with every theme on the home page. What it still reports is in the registry: the calendar's day buttons, whose names are dates in words and leave out the small AD number, and the ने button of the text input.
+- Checked with axe on every page in light and dark, and with every theme on the home page. What it still reports is in the registry: the calendar's day buttons, whose names are dates in words and leave out the small AD number.
 - Not checked on a real phone.
+
+## Language, motion and speed (2026-12-26, merged from `language`)
+
+- "ENG | NP" in the header is the language of the components, not of the site. The site itself is in English. (A version that translated the whole site was turned down.) The choice is `data-language` on `<html>`, kept in `localStorage` and set by a script in the layout before the first paint.
+- Every live example, its code and the form on the home page follow it: `useLanguage()` (`lib/language.ts`) gives `locale`, `t(en, ne)` and `say(word)`.
+- Words of the examples are in `lib/samples.ts`, once for each language. A new demo takes `locale` and `say` from `useLanguage()`. `codeIn()` writes the example code from the same list: it adds `locale="ne"` and swaps whole strings. Every Nepali word there may stand for only one English word; a test checks it. `<Example fixed>` keeps an example that is about one language, and `en` gives code that differs more.
+- Names in lists that are searched or sorted stay in Nepali in both, because that is what the examples show.
+- `nepali-text-input`: the ने button that went round three ways of typing was not understood. It is now a menu that names each way and shows what it does. A hint, "Type “namaste” to write नमस्ते", shows in an empty field until the first word was written (`hint={false}` turns it off).
+- Motion follows Emil Kowalski's rules: strong ease-out, under 300 ms, only `translate`, `scale` and `opacity`, nothing on what is opened by keyboard many times (search). In `globals.css`: `press` for buttons (scale 0.97 while pressed), `lift` for cards that are links, `settle` for the first screen, `reveal` for sections, tied to the scrolling by CSS alone. With reduced motion only fades are left. Changes of colour theme go through `smoothly()`.
+- No underline appears under the pointer. Links in text always have a faint one, which gets darker.
+- Demos are one file for each page in `components/docs/demos/`, so a page loads only its own. Don't gather them in one file again.
+- Drawings of the scenes are rendered on the server (`StillScene`) and the player (`scenes/scene.tsx`) is loaded when one plays. Drawings out of sight are not laid out (`content-visibility`). "All Components" went from 2.0 to 0.7 s to its largest text, on a throttled phone profile in headless Chromium.
+- The Nepali words of the examples have not been read by a second native speaker.
 
 ## Data corrections (2026-12-22)
 

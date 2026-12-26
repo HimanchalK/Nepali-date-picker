@@ -1,4 +1,4 @@
-import { TimelineDemo, TimelineGroupDemo } from "@/components/docs/demos"
+import { TimelineDemo, TimelineGroupDemo } from "@/components/docs/demos/timeline"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

@@ -2,7 +2,7 @@ import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
-import { NepaliApplicationForm } from "@/registry/nepali/blocks/nepali-application-form"
+import { ApplicationFormDemo } from "@/components/docs/application-form-demo"
 
 export const metadata = docsMetadata("/docs/blocks/application-form")
 
@@ -30,7 +30,7 @@ export default function Page() {
           title: "Preview",
           content: (
             <div className="rounded-lg border bg-card p-5 sm:p-8">
-              <NepaliApplicationForm />
+              <ApplicationFormDemo />
             </div>
           ),
         },

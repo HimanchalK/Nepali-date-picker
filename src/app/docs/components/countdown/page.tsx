@@ -1,4 +1,4 @@
-import { CountdownDemo, CountdownBoxesDemo } from "@/components/docs/demos"
+import { CountdownDemo, CountdownBoxesDemo } from "@/components/docs/demos/countdown"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

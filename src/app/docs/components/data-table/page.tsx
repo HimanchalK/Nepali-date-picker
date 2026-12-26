@@ -1,4 +1,4 @@
-import { TableDemo } from "@/components/docs/demos"
+import { TableDemo } from "@/components/docs/demos/data-table"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

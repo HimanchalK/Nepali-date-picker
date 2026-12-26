@@ -9,7 +9,7 @@ import { NepaliDate } from "@/registry/nepali/ui/nepali-display"
 export const metadata = docsMetadata("/docs/sources")
 
 const link =
-  "rounded-sm underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
+  "rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
 
 export default function Page() {
   return (

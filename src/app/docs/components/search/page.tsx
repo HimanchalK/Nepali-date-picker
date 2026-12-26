@@ -1,4 +1,4 @@
-import { ProductSearchDemo, SearchDemo } from "@/components/docs/demos"
+import { ProductSearchDemo, SearchDemo } from "@/components/docs/demos/search"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -27,7 +27,7 @@ export default function Page() {
 
 // Outside the component, or in state, so that the list stays the same.
 const STUDENTS = [
-  { value: "101", label: "सीता श्रेष्ठ", description: "कक्षा ५, रोल नं. १" },
+  { value: "103", label: "अनिता श्रेष्ठ", description: "कक्षा ६, रोल नं. ४" },
   { value: "102", label: "राम बहादुर थापा", description: "कक्षा ५, रोल नं. २" },
 ]
 

@@ -4,7 +4,14 @@ import * as React from "react"
 import { Tabs } from "radix-ui"
 
 const TAB =
-  "-mb-px h-11 cursor-pointer border-b-2 border-transparent px-3 text-[0.9375rem] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=active]:border-brand data-[state=active]:font-medium data-[state=active]:text-foreground"
+  "h-11 w-22 cursor-pointer text-[0.9375rem] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=active]:font-medium data-[state=active]:text-foreground"
+
+/**
+ * Radix moves the focus itself, which on the first click of a page looks like
+ * the keyboard to the browser. Say that it was a mouse, so no ring is drawn.
+ */
+const focusByMouse = (event: React.MouseEvent<HTMLElement>) =>
+  event.currentTarget.focus({ focusVisible: false } as FocusOptions)
 
 /**
  * `children` run on the first tab. They stay mounted, and keep their state.
@@ -22,11 +29,11 @@ export function ExampleTabs({
       defaultValue="preview"
       className="rounded-xl border bg-card"
     >
-      <Tabs.List aria-label="Example" className="flex border-b px-2">
-        <Tabs.Trigger value="preview" className={TAB}>
+      <Tabs.List aria-label="Example" className="relative flex border-b px-2 after:absolute after:-bottom-px after:left-2 after:h-0.5 after:w-22 after:bg-brand after:transition-[translate] after:duration-200 after:ease-out motion-reduce:after:transition-none has-[>[data-state=active]:last-child]:after:translate-x-full">
+        <Tabs.Trigger value="preview" onMouseDown={focusByMouse} className={TAB}>
           <span className="leading-none">Preview</span>
         </Tabs.Trigger>
-        <Tabs.Trigger value="code" className={TAB}>
+        <Tabs.Trigger value="code" onMouseDown={focusByMouse} className={TAB}>
           <span className="leading-none">Code</span>
         </Tabs.Trigger>
       </Tabs.List>
@@ -40,7 +47,7 @@ export function ExampleTabs({
       </Tabs.Content>
       <Tabs.Content
         value="code"
-        className="overflow-hidden rounded-b-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="overflow-hidden rounded-b-[inherit] outline-none transition-opacity duration-150 starting:opacity-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         {code}
       </Tabs.Content>

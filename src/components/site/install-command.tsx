@@ -6,6 +6,7 @@ import { CopyButton } from "@/components/site/copy-button"
 import { addCommand, RUNNERS } from "@/lib/site"
 
 type Manager = keyof typeof RUNNERS
+const MANAGERS = Object.keys(RUNNERS) as Manager[]
 
 /** The install command of a registry item, for each package manager. */
 export function InstallCommand({ item }: { item: string }) {
@@ -17,15 +18,20 @@ export function InstallCommand({ item }: { item: string }) {
       <div
         role="group"
         aria-label="Package manager"
-        className="flex items-center border-b px-2"
+        className="relative flex items-center border-b px-2"
       >
-        {(Object.keys(RUNNERS) as Manager[]).map((name) => (
+        <span
+          aria-hidden
+          style={{ translate: `${MANAGERS.indexOf(manager) * 100}%` }}
+          className="absolute -bottom-px left-2 h-0.5 w-14 bg-brand transition-[translate] duration-200 ease-out motion-reduce:transition-none"
+        />
+        {MANAGERS.map((name) => (
           <button
             key={name}
             type="button"
             aria-pressed={manager === name}
             onClick={() => setManager(name)}
-            className="-mb-px h-10 cursor-pointer border-b-2 border-transparent px-2.5 font-mono text-[0.8125rem] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:border-brand aria-pressed:text-foreground"
+            className="h-10 w-14 cursor-pointer font-mono text-[0.8125rem] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:text-foreground"
           >
             {name}
           </button>

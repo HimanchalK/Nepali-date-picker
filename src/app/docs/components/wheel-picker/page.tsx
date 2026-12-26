@@ -1,4 +1,4 @@
-import { WheelDemo, WheelPopoverDemo } from "@/components/docs/demos"
+import { WheelDemo, WheelPopoverDemo } from "@/components/docs/demos/wheel-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

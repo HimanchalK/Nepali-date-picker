@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
 import { Comparison } from "@/components/home/comparison"
 import { Finder } from "@/components/home/finder"
@@ -11,7 +12,7 @@ import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8"
 
 const button =
-  "inline-flex h-12 items-center rounded-lg px-4 font-medium sm:px-5 sm:text-lg outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+  "press group inline-flex h-12 items-center rounded-lg px-4 font-medium sm:px-5 sm:text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 const CHECKS = [
   [
@@ -65,7 +66,7 @@ export default function HomePage() {
           <div
             className={`${wrap} grid items-center gap-x-16 gap-y-12 pt-10 pb-16 sm:pt-12 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)]`}
           >
-            <div>
+            <div className="settle">
               <h1 className="text-[2.6rem] leading-[1.06] font-semibold tracking-tight sm:text-6xl">
                 React Components for Nepal
               </h1>
@@ -77,13 +78,17 @@ export default function HomePage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   href="/docs/components"
-                  className={`${button} bg-primary text-primary-foreground`}
+                  className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}
                 >
                   <span className="leading-none">Browse Components</span>
+                  <ArrowRightIcon
+                    aria-hidden
+                    className="ml-2 size-4.5 transition-[translate] duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
                 </Link>
                 <Link
                   href="/docs"
-                  className={`${button} border-[1.5px] border-foreground`}
+                  className={`${button} border-[1.5px] border-foreground hover:bg-card/70`}
                 >
                   <span className="leading-none">Read the Docs</span>
                 </Link>
@@ -96,7 +101,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <section aria-labelledby="compare" className={`${wrap} pt-14 sm:pt-20`}>
+        <section aria-labelledby="compare" className={`reveal ${wrap} pt-14 sm:pt-20`}>
           <SectionHeading id="compare" title="What a Normal Input Gets Wrong">
             Small things, but people in Nepal meet them on every form.
           </SectionHeading>
@@ -105,7 +110,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="find" className={`${wrap} pt-20 sm:pt-28`}>
+        <section aria-labelledby="find" className={`reveal ${wrap} pt-20 sm:pt-28`}>
           <SectionHeading id="find" title="Find What You Need">
             Search in English, in Nepali, or in Nepali with English letters.
           </SectionHeading>
@@ -116,7 +121,7 @@ export default function HomePage() {
 
         <section
           aria-labelledby="checked"
-          className={`${wrap} grid gap-x-16 gap-y-8 pt-16 sm:pt-24 lg:grid-cols-[1fr_1.5fr]`}
+          className={`reveal ${wrap} grid gap-x-16 gap-y-8 pt-16 sm:pt-24 lg:grid-cols-[1fr_1.5fr]`}
         >
           <SectionHeading id="checked" title="Checked Against Published Sources">
             BS month lengths follow no formula, so a wrong table means a wrong
@@ -137,7 +142,7 @@ export default function HomePage() {
 
         <section
           aria-labelledby="theme"
-          className={`${wrap} grid gap-x-16 gap-y-8 pt-20 pb-24 sm:pt-28 lg:grid-cols-[1fr_1.5fr]`}
+          className={`reveal ${wrap} grid gap-x-16 gap-y-8 pt-20 pb-24 sm:pt-28 lg:grid-cols-[1fr_1.5fr]`}
         >
           <SectionHeading id="theme" title="It Takes Your Theme">
             The components read the shadcn colours your project already has. Try

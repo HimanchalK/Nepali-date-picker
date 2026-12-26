@@ -1,4 +1,4 @@
-import { AmountDemo, NepaliAmountDemo } from "@/components/docs/demos"
+import { AmountDemo, NepaliAmountDemo } from "@/components/docs/demos/amount-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -48,7 +48,7 @@ const [amount, setAmount] = React.useState<number | undefined>(1250000)
           content: (
             <>
 <Heading>Whole rupees, in Nepali</Heading>
-<Example code={`<NepaliAmountInput locale="ne" defaultValue={45500} paisa={false} words />`}>
+<Example fixed code={`<NepaliAmountInput locale="ne" defaultValue={45500} paisa={false} words />`}>
 <NepaliAmountDemo />
 </Example>
             </>

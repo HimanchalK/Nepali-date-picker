@@ -31,11 +31,15 @@ export function CopyButton({
         title={label}
         onClick={() => copy(text)}
         className={cn(
-          "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "press inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           className
         )}
       >
-        <Icon className="size-4" />
+        <Icon
+          // A new icon every time, so that it comes in every time.
+          key={status}
+          className="size-4 transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-opacity starting:scale-50 starting:opacity-0 starting:blur-[2px]"
+        />
       </button>
       <span className="sr-only" aria-live="polite">
         {MESSAGES[status]}

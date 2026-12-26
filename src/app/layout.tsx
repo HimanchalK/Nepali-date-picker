@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { LANGUAGE_SCRIPT } from "@/lib/language-script";
 import { THEME_SCRIPT } from "@/lib/themes";
 import "./globals.css";
 
@@ -69,7 +70,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + LANGUAGE_SCRIPT }} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

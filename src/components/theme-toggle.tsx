@@ -4,6 +4,8 @@ import * as React from "react"
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 
+import { smoothly } from "@/lib/smoothly"
+
 const subscribe = () => () => {}
 
 export function ThemeToggle() {
@@ -23,8 +25,8 @@ export function ThemeToggle() {
       aria-checked={dark}
       aria-label="Dark mode"
       title="Dark mode"
-      onClick={() => setTheme(dark ? "light" : "dark")}
-      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      onClick={() => smoothly(() => setTheme(dark ? "light" : "dark"))}
+      className="press inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-card/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
     >
       <MoonIcon className="size-5 dark:hidden" />
       <SunIcon className="hidden size-5 dark:block" />

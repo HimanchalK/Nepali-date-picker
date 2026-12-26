@@ -4,7 +4,7 @@ import { GITHUB_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const link =
-  "rounded-sm text-foreground underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
+  "rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
 
 export function Footer({ className }: { className?: string }) {
   return (

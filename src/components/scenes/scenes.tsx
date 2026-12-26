@@ -1,8 +1,5 @@
-"use client"
-
 import * as React from "react"
 
-import { useStep } from "@/components/scenes/use-step"
 import { cn } from "@/lib/utils"
 import {
   formatShortAddress,
@@ -1076,32 +1073,26 @@ export type SceneName = keyof typeof SCENES
 export const isScene = (name: string): name is SceneName =>
   Object.hasOwn(SCENES, name)
 
-/**
- * One film in front of the sky. Decoration: whatever it shows is also said in
- * words next to it. Change its key to start it over.
- */
-export function Scene({
+/** What a scene is drawn on. */
+export function Stage({
   name,
+  step,
   playing,
-  from,
-  onEnd,
   className,
 }: {
   name: SceneName
+  step: number
   playing: boolean
-  from?: number
-  onEnd?: () => void
   className?: string
 }) {
-  const { Picture, timing } = SCENES[name]
-  const step = useStep(timing, playing, from, onEnd)
+  const { Picture } = SCENES[name]
   return (
     <div
       aria-hidden
       data-playing={playing}
       className={cn(
-        "stage @container relative overflow-hidden bg-stage text-stage-ink select-none",
-        "aspect-[16/10]",
+        // The size comes from the width, so what is out of sight need not be laid out.
+        "stage @container relative [content-visibility:auto] aspect-[16/10] overflow-hidden bg-stage text-stage-ink select-none",
         className
       )}
     >
@@ -1109,5 +1100,26 @@ export function Scene({
         <Picture step={step} />
       </div>
     </div>
+  )
+}
+
+/**
+ * The finished picture. Render it on the server and hand it to `SceneCard` or
+ * `SceneOnce`, so that a page needs none of this file to show it.
+ */
+export function StillScene({
+  name,
+  className,
+}: {
+  name: SceneName
+  className?: string
+}) {
+  return (
+    <Stage
+      name={name}
+      step={SCENES[name].timing.steps - 1}
+      playing={false}
+      className={className}
+    />
   )
 }

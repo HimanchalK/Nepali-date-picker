@@ -1,4 +1,4 @@
-import { PreetiDemo, SlugDemo, DigitsDemo } from "@/components/docs/demos"
+import { PreetiDemo, SlugDemo, DigitsDemo } from "@/components/docs/demos/text-functions"
 import { DocsPage, Example, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

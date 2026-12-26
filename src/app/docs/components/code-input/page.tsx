@@ -1,4 +1,4 @@
-import { CodeDemo } from "@/components/docs/demos"
+import { CodeDemo } from "@/components/docs/demos/code-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

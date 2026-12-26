@@ -1,9 +1,17 @@
-import { ActivityDemo, AttendanceDemo } from "@/components/docs/demos"
+import { ActivityDemo, AttendanceDemo } from "@/components/docs/demos/activity-graph"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/activity-graph")
+
+const activityInEnglish = `import { NepaliActivityGraph } from "@/components/ui/nepali-activity-graph"
+
+<NepaliActivityGraph
+  aria-label="Time spent reading"
+  days={[{ date: "2026-12-26", count: 3 }, …]}
+  formatCount={(count) => \`\${count} hours\`}
+/>`
 
 export default function Page() {
   return (
@@ -14,7 +22,7 @@ export default function Page() {
           title: "Preview",
           content: (
             <>
-<Example code={`import { NepaliActivityGraph } from "@/components/ui/nepali-activity-graph"
+<Example en={activityInEnglish} code={`import { NepaliActivityGraph } from "@/components/ui/nepali-activity-graph"
 
 <NepaliActivityGraph
   aria-label="पढेको समय"

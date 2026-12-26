@@ -1,4 +1,4 @@
-import { PhoneDemo } from "@/components/docs/demos"
+import { PhoneDemo } from "@/components/docs/demos/phone-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"

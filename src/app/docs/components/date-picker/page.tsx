@@ -1,4 +1,4 @@
-import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, ShortcutsDemo, TimeDemo } from "@/components/docs/demos"
+import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, ShortcutsDemo, TimeDemo } from "@/components/docs/demos/date-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -74,7 +74,7 @@ const [range, setRange] = React.useState<DateRange>()
 </Example>
 <Text>Pass <code>disabled</code> a function when it needs today&apos;s date. <code>{"{ after: new Date() }"}</code> reads the clock while the page is prerendered, which stops <code>next build</code> when <code>cacheComponents</code> is on, as in new Next.js projects.</Text>
 <Heading>In Nepali</Heading>
-<Example code={`<NepaliDatePicker locale="ne" captionLayout="dropdown" />`}>
+<Example fixed code={`<NepaliDatePicker locale="ne" captionLayout="dropdown" />`}>
 <NepaliDemo />
 </Example>
 <Heading>Limits</Heading>

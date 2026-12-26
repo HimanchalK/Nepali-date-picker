@@ -46,7 +46,7 @@ export function TableOfContents({
             <a
               href={`#${id}`}
               aria-current={current === id ? "location" : undefined}
-              className="block rounded-sm py-1.5 pl-3 before:absolute before:inset-y-0 before:-left-px before:w-0.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current]:before:bg-brand aria-[current]:text-foreground"
+              className="block rounded-sm py-1.5 pl-3 before:absolute before:inset-y-0 before:-left-px before:w-0.5 before:scale-y-0 before:bg-brand before:transition-[scale] before:duration-200 before:ease-out motion-reduce:before:transition-none text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current]:before:scale-y-100 aria-[current]:text-foreground"
             >
               {title}
             </a>

@@ -1,4 +1,4 @@
-import { EventCalendarDemo } from "@/components/docs/demos"
+import { EventCalendarDemo } from "@/components/docs/demos/event-calendar"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

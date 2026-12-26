@@ -15,7 +15,7 @@ import { DOCS, slugify } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 
 const link =
-  "flex min-h-12 items-center border-t pt-1 text-lg outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
+  "-mx-3 flex min-h-12 items-center border-t px-3 pt-1 text-lg outline-none transition-colors hover:bg-accent active:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
 
 /** The links of the header, on a phone. In the docs the sidebar does this. */
 export function MobileMenu() {
@@ -23,7 +23,7 @@ export function MobileMenu() {
   const close = () => setOpen(false)
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:hidden">
+      <SheetTrigger className="press inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:hidden">
         <MenuIcon aria-hidden className="size-5" />
         <span className="sr-only">Menu</span>
       </SheetTrigger>
@@ -44,7 +44,7 @@ export function MobileMenu() {
               key={title}
               href={`/docs/components#${slugify(title)}`}
               onClick={close}
-              className={`${link} pl-4`}
+              className={`${link} pl-7`}
             >
               {title}
             </Link>

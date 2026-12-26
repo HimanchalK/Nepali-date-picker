@@ -1,4 +1,4 @@
-import { MapDemo, ProvinceMapDemo } from "@/components/docs/demos"
+import { MapDemo, ProvinceMapDemo } from "@/components/docs/demos/map-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

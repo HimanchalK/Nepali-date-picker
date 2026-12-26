@@ -130,9 +130,25 @@ describe("NepaliTextInput", () => {
     fireEvent.keyDown(field(), { key: "Escape" })
     type(" ")
     expect(field()).toHaveValue("Dell ")
-    fireEvent.click(screen.getByRole("button", { name: "Typing Nepali by sound" }))
+    fireEvent.click(screen.getByRole("button", { name: /change how you type/ }))
+    fireEvent.click(screen.getByRole("button", { name: /^English Letters stay/ }))
     type("a 5")
     expect(field()).toHaveValue("Dell a 5")
+  })
+
+  it("explains each way of typing, and Escape closes only the menu", () => {
+    const onKeyDown = jest.fn()
+    render(<div onKeyDown={onKeyDown}><NepaliTextInput locale="ne" /></div>)
+    const button = screen.getByRole("button", { name: /टाइप गर्ने तरिका/ })
+    expect(button).toHaveAttribute("aria-expanded", "false")
+    fireEvent.click(button)
+    const menu = screen.getByRole("group", { name: "कसरी टाइप गर्ने?" })
+    expect(menu).toHaveTextContent("“namaste” लेख्दा नमस्ते बन्छ")
+    expect(screen.getByRole("button", { pressed: true })).toHaveTextContent("नेपाली, उच्चारणअनुसार")
+    fireEvent.keyDown(menu, { key: "Escape" })
+    expect(screen.queryByRole("group", { name: "कसरी टाइप गर्ने?" })).toBeNull()
+    expect(onKeyDown).not.toHaveBeenCalled()
+    expect(field()).toHaveFocus()
   })
 
   it("finishes the word on blur, and resets with its form", async () => {

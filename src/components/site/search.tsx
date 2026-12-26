@@ -41,7 +41,7 @@ export function NothingFound({ query }: { query: string }) {
         Try a shorter word, or{" "}
         <a
           href={`${GITHUB_URL}/issues`}
-          className="rounded-sm text-foreground underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
         >
           ask for it on GitHub
         </a>
@@ -87,7 +87,7 @@ export function Search() {
         onPointerEnter={load}
         onFocus={load}
         onClick={show}
-        className="inline-flex size-11 cursor-pointer items-center justify-center gap-2 rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:w-56 lg:justify-start lg:border lg:border-muted-foreground lg:bg-card lg:pr-2 lg:pl-3 lg:hover:border-foreground"
+        className="press inline-flex size-11 cursor-pointer items-center justify-center gap-2 rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:w-56 lg:justify-start lg:border lg:border-muted-foreground lg:bg-card lg:pr-2 lg:pl-3 lg:hover:border-foreground"
       >
         <SearchIcon aria-hidden className="size-5 shrink-0 lg:size-4.5" />
         <span className="leading-none max-lg:sr-only">Search…</span>
@@ -191,7 +191,7 @@ function SearchPanel({ onDone }: { onDone: () => void }) {
           onKeyDown={handleKeyDown}
           className="h-14 min-w-0 flex-1 bg-transparent pt-1 text-lg outline-none placeholder:text-muted-foreground"
         />
-        <Dialog.Close className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+        <Dialog.Close className="press inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
           <XIcon aria-hidden className="size-5" />
           <span className="sr-only">Close search</span>
         </Dialog.Close>

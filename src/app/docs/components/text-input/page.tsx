@@ -1,4 +1,4 @@
-import { TextAreaDemo, TextDemo } from "@/components/docs/demos"
+import { TextAreaDemo, TextDemo } from "@/components/docs/demos/text-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
@@ -65,7 +65,7 @@ const [name, setName] = React.useState("")
           title: "Keyboard layout",
           content: (
             <>
-<Text>The button in the field switches between Nepali by sound, English, and the Romanized Unicode layout, where each key is one letter: <code>nepalI</code> gives नेपाली. There are no spellings to choose from. You can see and practise the keys at <a href="https://sajilotyping.com/mappings" className="underline underline-offset-4">Sajilo Typing</a>.</Text>
+<Text>The menu in the field offers Nepali by sound, English, and the Romanized Unicode layout, where each key is one letter: <code>nepalI</code> gives नेपाली. There are no spellings to choose from. You can see and practise the keys at <a href="https://sajilotyping.com/mappings" className="underline underline-offset-4">Sajilo Typing</a>.</Text>
 <CodeBlock code={`<NepaliTextInput defaultScript="layout" />`} />
             </>
           ),
@@ -119,10 +119,11 @@ const [name, setName] = React.useState("")
             [
               "defaultScript",
               '"ne" | "en" | "layout"',
-              'How to type at first: Nepali by sound, English, or the Romanized keyboard layout. The button in the field switches it. Defaults to "ne".',
+              'How to type at first: Nepali by sound, English, or the Romanized keyboard layout. The menu in the field switches it. Defaults to "ne".',
             ],
             ["words", "string[]", "More words to know."],
-            ["locale", '"en" | "ne"', "Language of the button's label. Defaults to English."],
+            ["locale", '"en" | "ne"', "Language of the menu and hints. Defaults to English."],
+            ["hint", "boolean", "Tells how to type in an empty field, until a word was written. On by default."],
           ]}
         />
             </>

@@ -1,4 +1,4 @@
-import { FiscalYearDemo, FiscalYearOnlyDemo } from "@/components/docs/demos"
+import { FiscalYearDemo, FiscalYearOnlyDemo } from "@/components/docs/demos/fiscal-year-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"

@@ -46,7 +46,7 @@ export function Finder() {
             className="h-15 min-w-0 flex-1 bg-transparent pt-1 pr-4 text-xl outline-none placeholder:text-muted-foreground"
           />
         </div>
-        <p className="mt-2 flex flex-wrap items-center gap-x-5">
+        <p className="mt-2 flex flex-wrap items-center gap-2">
           {EXAMPLES.map((example) => (
             <button
               key={example}
@@ -56,7 +56,7 @@ export function Finder() {
                 setQuery(example)
                 inputRef.current?.focus({ preventScroll: true })
               }}
-              className="h-11 cursor-pointer rounded-sm underline decoration-input underline-offset-4 outline-none hover:decoration-current hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
+              className="press h-10 cursor-pointer rounded-lg border bg-card px-3.5 text-[0.9375rem] outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               {example}
             </button>

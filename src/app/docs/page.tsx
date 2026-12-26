@@ -1,8 +1,9 @@
-import { DatePickerDemo } from "@/components/docs/demos"
+import { DatePickerDemo } from "@/components/docs/demos/date-picker"
 import { DocsPage, Example, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { SceneCard } from "@/components/scenes/scene-card"
+import { StillScene } from "@/components/scenes/scenes"
 import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
 import { NAMESPACE_COMMAND } from "@/lib/site"
 import { DOCS_PAGES, docsMetadata } from "@/lib/docs"
@@ -53,10 +54,12 @@ export function Example() {
 <Text>Each field is its own item, named <code>nepali-</code> and what it is, such as <code>nepali-phone-input</code>. Its page has the command.</Text>
 <div className="grid gap-5 pt-2 sm:grid-cols-2">
   {DOCS_PAGES.filter(({ scene }) => scene && PICKS.includes(scene)).map((page) => (
-    <SceneCard key={page.href} page={page} scene={page.scene!} />
+    <SceneCard key={page.href} href={page.href} title={page.title} description={page.description} scene={page.scene!}>
+      <StillScene name={page.scene!} />
+    </SceneCard>
   ))}
 </div>
-<p><Link href="/docs/components" className="rounded-sm font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring">See all components</Link></p>
+<p><Link href="/docs/components" className="rounded-sm font-medium underline underline-offset-4 decoration-foreground/40 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring">See all components</Link></p>
             </>
           ),
         },
@@ -65,6 +68,7 @@ export function Example() {
           content: (
             <>
 <Text>Every field has a <code>locale</code> prop. <code>{'"en"'}</code> is the default. <code>{'"ne"'}</code> gives Nepali words and digits. The value your code gets is the same in both.</Text>
+<Text>To see the examples and their code in Nepali, choose NP at the top of the page.</Text>
 <CodeBlock code={`<NepaliDatePicker locale="ne" />`} />
             </>
           ),

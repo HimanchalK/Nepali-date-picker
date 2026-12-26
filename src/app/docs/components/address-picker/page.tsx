@@ -1,4 +1,4 @@
-import { AddressDemo, AddressSearchDemo, DistrictDemo } from "@/components/docs/demos"
+import { AddressDemo, AddressSearchDemo, DistrictDemo } from "@/components/docs/demos/address-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"

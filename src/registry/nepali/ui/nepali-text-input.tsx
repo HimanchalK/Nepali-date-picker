@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { KeyboardIcon } from "lucide-react"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
 
 import {
   InputGroup,
@@ -23,7 +23,13 @@ type Field = HTMLInputElement | HTMLTextAreaElement
 /** Nepali by sound, English letters, or Nepali with one key for each letter. */
 type Script = "ne" | "en" | "layout"
 
-const NEXT_SCRIPT = { ne: "en", en: "layout", layout: "ne" } as const
+const SCRIPTS = ["ne", "en", "layout"] as const
+
+/** Once a word was written, the hint is not shown again until a reload. */
+let hasLearned = false
+function markLearned() {
+  hasLearned = true
+}
 
 export interface NepaliTextInputProps
   extends Omit<
@@ -37,31 +43,50 @@ export interface NepaliTextInputProps
   onValueChange?: (value: string) => void
   /** A text area with this many lines, instead of a single line. */
   rows?: number
-  /** How to type at first. The button in the field switches it. */
+  /** How to type at first. The menu in the field switches it. */
   defaultScript?: Script
   /**
    * More words to know, written in Nepali: names from your own data, say. Keep
    * the array the same between renders.
    */
   words?: readonly string[]
-  /** Language of the button and hints: English or Nepali. */
+  /**
+   * Tells how to type, in an empty field, until someone has written a word. On
+   * by default.
+   */
+  hint?: boolean
+  /** Language of the menu and hints: English or Nepali. */
   locale?: "en" | "ne"
 }
 
 const TEXT = {
   en: {
     choices: "Nepali spellings",
-    ne: "Typing Nepali by sound",
-    en: "Typing English",
-    layout: "Typing with the Romanized keyboard layout",
+    change: "change how you type",
+    menu: "How do you want to type?",
+    hint: "Type “namaste” to write नमस्ते",
+    scripts: {
+      ne: ["Nepali, by sound", "Type “namaste” to write नमस्ते"],
+      en: ["English", "Letters stay as you type them"],
+      layout: ["Nepali keyboard", "Romanized layout, one letter on each key"],
+    },
   },
   ne: {
     choices: "नेपाली हिज्जे",
-    ne: "उच्चारणअनुसार नेपाली टाइप",
-    en: "अङ्ग्रेजी टाइप",
-    layout: "रोमनाइज्ड किबोर्ड लेआउट",
+    change: "टाइप गर्ने तरिका बदल्नुहोस्",
+    menu: "कसरी टाइप गर्ने?",
+    hint: "“namaste” लेख्दा नमस्ते बन्छ",
+    scripts: {
+      ne: ["नेपाली, उच्चारणअनुसार", "“namaste” लेख्दा नमस्ते बन्छ"],
+      en: ["अङ्ग्रेजी", "टाइप गरेकै अक्षर रहन्छन्"],
+      layout: ["नेपाली किबोर्ड", "रोमनाइज्ड लेआउट, एउटा किमा एउटा अक्षर"],
+    },
   },
 }
+
+/** Scrolls a list that opened below the edge of the screen into view. */
+const reveal = (element: HTMLElement | null) =>
+  element?.scrollIntoView?.({ block: "nearest" })
 
 /** The romanized word that ends at the caret. */
 const wordBefore = (text: string) => /[A-Za-z~\\]+$/.exec(text)?.[0] ?? ""
@@ -96,11 +121,13 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
     rows,
     defaultScript = "ne",
     words,
+    hint = true,
     locale = "en",
     className,
     disabled,
     readOnly,
     onKeyDown,
+    onFocus,
     onBlur,
     onSelect,
     onCompositionEnd,
@@ -112,6 +139,8 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
   const [internal, setInternal] = React.useState(defaultValue)
   const text = ("value" in props ? value : internal) ?? ""
   const [script, setScript] = React.useState<Script>(defaultScript)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const [hinting, setHinting] = React.useState(false)
   /** The word being typed. Empty when there is nothing to choose. */
   const [word, setWord] = React.useState("")
   const [active, setActive] = React.useState(0)
@@ -134,6 +163,8 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
     [word, wordList]
   )
   const listed = choices.length > 0
+  const hinted = hinting && !text && script === "ne" && !menuOpen
+  const { change, menu, scripts, ...labels } = TEXT[locale]
 
   function show(next: string) {
     if (next !== word) setActive(0)
@@ -155,6 +186,7 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
     const written = toNepaliText(typed)
     if (!ended && written === typed) return false
     const choice = ended ? (choices[active] ?? ended) : ""
+    if (choice) markLearned()
     write(field, before.length - ended.length, caret, choice + written)
     return true
   }
@@ -170,6 +202,7 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
 
   /** Writes a choice over the word before the caret. */
   function choose(choice: string) {
+    markLearned()
     const field = fieldRef.current!
     const caret = field.selectionStart ?? field.value.length
     const start = caret - wordBefore(field.value.slice(0, caret)).length
@@ -215,6 +248,7 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
   function handleKeyDown(event: React.KeyboardEvent<Field>) {
     onKeyDown?.(event as React.KeyboardEvent<HTMLInputElement>)
     if (event.defaultPrevented || event.nativeEvent.isComposing) return
+    if (menuOpen) return
     if (script === "layout" && !readOnly && event.key.length === 1) {
       const { ctrlKey, metaKey, altKey, currentTarget: field, key } = event
       const letter = fromRomanizedLayout(key)
@@ -252,6 +286,10 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
     disabled,
     readOnly,
     value: text,
+    "aria-describedby":
+      [inputProps["aria-describedby"], hinted && `${listId}-hint`]
+        .filter(Boolean)
+        .join(" ") || undefined,
     "aria-autocomplete": "list" as const,
     "aria-controls": listed ? listId : undefined,
     "aria-activedescendant": listed ? `${listId}-${active}` : undefined,
@@ -272,7 +310,12 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
       const { value, selectionStart } = event.currentTarget
       if (word && !value.slice(0, selectionStart ?? 0).endsWith(word)) show("")
     },
+    onFocus: (event: React.FocusEvent<Field>) => {
+      setHinting(hint && !hasLearned && !readOnly)
+      onFocus?.(event as React.FocusEvent<HTMLInputElement>)
+    },
     onBlur: (event: React.FocusEvent<Field>) => {
+      setHinting(false)
       asTyped.current = false
       if (listed) {
         // Take the choice on the way out, without pulling the focus back.
@@ -292,7 +335,22 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
   }
 
   return (
-    <div data-slot="nepali-text-input" className="relative w-full">
+    <div
+      data-slot="nepali-text-input"
+      className="@container relative w-full"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setMenuOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (!menuOpen || event.key !== "Escape") return
+        // Close the menu, and not a dialog around it.
+        event.preventDefault()
+        event.stopPropagation()
+        setMenuOpen(false)
+        fieldRef.current?.focus()
+      }}
+    >
       <InputGroup className={className}>
         {rows ? (
           <InputGroupTextarea
@@ -311,31 +369,90 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
           className={cn(rows && "self-start pt-2")}
         >
           <InputGroupButton
-            aria-label={TEXT[locale][script]}
-            title={TEXT[locale][script]}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? `${listId}-menu` : undefined}
+            title={scripts[script][0]}
             disabled={disabled || readOnly}
             // Keep the focus, and a phone's keyboard, where it is.
             onMouseDown={(event) => event.preventDefault()}
-            onClick={() => {
-              setScript(NEXT_SCRIPT[script])
-              asTyped.current = false
+            onClick={(event) => {
+              // With a mouse or a finger. The keys go on into the menu.
+              if (event.detail > 0) fieldRef.current?.focus()
               show("")
+              setMenuOpen(!menuOpen)
             }}
             className={cn(
-              "min-w-8",
+              "gap-0.5 pr-1",
               script !== "en" && "bg-accent text-accent-foreground"
             )}
           >
-            {script === "en" ? "En" : "ने"}
-            {script === "layout" && <KeyboardIcon aria-hidden />}
+            <span lang={script === "en" ? "en" : "ne"} className="@max-[13rem]:hidden">
+              {script === "en" ? "English" : "नेपाली"}
+            </span>
+            <span
+              lang={script === "en" ? "en" : "ne"}
+              className="@min-[13rem]:hidden"
+            >
+              {script === "en" ? "En" : "ने"}
+            </span>
+            <span className="sr-only">, {change}</span>
+            <ChevronDownIcon aria-hidden />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
+      {menuOpen && (
+        <div
+          ref={reveal}
+          id={`${listId}-menu`}
+          role="group"
+          aria-label={menu}
+          lang={locale}
+          className="absolute top-full right-0 z-50 mt-1 w-72 origin-top-right animate-in rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-md duration-150 ease-out fade-in-0 zoom-in-95 motion-reduce:zoom-in-100 @max-[18rem]:w-full @max-[18rem]:min-w-56"
+        >
+          <p aria-hidden className="px-2.5 pt-1.5 pb-1 text-muted-foreground">
+            {menu}
+          </p>
+          {SCRIPTS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={value === script}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                setScript(value)
+                setMenuOpen(false)
+                asTyped.current = false
+                fieldRef.current?.focus()
+              }}
+              className="flex w-full cursor-default items-start gap-2 rounded-sm px-2.5 py-2 text-left outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="min-w-0 flex-1 leading-snug">
+                <span className="block font-medium">{scripts[value][0]}</span>
+                <span className="block text-muted-foreground">
+                  {scripts[value][1]}
+                </span>
+              </span>
+              {value === script && (
+                <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+      {hinted && (
+        <p
+          id={`${listId}-hint`}
+          lang={locale}
+          className="pointer-events-none absolute top-full left-0 z-50 mt-1 max-w-full rounded-md border bg-popover px-2.5 py-1.5 text-sm text-popover-foreground shadow-md"
+        >
+          {labels.hint}
+        </p>
+      )}
       {listed && (
         <ul
           id={listId}
           role="listbox"
-          aria-label={TEXT[locale].choices}
+          aria-label={labels.choices}
           lang="ne"
           className="absolute top-full left-0 z-50 mt-1 flex max-w-full flex-wrap gap-0.5 rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
         >

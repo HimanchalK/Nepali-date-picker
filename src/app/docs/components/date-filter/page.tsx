@@ -1,4 +1,4 @@
-import { DateFilterDemo } from "@/components/docs/demos"
+import { DateFilterDemo } from "@/components/docs/demos/date-filter"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"

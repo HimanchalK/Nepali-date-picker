@@ -1,4 +1,5 @@
 import { SceneCard } from "@/components/scenes/scene-card"
+import { StillScene } from "@/components/scenes/scenes"
 import { DOCS, DOCS_PAGES, docsMetadata, slugify } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
@@ -36,7 +37,14 @@ export default function Page() {
           <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {group.pages.map((page) => (
               <li key={page.href} className="grid">
-                <SceneCard page={page} scene={page.scene!} />
+                <SceneCard
+                  href={page.href}
+                  title={page.title}
+                  description={page.description}
+                  scene={page.scene!}
+                >
+                  <StillScene name={page.scene!} />
+                </SceneCard>
               </li>
             ))}
           </ul>

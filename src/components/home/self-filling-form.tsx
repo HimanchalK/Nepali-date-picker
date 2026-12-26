@@ -7,6 +7,7 @@ import { CheckIcon, RotateCcwIcon, SquareIcon } from "lucide-react"
 
 import { playForm, tidy, type Stage } from "@/components/home/play-form"
 import { useReducedMotion } from "@/components/scenes/use-step"
+import { useLanguage } from "@/lib/language"
 import type { NepaliAddress } from "@/registry/nepali/lib/nepali-address"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
@@ -51,6 +52,7 @@ const FILLED: Values = {
  */
 export function SelfFillingForm() {
   const reduced = useReducedMotion()
+  const { locale, say } = useLanguage()
   const [values, setValues] = React.useState(FILLED)
   const [sent, setSent] = React.useState(false)
   const [playing, setPlaying] = React.useState(false)
@@ -156,13 +158,14 @@ export function SelfFillingForm() {
   const Icon = playing ? SquareIcon : RotateCcwIcon
 
   return (
-    <div ref={root} className="self-filling relative">
+    <div ref={root} lang={locale} className="self-filling relative">
       {/* The bar the form hangs from, a little wider than the form. */}
       <div
         aria-hidden
         className="draw-line absolute -inset-x-3 -top-2 h-2 bg-brand sm:-inset-x-5"
       />
       <form
+        data-follows-language
         aria-labelledby="form-title"
         onSubmit={(event) => {
           event.preventDefault()
@@ -171,13 +174,14 @@ export function SelfFillingForm() {
         className="rounded-b-xl border border-t-0 bg-card px-4 pt-3 pb-4 text-card-foreground shadow-[0_1.25rem_3rem_-1rem_rgb(28_59_102/0.25)] sm:px-6 dark:shadow-none"
       >
         <div className="-mr-2 flex items-center justify-between gap-4">
-          <h2 id="form-title" lang="ne" className="text-xl font-semibold">
-            सदस्यता फारम
+          <h2 id="form-title" className="text-xl font-semibold">
+            {say("Membership Form")}
           </h2>
           <button
             type="button"
             onClick={playing ? stop : play}
-            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-muted-foreground outline-none hover:text-foreground hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring"
+            lang="en"
+            className="press inline-flex h-11 cursor-pointer items-center gap-2 rounded-md px-2 text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Icon aria-hidden className="size-4" />
             <span className="leading-none">
@@ -199,8 +203,8 @@ export function SelfFillingForm() {
         >
           <Part id="name" item="name-input" title="Name Input" inert={playing}>
             <NepaliNameInput
-              locale="ne"
-              labels={{ en: "पूरा नाम", ne: "नेपालीमा" }}
+              locale={locale}
+              labels={{ en: say("Full name"), ne: say("In Nepali") }}
               autoComplete="off"
               value={values.name}
               onValueChange={(name) => set({ name })}
@@ -208,9 +212,9 @@ export function SelfFillingForm() {
             />
           </Part>
           <Part id="date" item="calendar" title="Calendar" inert={playing}>
-            <div role="group" aria-label="भर्ना मिति" lang="ne">
+            <div role="group" aria-label={say("Joined on")}>
               <p aria-hidden className="mb-1.5 text-sm font-medium">
-                भर्ना मिति
+                {say("Joined on")}
               </p>
               <FormCalendar
                 value={values.date}
@@ -224,13 +228,13 @@ export function SelfFillingForm() {
             title="Address Picker"
             inert={playing}
           >
-            <p aria-hidden lang="ne" className="mb-2 text-sm font-medium">
-              ठेगाना
+            <p aria-hidden className="mb-2 text-sm font-medium">
+              {say("Address")}
             </p>
             <NepaliAddressPicker
-              locale="ne"
+              locale={locale}
               search
-              aria-label="ठेगाना"
+              aria-label={say("Address")}
               value={values.address}
               onValueChange={(address) => set({ address })}
               className="grid-cols-[1.4fr_1fr] gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-4 [&>[data-slot=address-search]]:col-span-2"
@@ -244,15 +248,14 @@ export function SelfFillingForm() {
           >
             <label
               htmlFor="form-amount"
-              lang="ne"
               className="mb-2 block text-sm leading-snug font-medium"
             >
-              बचत रकम
+              {say("Savings")}
             </label>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <NepaliAmountInput
                 id="form-amount"
-                locale="ne"
+                locale={locale}
                 words
                 value={values.amount}
                 onValueChange={(amount) => set({ amount })}
@@ -260,8 +263,7 @@ export function SelfFillingForm() {
               <div className="flex flex-col items-center gap-1.5">
                 <button
                   type="submit"
-                  lang="ne"
-                  className="inline-flex h-9 min-w-26 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-primary px-4 font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  className="press inline-flex h-9 min-w-26 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-primary px-4 font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                 >
                   <span
                     key={String(sent)}
@@ -269,22 +271,21 @@ export function SelfFillingForm() {
                   >
                     {sent && <CheckIcon aria-hidden className="size-4" />}
                     <span className="leading-none">
-                      {sent ? "पठाइयो" : "पठाउनुहोस्"}
+                      {say(sent ? "Sent" : "Send")}
                     </span>
                   </span>
                 </button>
                 <p
                   aria-hidden
-                  lang="ne"
                   className="min-h-5 text-sm text-muted-foreground"
                 >
-                  {sent && "डेमो मात्र हो"}
+                  {sent && say("Only a demo")}
                 </p>
               </div>
             </div>
           </Part>
         </div>
-        <p role="status" className="sr-only">
+        <p role="status" lang="en" className="sr-only">
           {sent && !playing && "This is a demo. Nothing was sent."}
         </p>
       </form>
@@ -360,7 +361,8 @@ function Part({
       </div>
       <Link
         href={`/docs/components/${item}`}
-        className="absolute top-0 -right-1 inline-flex h-9 items-center rounded-sm px-1 text-[0.9375rem] text-primary underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring"
+        lang="en"
+        className="absolute top-0 -right-1 inline-flex h-9 items-center rounded-sm px-1 text-[0.9375rem] text-primary underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
       >
         {title}
       </Link>
