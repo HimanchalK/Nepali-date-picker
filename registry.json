@@ -233,6 +233,21 @@
       ]
     },
     {
+      "name": "nepali-map-picker",
+      "type": "registry:ui",
+      "title": "Nepali Map Picker",
+      "description": "Choose a province or district of Nepal on a map.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-map-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-map-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",

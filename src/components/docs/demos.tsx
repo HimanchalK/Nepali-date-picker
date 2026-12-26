@@ -29,6 +29,7 @@ import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
 import { NepaliSearch } from "@/registry/nepali/ui/nepali-search"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
+import { NepaliMapPicker } from "@/registry/nepali/ui/nepali-map-picker"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -360,4 +361,22 @@ export function AvatarStackDemo() {
       ))}
     </div>
   )
+}
+
+export function MapDemo() {
+  const [address, setAddress] = React.useState<NepaliAddress>({})
+  return (
+    <div className="w-full space-y-6">
+      <NepaliMapPicker value={address} onValueChange={setAddress} />
+      <NepaliAddressPicker
+        smallest="district"
+        value={address}
+        onValueChange={setAddress}
+      />
+    </div>
+  )
+}
+
+export function ProvinceMapDemo() {
+  return <NepaliMapPicker smallest="province" locale="ne" />
 }

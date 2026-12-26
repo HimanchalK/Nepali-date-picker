@@ -29,6 +29,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
+| `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
@@ -176,6 +177,6 @@ npx shadcn@latest add /tmp/r/nepali-date-picker.json
 
 ## License
 
-The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections.
+The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections. The map comes from [nepal-geojson](https://github.com/Acesmndr/nepal-geojson) (MIT, Aashish Manandhar), simplified.
 
 MIT. Made by [Himanchal Khatiwada](https://himanchalk.com.np).

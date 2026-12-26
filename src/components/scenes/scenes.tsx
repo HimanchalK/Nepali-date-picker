@@ -27,6 +27,11 @@ import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
 import { getInitials } from "@/registry/nepali/lib/nepali-initials"
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
+import {
+  MAP_HEIGHT,
+  MAP_WIDTH,
+  PROVINCE_SHAPES,
+} from "@/registry/nepali/lib/nepali-map-data"
 
 /*
  * Short films of the fields, drawn with the functions of the library itself.
@@ -528,6 +533,32 @@ function AvatarScene({ step }: SceneProps) {
   )
 }
 
+const JOURNEY = [7, 6, 5, 4, 3, 2, 1]
+
+function MapScene({ step }: SceneProps) {
+  const id = JOURNEY[Math.min(step, JOURNEY.length - 1)]
+  return (
+    <Hang className="justify-center">
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="mt-[-0.4em] w-[17em]">
+        {PROVINCE_SHAPES.map(([province, , , , path]) => (
+          <path
+            key={province}
+            d={path}
+            strokeWidth={8}
+            className={cn(
+              "stroke-stage transition-[fill] duration-500 motion-reduce:transition-none",
+              province === id ? "fill-card" : "fill-current/30"
+            )}
+          />
+        ))}
+      </svg>
+      <p lang="ne" className="mt-[-1.6em] mb-[0.3em] self-start pl-[1.6em] text-[1.7em] leading-none font-bold">
+        {PROVINCES.find((province) => province.id === id)!.name.ne}
+      </p>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -618,6 +649,7 @@ export const SCENES = {
   search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
   display: scene(DisplayScene, SHOWN.length + 1, 600),
   avatar: scene(AvatarScene, FACES.length * 2, 800),
+  "map-picker": scene(MapScene, JOURNEY.length, 650),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

@@ -73,6 +73,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Province, district, municipality and ward, step by step or found by name."
       ),
       component(
+        "map-picker",
+        "Map picker",
+        "Choose a province or a district on a map of Nepal. Shares its values with the address picker."
+      ),
+      component(
         "amount-input",
         "Amount input",
         "Rupees with lakh and crore commas as you type, and the amount in words."
