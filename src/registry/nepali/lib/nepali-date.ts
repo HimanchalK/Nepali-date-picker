@@ -4,6 +4,10 @@ import {
   BS_MIN_YEAR,
   BS_MONTH_DAYS,
 } from "@/registry/nepali/lib/nepali-date-data"
+import {
+  fromDevanagariDigits,
+  toDevanagariDigits,
+} from "@/registry/nepali/lib/nepali-digits"
 
 /** A Bikram Sambat calendar day. */
 export interface BSDate {
@@ -15,7 +19,7 @@ export interface BSDate {
 
 export type NepaliLocale = "en" | "ne"
 
-export { BS_MIN_YEAR }
+export { BS_MIN_YEAR, fromDevanagariDigits, toDevanagariDigits }
 export const BS_MAX_YEAR = BS_MIN_YEAR + BS_MONTH_DAYS.length - 1
 
 // ---------------------------------------------------------------------------
@@ -166,20 +170,6 @@ const WEEKDAYS_NE = [
 const LONG_FORMATS: Record<NepaliLocale, readonly string[]> = {
   en: ["yyyy/MM/dd", "MMM d, y", "MMMM do, y", "EEEE, MMMM do, y"],
   ne: ["yyyy/MM/dd", "y MMM d", "y MMMM d", "y MMMM d, EEEE"],
-}
-
-const DEVANAGARI_ZERO = 0x0966
-
-export function toDevanagariDigits(value: number | string): string {
-  return String(value).replace(/\d/g, (d) =>
-    String.fromCharCode(DEVANAGARI_ZERO + Number(d))
-  )
-}
-
-export function fromDevanagariDigits(value: string): string {
-  return value.replace(/[०-९]/g, (d) =>
-    String(d.charCodeAt(0) - DEVANAGARI_ZERO)
-  )
 }
 
 /**

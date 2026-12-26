@@ -43,6 +43,9 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
+| `nepali-digits` | "२०८३" to "2083" and back, and `parseNepaliNumber` |
+| `nepali-preeti` | `preetiToUnicode`: "g]kfn" to नेपाल |
+| `nepali-slug` | `nepaliSlug`: "मेरो नाम" to "mero-naam" |
 
 Adding several? Set up the short name `@nepali` once:
 

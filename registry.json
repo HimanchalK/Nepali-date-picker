@@ -11,6 +11,7 @@
       "dependencies": ["date-fns"],
       "files": [
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
       ]
     },
@@ -25,6 +26,7 @@
         { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
       ],
       "cssVars": {
@@ -55,6 +57,7 @@
         { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ],
@@ -87,6 +90,7 @@
         { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ],
@@ -114,6 +118,7 @@
         { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
@@ -242,6 +247,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-wheel-picker.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
@@ -256,6 +262,7 @@
         { "path": "src/registry/nepali/ui/nepali-receipt.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-receipt.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
@@ -272,6 +279,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-event-calendar.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-events.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
@@ -298,6 +306,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-timeline.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
@@ -314,6 +323,7 @@
         { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
@@ -331,6 +341,7 @@
         { "path": "src/registry/nepali/ui/nepali-data-table.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
@@ -351,6 +362,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-activity-graph.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
@@ -367,6 +379,7 @@
         { "path": "src/registry/nepali/ui/nepali-date-filter.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" },
@@ -399,6 +412,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-form-steps.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
       ]
     },
@@ -412,6 +426,7 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-code-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
       ]
@@ -425,9 +440,37 @@
       "files": [
         { "path": "src/registry/nepali/ui/nepali-countdown.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-digits",
+      "type": "registry:lib",
+      "title": "Nepali Digits",
+      "description": "Convert numbers between English and Nepali digits, and read them.",
+      "files": [
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-preeti",
+      "type": "registry:lib",
+      "title": "Preeti to Unicode",
+      "description": "Turn text typed in the Preeti font into Unicode.",
+      "files": [
+        { "path": "src/registry/nepali/lib/nepali-preeti.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-slug",
+      "type": "registry:lib",
+      "title": "Nepali Slug",
+      "description": "Write Nepali titles in English letters for web addresses.",
+      "files": [
+        { "path": "src/registry/nepali/lib/nepali-slug.ts", "type": "registry:lib" }
       ]
     },
     {
@@ -454,6 +497,7 @@
         { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
         { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
         { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" },

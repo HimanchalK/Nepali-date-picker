@@ -167,7 +167,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Countdown",
         "“SEE सुरु हुन १२ दिन बाँकी”, or boxes that count days, hours, minutes and seconds."
       ),
-      // more
     ],
   },
   {
@@ -193,6 +192,14 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
           "Convert, format and parse Bikram Sambat dates. Works without React.",
         source: "src/registry/nepali/lib/nepali-date.ts",
         scene: "date-functions",
+      },
+      {
+        href: "/docs/text-functions",
+        title: "Text functions",
+        description:
+          "Preeti to Unicode, Nepali slugs and Nepali digits. Small, and without React or other packages.",
+        source: "src/registry/nepali/lib/nepali-preeti.ts",
+        scene: "text-functions",
       },
     ],
   },

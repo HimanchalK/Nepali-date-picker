@@ -14,6 +14,7 @@ import {
 import {
   convertBSToAD,
   formatBSDate,
+  fromDevanagariDigits,
   parseBSDate,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
@@ -66,6 +67,9 @@ import {
 } from "@/registry/nepali/ui/nepali-form-steps"
 import { NepaliCodeInput } from "@/registry/nepali/ui/nepali-code-input"
 import { NepaliCountdown } from "@/registry/nepali/ui/nepali-countdown"
+import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
+import { nepaliSlug } from "@/registry/nepali/lib/nepali-slug"
+import { Textarea } from "@/components/ui/textarea"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -779,5 +783,75 @@ export function CountdownBoxesDemo() {
         />
       )}
     </div>
+  )
+}
+
+export function PreetiDemo() {
+  const [text, setText] = React.useState("g]kfn ;/sf/\nlzIff dGqfno")
+  return (
+    <FieldGroup className="max-w-lg">
+      <Field>
+        <FieldLabel htmlFor="preeti">Text in Preeti</FieldLabel>
+        <Textarea
+          id="preeti"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
+          className="font-mono"
+        />
+      </Field>
+      <div>
+        <p className="mb-2 font-medium">Unicode</p>
+        <output
+          htmlFor="preeti"
+          lang="ne"
+          className="block min-h-16 rounded-md border bg-card px-3 py-2 text-lg leading-relaxed break-words whitespace-pre-wrap"
+        >
+          {preetiToUnicode(text)}
+        </output>
+      </div>
+    </FieldGroup>
+  )
+}
+
+export function SlugDemo() {
+  const [title, setTitle] = React.useState("मेरो नाम")
+  return (
+    <FieldGroup className="max-w-lg">
+      <Field>
+        <FieldLabel htmlFor="slug-title">Title</FieldLabel>
+        <Input
+          id="slug-title"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+        />
+      </Field>
+      <output htmlFor="slug-title" className="font-mono text-sm break-all">
+        example.com/blog/
+        <strong>{nepaliSlug(title)}</strong>
+      </output>
+    </FieldGroup>
+  )
+}
+
+export function DigitsDemo() {
+  const [text, setText] = React.useState("वडा 12, फोन 9841234567")
+  return (
+    <FieldGroup className="max-w-lg">
+      <Field>
+        <FieldLabel htmlFor="digits">Text with numbers</FieldLabel>
+        <Input
+          id="digits"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+        />
+      </Field>
+      <output htmlFor="digits" className="space-y-1 break-words">
+        <span className="block">{toDevanagariDigits(text)}</span>
+        <span className="block">{fromDevanagariDigits(text)}</span>
+      </output>
+    </FieldGroup>
   )
 }

@@ -34,6 +34,7 @@ import {
   PROVINCE_SHAPES,
 } from "@/registry/nepali/lib/nepali-map-data"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
+import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
 
 /*
  * Short films of the fields, drawn with the functions of the library itself.
@@ -933,6 +934,36 @@ function CountdownScene({ step }: SceneProps) {
   )
 }
 
+const OLD_TEXTS = ["g]kfn", "gd:t]", "ljBfno", "lzIff"]
+
+function PreetiScene({ step }: SceneProps) {
+  const text = OLD_TEXTS[Math.floor(step / 2) % OLD_TEXTS.length]
+  const isTurned = step % 2 === 1
+  return (
+    <Hang className="justify-center">
+      <div className="mt-[-1.4em] grid h-[6em] w-[17em] place-items-center overflow-hidden rounded-[0.7em] bg-card text-card-foreground">
+        <span
+          className={cn(
+            "col-start-1 row-start-1 font-mono text-[2.6em] leading-none transition-[opacity,translate] duration-500 motion-reduce:transition-none",
+            isTurned && "-translate-y-[1em] opacity-0"
+          )}
+        >
+          {text}
+        </span>
+        <span
+          lang="ne"
+          className={cn(
+            "col-start-1 row-start-1 pt-[0.15em] text-[3.2em] leading-none font-bold transition-[opacity,translate] duration-500 motion-reduce:transition-none",
+            !isTurned && "translate-y-[0.8em] opacity-0"
+          )}
+        >
+          {preetiToUnicode(text)}
+        </span>
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -1034,6 +1065,7 @@ export const SCENES = {
   "form-steps": scene(StepsScene, 6, 850),
   "code-input": scene(CodeScene, 7, 380),
   countdown: scene(CountdownScene, 6, 1000),
+  "text-functions": scene(PreetiScene, 8, 900),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),
