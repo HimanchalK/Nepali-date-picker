@@ -49,7 +49,7 @@ export interface NepaliReceiptProps
   vatPercent?: number
   /** How it was paid, such as "Cash" or "eSewa". */
   paidBy?: string
-  /** Cash handed over, in rupees. The change is worked out. */
+  /** What was paid, in rupees. The change, or what is left to pay, is worked out. */
   received?: number
   /** Which copy of the original this is. The first bill has none. */
   copy?: number
@@ -91,6 +91,7 @@ const TEXT = {
     paidBy: "Paid by",
     received: "Received",
     change: "Change",
+    due: "Left to pay",
     signature: "Seller’s signature",
   },
   ne: {
@@ -121,6 +122,7 @@ const TEXT = {
     paidBy: "भुक्तानी",
     received: "बुझेको",
     change: "फिर्ता",
+    due: "तिर्न बाँकी",
     signature: "बिक्रेताको सही",
   },
 }
@@ -170,7 +172,11 @@ export function NepaliReceipt({
   const hasExempt = hasVat && items.some((item) => item.exempt)
   const discountPercent = getDiscountPercent(discount)
   const buyer = typeof customer === "string" ? { name: customer } : customer
-  const change = received === undefined ? 0 : received - totals.total
+  // Less than nothing is still to be paid. In whole paisa, as the total is.
+  const change =
+    received === undefined
+      ? 0
+      : (Math.round(received * 100) - Math.round(totals.total * 100)) / 100
 
   const quantityOf = ({ quantity = 1, unit }: ReceiptItem) =>
     `${digits(quantity)}${unit ? ` ${unit}` : ""}`
@@ -288,6 +294,11 @@ export function NepaliReceipt({
         <Pair name={text.received}>{money(received)}</Pair>
       )}
       {change > 0 && <Pair name={text.change}>{money(change)}</Pair>}
+      {change < 0 && (
+        <Pair name={text.due}>
+          <span className="font-semibold">{money(-change)}</span>
+        </Pair>
+      )}
     </Pairs>
   )
 

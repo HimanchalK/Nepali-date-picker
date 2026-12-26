@@ -95,6 +95,24 @@ describe("NepaliReceipt", () => {
   })
 })
 
+describe("a bill that is paid in part", () => {
+  const props = { seller: { name: "A" }, date: "2026-12-26", items: [{ name: "Rice", rate: 1000.1 }] }
+  it("shows what is left to pay", () => {
+    const { rerender } = render(<NepaliReceipt {...props} received={400} />)
+    const bill = screen.getByRole("article")
+    expect(bill).toHaveTextContent("Received400.00Left to pay600.10")
+    expect(bill).not.toHaveTextContent("Change")
+    rerender(<NepaliReceipt {...props} received={0} locale="ne" />)
+    expect(bill).toHaveTextContent("तिर्न बाँकी१,०००.१०")
+  })
+  it("has no such line when it is paid, or when nobody said", () => {
+    const { rerender } = render(<NepaliReceipt {...props} received={1000.1} />)
+    for (const text of ["Left to pay", "Change"]) expect(screen.getByRole("article")).not.toHaveTextContent(text)
+    rerender(<NepaliReceipt {...props} />)
+    expect(screen.getByRole("article")).not.toHaveTextContent("Left to pay")
+  })
+})
+
 describe("printReceipt", () => {
   it("prints only the bill, and tidies up", () => {
     render(<NepaliReceipt seller={{ name: "A" }} date="2026-12-26" items={[]} />)
@@ -102,6 +120,8 @@ describe("printReceipt", () => {
     const print = jest.fn(() => {
       expect(bill).toHaveAttribute("data-printing")
       expect(document.head).toHaveTextContent("size: A5")
+      // Tailwind 4 centres a dialog with this, not with transform.
+      expect(document.head).toHaveTextContent("translate: none !important")
     })
     window.print = print
     printReceipt(bill, "A5")

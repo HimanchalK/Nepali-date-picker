@@ -47,6 +47,7 @@ export default function Page() {
 </Example>
 <Text>Give it what was sold, and it adds up the bill in whole paisa, so the lines always come to the total. Rice has no VAT in Nepal, so it is marked <code>exempt</code>: the discount is shared out, and only the rest is taxed.</Text>
 <Text>The paper is white in a dark theme too, as it will be when it is printed. It has no state, so it works in a server component.</Text>
+<Text>Give <code>received</code> what was paid. More than the total, and the bill shows the change. Less, and it shows what is left to pay.</Text>
             </>
           ),
         },
@@ -172,7 +173,7 @@ printReceipt(bill.current, "80mm 200mm")`}>
             ["vatPercent", "number", "Such as 13. Without it there is no line for VAT."],
             ["ratesIncludeVat", "boolean", "The rates have VAT in them already."],
             ["paidBy", "string", "Such as “Cash” or “eSewa”."],
-            ["received", "number", "Cash handed over. The change is worked out."],
+            ["received", "number", "What was paid, in rupees. The change, or what is left to pay, is worked out. 0 if nothing was paid yet."],
             ["copy", "number", "Which copy of the original this is."],
             ["signature", "boolean", "A line for the seller to sign on."],
             ["note", "ReactNode", "Below everything: a thank you, or a QR code."],

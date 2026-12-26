@@ -12,6 +12,7 @@ const css = (paper: string) => `
     max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
+    max-height: none !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -19,6 +20,9 @@ const css = (paper: string) => `
     background: none !important;
     box-shadow: none !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
   }
   :has([data-printing])::before,
   :has([data-printing])::after {
