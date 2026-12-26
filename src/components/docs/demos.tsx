@@ -15,6 +15,7 @@ import {
   convertBSToAD,
   formatBSDate,
   parseBSDate,
+  toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import type { FiscalPeriod } from "@/registry/nepali/lib/nepali-fiscal-year"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
@@ -57,6 +58,8 @@ import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
 import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
 import { NepaliTimeline } from "@/registry/nepali/ui/nepali-timeline"
+import { NepaliActivityGraph } from "@/registry/nepali/ui/nepali-activity-graph"
+import { NepaliDateFilter } from "@/registry/nepali/ui/nepali-date-filter"
 
 // These pages are prerendered, so an inline calendar would highlight the day
 // of the build. Render it in the browser only.
@@ -570,5 +573,84 @@ export function TimelineGroupDemo() {
         { id: 3, title: "Promoted to officer", date: "2025-07-17", icon: <AwardIcon /> },
       ]}
     />
+  )
+}
+
+/** Made-up days, the same for everybody. */
+const noise = (day: number) => Math.abs(Math.sin(day * 12.9898) * 43758.5453) % 1
+
+export function ActivityDemo() {
+  const opened = useOpened()
+  const days = React.useMemo(
+    () =>
+      Array.from({ length: opened ? 340 : 0 }, (_, back) => {
+        const date = addDays(new Date(opened!), -back)
+        const isOff = date.getDay() === 6 || noise(back) < 0.25
+        return { date, count: isOff ? 0 : Math.ceil(noise(back + 500) * 9) }
+      }),
+    [opened]
+  )
+  return (
+    <NepaliActivityGraph
+      aria-label="पढेको समय"
+      days={days}
+      formatCount={(count) => `${toDevanagariDigits(count)} घण्टा`}
+      locale="ne"
+    />
+  )
+}
+
+const ATTENDANCE = {
+  present: { color: "oklch(0.7 0.15 155)", label: "Present" },
+  absent: { color: "oklch(0.62 0.21 25)", label: "Absent" },
+  leave: { color: "oklch(0.8 0.15 85)", label: "Leave" },
+}
+
+export function AttendanceDemo() {
+  const opened = useOpened()
+  const days = React.useMemo(
+    () =>
+      Array.from({ length: opened ? 130 : 0 }, (_, back) => {
+        const date = addDays(new Date(opened!), -back)
+        const chance = noise(back + 7)
+        const kind = chance < 0.05 ? "absent" : chance < 0.1 ? "leave" : "present"
+        return { date, count: 1, ...ATTENDANCE[kind] }
+      }).filter(({ date }) => date.getDay() !== 6),
+    [opened]
+  )
+  return (
+    <NepaliActivityGraph
+      aria-label="Attendance"
+      months={4}
+      days={days}
+      formatCount={() => "No class"}
+      legend={Object.values(ATTENDANCE)}
+      className="w-auto"
+    />
+  )
+}
+
+export function DateFilterDemo() {
+  const [range, setRange] = React.useState<DateRange>()
+  const bills = ROLL.filter(({ joined }) => {
+    const date = new Date(`${joined}T00:00`)
+    return !range?.from || (date >= range.from && date <= (range.to ?? range.from))
+  })
+  return (
+    <div className="w-full space-y-4">
+      <NepaliDateFilter
+        value={range}
+        onValueChange={setRange}
+        presets={["this-month", "this-fiscal-year", "last-fiscal-year"]}
+        locale="ne"
+      />
+      <NepaliDataTable
+        caption="भर्ना भएका विद्यार्थी"
+        columns={STUDENT_COLUMNS}
+        rows={bills}
+        emptyText="यो अवधिमा कोही भर्ना भएनन्।"
+        locale="ne"
+      />
+    </div>
   )
 }

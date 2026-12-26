@@ -766,6 +766,74 @@ function TimelineScene({ step }: SceneProps) {
   )
 }
 
+/** Squares of 16 weeks, with a value from 0 to 4. */
+const SQUARES = Array.from({ length: 15 * 7 }, (_, i) =>
+  i % 7 === 6 ? 0 : [3, 1, 4, 0, 2, 4, 1, 3, 2, 0, 4, 2, 3][(i * 5 + Math.floor(i / 7)) % 13]
+)
+
+function ActivityScene({ step }: SceneProps) {
+  return (
+    <Hang className="justify-center">
+      <div className="mt-[-1.4em]">
+        <p lang="ne" className="mb-[0.5em] flex justify-between pr-[1.6em] leading-none font-medium">
+          {["असोज", "कार्तिक", "मङ्सिर", "पौष"].map((month) => (
+            <span key={month}>{month}</span>
+          ))}
+        </p>
+        <div className="grid grid-flow-col grid-rows-7 gap-[0.2em]">
+          {SQUARES.map((value, i) => (
+            <span
+              key={i}
+              style={{ opacity: Math.floor(i / 7) < step ? 0.16 + value * 0.21 : 0.16 }}
+              className="size-[0.95em] rounded-[0.22em] bg-current transition-opacity duration-500 motion-reduce:transition-none"
+            />
+          ))}
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
+const FILTERS = [
+  ["आज", [11, 11]],
+  ["यो महिना", [1, 30]],
+  ["आर्थिक वर्ष", [0, 31]],
+] as const
+
+function FilterScene({ step }: SceneProps) {
+  const at = step % FILTERS.length
+  const [from, to] = FILTERS[at][1]
+  return (
+    <Hang className="justify-center">
+      <div lang="ne" className="mt-[-1.2em] flex rounded-[0.6em] bg-card p-[0.3em] text-card-foreground">
+        {FILTERS.map(([name], i) => (
+          <span
+            key={name}
+            className={cn(
+              "rounded-[0.4em] px-[0.8em] pt-[0.55em] pb-[0.4em] text-[1.15em] leading-none font-semibold transition-colors duration-300 motion-reduce:transition-none",
+              i === at && "bg-stage text-stage-ink"
+            )}
+          >
+            {name}
+          </span>
+        ))}
+      </div>
+      <div className="mt-[1.4em] flex h-[2.6em] w-[19em] items-end gap-[0.18em]">
+        {Array.from({ length: 32 }, (_, day) => (
+          <span
+            key={day}
+            style={{ height: `${35 + ((day * 37) % 65)}%` }}
+            className={cn(
+              "flex-1 rounded-t-[0.12em] bg-current transition-opacity duration-500 motion-reduce:transition-none",
+              day < from || day > to ? "opacity-25" : "opacity-100"
+            )}
+          />
+        ))}
+      </div>
+    </Hang>
+  )
+}
+
 const ANSWERS = [
   ["नाम", toNepaliText("sita shrestha")],
   ["जन्म मिति", "२०५५-०४-१२"],
@@ -862,6 +930,8 @@ export const SCENES = {
   receipt: scene(ReceiptScene, 7, 420),
   "event-calendar": scene(EventsScene, 7, 550),
   timeline: scene(TimelineScene, 6, 800),
+  "activity-graph": scene(ActivityScene, 17, 160),
+  "date-filter": scene(FilterScene, 5, 1200),
   calendar: scene(CalendarScene, VISITS.length, 1300),
   "application-form": scene(FormScene, 6, 650),
   "date-functions": scene(FunctionsScene, 8, 450),

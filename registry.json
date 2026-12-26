@@ -343,6 +343,53 @@
       ]
     },
     {
+      "name": "nepali-activity-graph",
+      "type": "registry:ui",
+      "title": "Nepali Activity Graph",
+      "description": "A square for each day by Bikram Sambat month, for attendance, habits or sales.",
+      "dependencies": ["cn", "date-fns"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-activity-graph.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "nepali-date-filter",
+      "type": "registry:ui",
+      "title": "Nepali Date Filter",
+      "description": "Filter bar with today, this month, this fiscal year or a range of dates in Bikram Sambat.",
+      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
+      "registryDependencies": ["button", "popover"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-date-filter.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
       "name": "nepali-application-form",
       "type": "registry:block",
       "title": "Nepali Application Form",

@@ -58,6 +58,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "Type a Bikram Sambat date in English or Nepali digits, or pick it from a calendar."
       ),
       component(
+        "date-filter",
+        "Date filter",
+        "A bar above a list or report: today, this month, this fiscal year, or dates of your own."
+      ),
+      component(
         "wheel-picker",
         "Wheel picker",
         "Turn three wheels for the year, month and day. Made for a date of birth on a phone."
@@ -141,6 +146,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         "timeline",
         "Timeline",
         "What happened when, in BS: the steps of an application, or a history by month or year."
+      ),
+      component(
+        "activity-graph",
+        "Activity graph",
+        "A square for each day, by Nepali month. For attendance, habits, sales or study."
       ),
       // more
     ],

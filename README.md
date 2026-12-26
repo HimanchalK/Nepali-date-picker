@@ -26,6 +26,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
+| `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
@@ -35,6 +36,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-receipt` | `NepaliReceipt`, a paper bill with a BS date, VAT and the amount in words |
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
 | `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
+| `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |
 | `nepali-application-form` | A whole application form that uses the fields above |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
