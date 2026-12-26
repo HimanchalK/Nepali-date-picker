@@ -4,6 +4,14 @@ Handoff notes. Last updated: 2026-12-26.
 
 **Workflow:** work happens on `main`. Push only when the owner says so. No AI attribution in commits or PRs.
 
+## Start here (2026-12-26)
+
+- The branch `search-and-display` holds 18 new pieces, finished and tested. It is ahead of `main`, not pushed and not merged: the owner checks it, merges and pushes.
+- Until it is merged, start new work from `search-and-display`, not from `main`.
+- What was added and why is under "More components". What is open is under "Left to do", and what could come next under "Ideas not started".
+
+How each component is done: its files in `src/registry/nepali/`, an entry in `registry.json`, tests in `__tests__/`, a page in `src/app/docs/components/` listed in `src/lib/docs.ts`, a scene, and a row in the README. Test it before starting the next one.
+
 ## Current state
 
 The project is a shadcn registry (`registry.json`) served straight from GitHub. The picker is React DayPicker with a BS `dateLib` and its own look, modelled on the printed Nepali wall patro.
@@ -11,7 +19,7 @@ The project is a shadcn registry (`registry.json`) served straight from GitHub. 
 - `src/registry/nepali/lib/nepali-date-data.ts`: month lengths, BS 1975 to 2100.
 - `src/registry/nepali/lib/nepali-date.ts`: conversion, formatting, parsing.
 - `src/registry/nepali/lib/nepali-date-lib.ts`: `dateLib` for React DayPicker.
-- `src/registry/nepali/ui/`: calendar, date and range picker, typed input.
+- `src/registry/nepali/ui/`: the components, one file each. `registry.json` lists all 28 items.
 - `src/components/ui/`: shadcn components, used by the pickers and the site. Changed only for lint (`sidebar.tsx`) and for a gap at the screen edge (`popover.tsx`).
 - `src/lib/docs.ts`: every docs page, for the sidebar, page titles, previous/next links and the sitemap.
 - `src/components/site/`, `src/components/home/`, `src/components/docs/`: the website.
@@ -124,11 +132,25 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - The receipt is a drawing of a bill, not billing software approved by the Inland Revenue Department. The docs say so.
 - `nepali-preeti.ts` is our own, because the `preeti` package is non-commercial. It reads back 1,589 words written by an independent MIT encoder without a mistake.
 - `nepali-slug.ts`: the rules for silent vowels were measured on the place names of the address data. About 82% come out as they are written, apart from v/w and the like.
-- Checked by installing all 28 items in a new Vite project with Base UI.
+- Fixed on the way: `timeZone` marked the wrong day as today, and typed dates ignored `startMonth` and `endMonth`.
+- Checked: 673 tests in 28 suites, types, lint, `shadcn registry validate` and `pnpm build`. The date tests also pass in UTC, Kathmandu, New York, Sydney, Kiritimati and Pago Pago.
+- Checked in a desktop browser at desktop and phone sizes, and by installing all 28 items in a new Vite project with Base UI. Not checked on a real phone.
 - If new Tailwind classes don't show up in `next dev`, stop it and delete `.next/dev/cache`.
+
+## Ideas not started
+
+From the owner's list. None is decided or designed.
+
+- School kit
+- Payment QR screen
+- Citizenship details
+- Permanent and temporary address
+- Preeti paste button (`nepali-preeti.ts` already does the conversion)
+- Number plate
 
 ## Left to do
 
+- [ ] Owner: check `search-and-display`, merge and push.
 - [ ] Have a Nepali speaker read the Nepali words in the new components (`TEXT` at the top of each file).
 - [ ] Try the wheel picker, code input and map on a real Android phone and an iPhone.
 
