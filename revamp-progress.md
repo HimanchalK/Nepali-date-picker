@@ -113,11 +113,28 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 
 - Once it is merged, `npx shadcn add @nepali/...` works without any setup, and can become the main command in `addCommand`.
 
+## More components (2026-12-26, branch `search-and-display`)
+
+- Added: search, name pair, display, range shortcuts, avatar, map picker, data table, wheel picker, receipt, event calendar, timeline, activity graph, date filter, form steps, code input, countdown, and `nepali-digits`, `nepali-preeti`, `nepali-slug`.
+- `nepali-map-data.ts` comes from Acesmndr/nepal-geojson (MIT), simplified with mapshaper to 6%. It includes Limpiyadhura. mesaugat/geoJSON-Nepal does not.
+- `nepali-sort.ts` puts क्ष, त्र and ज्ञ after ह, as taught in school. Some dictionaries put them under क, त and ज.
+- `use-now.ts` is the one clock for relative times, countdowns and today. It is null on a server.
+- The event calendar has no holidays of its own; people pass theirs with `holiday: true`.
+- The countdown rounds down, so that nobody counts on time that isn't there.
+- The receipt is a drawing of a bill, not billing software approved by the Inland Revenue Department. The docs say so.
+- `nepali-preeti.ts` is our own, because the `preeti` package is non-commercial. It reads back 1,589 words written by an independent MIT encoder without a mistake.
+- `nepali-slug.ts`: the rules for silent vowels were measured on the place names of the address data. About 82% come out as they are written, apart from v/w and the like.
+- Checked by installing all 28 items in a new Vite project with Base UI.
+- If new Tailwind classes don't show up in `next dev`, stop it and delete `.next/dev/cache`.
+
 ## Left to do
+
+- [ ] Have a Nepali speaker read the Nepali words in the new components (`TEXT` at the top of each file).
+- [ ] Try the wheel picker, code input and map on a real Android phone and an iPhone.
 
 - [ ] Have a Nepali speaker read `nepali-words.ts`.
 - [ ] Try the text input on a real Android phone and an iPhone.
-- [ ] Known: the year dropdown ends at the current year unless `endMonth` is set; `timeZone` can ring the wrong day for visitors east of Nepal; `NepaliDateInput` ignores `startMonth` and `endMonth` for typed dates.
+- [ ] Known: the year dropdown ends at the current year unless `endMonth` is set.
 
 - [ ] Directory entry submitted 2026-12-24: https://github.com/shadcn-ui/ui/pull/13359. Once merged, make `@nepali/...` the main install command.
 

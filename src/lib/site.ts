@@ -4,7 +4,7 @@ export const SITE_URL = "https://nepali-ui.vercel.app"
 export const SITE_NAME = "Nepali UI"
 export const SITE_TITLE = "Nepali UI: Nepali date picker and form fields for shadcn/ui"
 export const SITE_DESCRIPTION =
-  "Free React form components for Nepal: Bikram Sambat (BS) date pickers, a fiscal year picker, an address picker down to the ward, a rupee input with lakh and crore, and a phone number input."
+  "Free React components for Nepal: Bikram Sambat (BS) date pickers and event calendar, address and map pickers, rupee and phone inputs, Nepali search and tables, receipts and Preeti to Unicode."
 
 export const GITHUB_REPO = "HimanchalK/Nepali-ui"
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`

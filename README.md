@@ -1,6 +1,6 @@
 # Nepali UI
 
-Form components for Nepal, for [shadcn/ui](https://ui.shadcn.com): a Nepali text input for any keyboard, Bikram Sambat (BS) date pickers, a fiscal year picker, a searchable address picker, and rupee and phone inputs.
+Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts, and functions such as Preeti to Unicode.
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app).
 
@@ -190,6 +190,6 @@ npx shadcn@latest add /tmp/r/nepali-date-picker.json
 
 ## License
 
-The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections. The map comes from [nepal-geojson](https://github.com/Acesmndr/nepal-geojson) (MIT, Aashish Manandhar), simplified.
+The address data comes from [local-states-nepal](https://github.com/sagautam5/local-states-nepal) (MIT, Sagar Gautam), with spelling corrections. The map comes from [nepal-geojson](https://github.com/Acesmndr/nepal-geojson) (MIT, Aashish Manandhar), simplified. The Preeti keys were checked against [preeti2unicode](https://www.npmjs.com/package/preeti2unicode) and [nepali-keyboard-layouts](https://www.npmjs.com/package/nepali-keyboard-layouts) (both MIT).
 
 MIT. Made by [Himanchal Khatiwada](https://himanchalk.com.np).
