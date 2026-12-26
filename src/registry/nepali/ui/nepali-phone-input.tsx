@@ -109,14 +109,22 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
         aria-invalid={invalid || ariaInvalid}
         value={
           isCurrent
-            ? draft
+            ? localizeDigits(draft, locale)
             : // The country code stands in front of the field.
               formatPhone(value, { locale, international: true }).slice(5)
         }
         onChange={(e) => {
-          setDraft(e.target.value)
+          const input = e.target
+          const text = localizeDigits(input.value, locale)
+          if (text !== input.value) {
+            // Writing the digits in Nepali would move the caret to the end.
+            const caret = input.selectionStart
+            input.value = text
+            input.setSelectionRange(caret, caret)
+          }
+          setDraft(text)
           setTyping(true)
-          const next = read(e.target.value)
+          const next = read(text)
           if (next !== value) {
             setInternal(next)
             onValueChange?.(next)

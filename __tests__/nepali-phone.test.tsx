@@ -90,6 +90,22 @@ describe("NepaliPhoneInput", () => {
     expect(input()).toBeValid()
   })
 
+  it("writes Nepali digits while typing, and keeps the caret", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliPhoneInput locale="ne" onValueChange={onValueChange} />)
+    type("98")
+    expect(input()).toHaveValue("९८")
+    const field = input() as HTMLInputElement
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!
+    setter.call(field, "९48")
+    field.setSelectionRange(2, 2)
+    fireEvent(field, new InputEvent("input", { bubbles: true }))
+    expect(field).toHaveValue("९४८")
+    expect(field.selectionStart).toBe(2)
+    type("9841234567")
+    expect(onValueChange).toHaveBeenLastCalledWith("+9779841234567")
+  })
+
   it("submits the value, and blocks Enter on unreadable text", () => {
     const { container } = render(<form><NepaliPhoneInput name="phone" landline required /></form>)
     const form = container.querySelector("form")!
